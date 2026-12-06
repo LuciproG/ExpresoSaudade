@@ -30,7 +30,7 @@ func _ready() -> void:
 	_aviso.text = "\n".join(mensajes)
 
 	_actualizar_continuar()
-	_boton_nuevo.grab_focus()
+	Foco.enfocar_luego(_boton_nuevo)
 
 
 func _actualizar_continuar() -> void:
@@ -61,4 +61,4 @@ func _abrir_panel(panel: PanelSuperpuesto) -> void:
 
 
 func _al_cerrar_panel() -> void:
-	_boton_nuevo.grab_focus()
+	Foco.enfocar_luego(_boton_nuevo)

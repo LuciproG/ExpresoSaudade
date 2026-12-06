@@ -268,7 +268,7 @@ func _probar_minijuego() -> void:
 	# Mover fichas con la función de arrastrar y soltar.
 	minijuego.iniciar(datos)
 	var ficha: Control = minijuego._zona_banco.get_child(0)
-	minijuego._zona_frase._drop_data(Vector2.ZERO, ficha._get_drag_data(Vector2.ZERO))
+	minijuego._zona_frase._drop_data(Vector2.ZERO, {"tipo": "ficha_palabra", "ficha": ficha})
 	_comprobar(ficha.get_parent() == minijuego._zona_frase, "soltar una ficha la mueve a la frase")
 	minijuego.queue_free()
 	await get_tree().process_frame

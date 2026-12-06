@@ -20,15 +20,15 @@ func _ready() -> void:
 	%Ajustes.pressed.connect(_panel_ajustes.abrir)
 	%VolverMenu.pressed.connect(_confirmar_salida.popup_centered)
 	_confirmar_salida.confirmed.connect(GestorEscenas.ir_al_menu.bind(""))
-	_panel_ranuras.cerrado.connect(_reanudar.grab_focus)
-	_panel_ajustes.cerrado.connect(_reanudar.grab_focus)
+	_panel_ranuras.cerrado.connect(func(): Foco.enfocar_luego(_reanudar))
+	_panel_ajustes.cerrado.connect(func(): Foco.enfocar_luego(_reanudar))
 
 
 func abrir() -> void:
 	get_tree().paused = true
 	_mensaje.text = ""
 	_raiz.show()
-	_reanudar.grab_focus()
+	Foco.enfocar_luego(_reanudar)
 
 
 func cerrar() -> void:

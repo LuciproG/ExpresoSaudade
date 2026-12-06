@@ -106,7 +106,7 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
 			_siguiente.text = "Continuar"
 			_siguiente.show()
-			_siguiente.grab_focus()
+			Foco.enfocar_luego(_siguiente)
 		"eleccion":
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
 			_siguiente.hide()
@@ -121,7 +121,7 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 			_escribir(str(nodo.get("texto", "")) + "\n\n" + _resumen_capitulo(), "")
 			_siguiente.text = "Ir al mapa"
 			_siguiente.show()
-			_siguiente.grab_focus()
+			Foco.enfocar_luego(_siguiente)
 		var desconocido:
 			_mostrar_error("Tipo de nodo desconocido: «%s»." % desconocido)
 
@@ -185,7 +185,7 @@ func _crear_opciones(opciones: Array) -> void:
 		_opciones.add_child(bloque)
 	_panel_opciones.show()
 	if _opciones.get_child_count() > 0:
-		_opciones.get_child(0).get_child(0).grab_focus.call_deferred()
+		Foco.enfocar_luego(_opciones.get_child(0).get_child(0))
 
 
 func _elegir(opcion: Dictionary) -> void:

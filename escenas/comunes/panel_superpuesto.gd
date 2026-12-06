@@ -22,7 +22,7 @@ func abrir() -> void:
 	_al_abrir()
 	var control := _control_con_foco_inicial()
 	if control:
-		control.grab_focus.call_deferred()
+		Foco.enfocar_luego(control)
 
 
 func cerrar() -> void:

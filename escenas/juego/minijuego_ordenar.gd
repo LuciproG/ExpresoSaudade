@@ -66,7 +66,7 @@ func iniciar(datos: Dictionary) -> void:
 	_actualizar_traducciones()
 	show()
 	if _zona_banco.get_child_count() > 0:
-		_zona_banco.get_child(0).grab_focus.call_deferred()
+		Foco.enfocar_luego(_zona_banco.get_child(0))
 
 
 func _barajar(palabras: Array) -> void:
@@ -82,7 +82,7 @@ func _al_pulsar_ficha(ficha: FichaPalabra) -> void:
 		return
 	var destino = _zona_banco if ficha.get_parent() == _zona_frase else _zona_frase
 	destino.recibir_ficha(ficha)
-	ficha.grab_focus.call_deferred()
+	Foco.enfocar_luego(ficha)
 
 
 func _devolver_palabras() -> void:
@@ -172,7 +172,7 @@ func _resolver(reaccion: Dictionary, nota: String) -> void:
 	_resuelto = true
 	_mostrar_reaccion(reaccion, nota)
 	_poner_estado_botones()
-	_boton_continuar.grab_focus.call_deferred()
+	Foco.enfocar_luego(_boton_continuar)
 
 
 func _continuar() -> void:
