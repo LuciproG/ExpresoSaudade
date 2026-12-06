@@ -96,22 +96,6 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Pausa (Esc)"
 
-[node name="PanelCierre" parent="." instance=ExtResource("7_cierre_capitulo")]
-unique_name_in_owner = true
-visible = false
-
-[node name="PanelMapa" parent="." instance=ExtResource("3_mapa")]
-unique_name_in_owner = true
-visible = false
-
-[node name="PanelCuaderno" parent="." instance=ExtResource("4_cuaderno")]
-unique_name_in_owner = true
-visible = false
-
-[node name="PanelVinculos" parent="." instance=ExtResource("5_vinculos")]
-unique_name_in_owner = true
-visible = false
-
 [node name="Aviso" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
@@ -129,6 +113,22 @@ theme_type_variation = &"Pista"
 horizontal_alignment = 1
 autowrap_mode = 3
 text = ""
+
+[node name="PanelCierre" parent="." instance=ExtResource("7_cierre_capitulo")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelMapa" parent="." instance=ExtResource("3_mapa")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelCuaderno" parent="." instance=ExtResource("4_cuaderno")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelVinculos" parent="." instance=ExtResource("5_vinculos")]
+unique_name_in_owner = true
+visible = false
 
 [node name="MenuPausa" parent="." instance=ExtResource("6_menu_pausa")]
 unique_name_in_owner = true

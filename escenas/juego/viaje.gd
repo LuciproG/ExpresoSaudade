@@ -168,6 +168,13 @@ func _avisar(texto: String, prioridad: Prioridad) -> void:
 		_mostrar_siguiente_aviso()
 
 
+func _hay_panel_abierto() -> bool:
+	for panel in [_panel_mapa, _panel_cuaderno, _panel_vinculos, _panel_cierre]:
+		if panel.visible:
+			return true
+	return _menu_pausa.esta_abierto()
+
+
 func _limpiar_avisos() -> void:
 	_cola_avisos.clear()
 	_palabras_pendientes.clear()
@@ -178,11 +185,17 @@ func _mostrar_siguiente_aviso() -> void:
 	if _cola_avisos.is_empty():
 		_mostrando_aviso = false
 		return
+	# Con un panel o la pausa abiertos, los avisos esperan para no tapar los títulos.
+	if _hay_panel_abierto():
+		_mostrando_aviso = true
+		get_tree().create_timer(0.3, true).timeout.connect(_mostrar_siguiente_aviso)
+		return
 	_mostrando_aviso = true
 	var aviso: Dictionary = _cola_avisos.pop_front()
 	_aviso.text = aviso["texto"]
 	# El aviso se procesa siempre (también en pausa), así nunca se queda congelado en pantalla.
 	var tween := _aviso.create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(_aviso, "modulate:a", 1.0, 0.2)
 	tween.tween_interval(DURACION_AVISO)
 	tween.tween_property(_aviso, "modulate:a", 0.0, 0.3)

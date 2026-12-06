@@ -1,5 +1,8 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="Texture2D" path="res://recursos/interruptor_encendido.svg" id="1_encendido"]
+[ext_resource type="Texture2D" path="res://recursos/interruptor_apagado.svg" id="2_apagado"]
+
 [sub_resource type="StyleBoxFlat" id="boton_normal"]
 content_margin_left = 18.0
 content_margin_top = 8.0
@@ -288,3 +291,7 @@ PopupMenu/styles/panel = SubResource("menu_desplegable")
 PopupMenu/styles/hover = SubResource("boton_encima")
 PopupMenu/colors/font_color = Color(0.95, 0.93, 0.88, 1)
 PopupMenu/colors/font_hover_color = Color(1, 0.86, 0.4, 1)
+CheckButton/icons/checked = ExtResource("1_encendido")
+CheckButton/icons/unchecked = ExtResource("2_apagado")
+CheckButton/icons/checked_disabled = ExtResource("1_encendido")
+CheckButton/icons/unchecked_disabled = ExtResource("2_apagado")

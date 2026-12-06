@@ -5,6 +5,7 @@ extends CanvasLayer
 const PanelRanuras := preload("res://escenas/menus/panel_ranuras.gd")
 
 @onready var _raiz: Control = %Raiz
+@onready var _panel: Control = $Raiz/Centro/Panel
 @onready var _mensaje: Label = %Mensaje
 @onready var _reanudar: Button = %Reanudar
 @onready var _panel_ranuras: PanelRanuras = %PanelRanuras
@@ -20,8 +21,16 @@ func _ready() -> void:
 	%Ajustes.pressed.connect(_panel_ajustes.abrir)
 	%VolverMenu.pressed.connect(_confirmar_salida.popup_centered)
 	_confirmar_salida.confirmed.connect(GestorEscenas.ir_al_menu.bind(""))
-	_panel_ranuras.cerrado.connect(func(): Foco.enfocar_luego(_reanudar))
-	_panel_ajustes.cerrado.connect(func(): Foco.enfocar_luego(_reanudar))
+	# Mientras hay un subpanel abierto, el panel de pausa se oculta para que no asome por detrás.
+	for subpanel in [_panel_ranuras, _panel_ajustes]:
+		subpanel.visibility_changed.connect(_al_cambiar_subpanel)
+
+
+func _al_cambiar_subpanel() -> void:
+	var hay_subpanel: bool = _panel_ranuras.visible or _panel_ajustes.visible
+	_panel.visible = not hay_subpanel
+	if not hay_subpanel and _raiz.visible:
+		Foco.enfocar_luego(_reanudar)
 
 
 func abrir() -> void:
