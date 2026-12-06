@@ -32,3 +32,6 @@ mono_crash.*.json
 *.tmp
 *.log
 __pycache__/
+
+# Capturas de pantalla generadas por pruebas/capturas.tscn
+capturas/
