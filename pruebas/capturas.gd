@@ -1,0 +1,140 @@
+extends Node
+## Herramienta de capturas: recorre todas las pantallas y guarda imágenes PNG en
+## <carpeta del proyecto>/capturas/<proporción>_<texto>/, para revisar el diseño.
+## Ejecutar con ventana (no headless):
+##   godot --path . res://pruebas/capturas.tscn
+## Usa datos temporales propios: no toca tus partidas ni tus ajustes.
+## Entre 1280×720 y 1920×1080 solo cambia la escala (estirado «canvas_items»): el diseño
+## depende de la proporción, por eso basta capturar 16:9 (1280×720) y 16:10 (1280×800).
+
+const COMBINACIONES := [
+	{"nombre": "16x9_normal", "tamano": Vector2i(1280, 720), "texto_grande": false},
+	{"nombre": "16x10_normal", "tamano": Vector2i(1280, 800), "texto_grande": false},
+	{"nombre": "16x9_grande", "tamano": Vector2i(1280, 720), "texto_grande": true},
+	{"nombre": "16x10_grande", "tamano": Vector2i(1280, 800), "texto_grande": true},
+]
+
+var _carpeta := ""
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	Guardado.carpeta = "user://capturas_temporal/partidas"
+	Preferencias.ruta_archivo = "user://capturas_temporal/preferencias.cfg"
+	DirAccess.make_dir_recursive_absolute("user://capturas_temporal")
+	if DisplayServer.get_name() == "headless":
+		print("Las capturas necesitan ventana: ejecuta sin --headless.")
+		get_tree().quit(1)
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+	for combinacion in COMBINACIONES:
+		await _capturar_combinacion(combinacion)
+	Guardado.borrar_todos_los_datos()
+	print("Capturas guardadas en: " + ProjectSettings.globalize_path("res://capturas"))
+	get_tree().quit(0)
+
+
+func _capturar_combinacion(combinacion: Dictionary) -> void:
+	_carpeta = "res://capturas/%s" % combinacion["nombre"]
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_carpeta))
+	DisplayServer.window_set_size(combinacion["tamano"])
+	Preferencias.texto_grande = combinacion["texto_grande"]
+	Preferencias.mostrar_traducciones = true
+	Preferencias.aplicar_texto()
+	await _esperar(6)
+
+	# --- Menú principal y sus paneles ---
+	var menu: Control = load("res://escenas/menus/menu_principal.tscn").instantiate()
+	add_child(menu)
+	await _capturar("01_menu_principal")
+	menu.get_node("%PanelAjustes").abrir()
+	await _capturar("02_ajustes")
+	menu.get_node("%PanelAjustes").get_node("%ConfirmarBorrado").popup_centered()
+	await _capturar("03_confirmar_borrado")
+	menu.get_node("%PanelAjustes").get_node("%ConfirmarBorrado").hide()
+	menu.get_node("%PanelAjustes").cerrar()
+	menu.get_node("%PanelComoJugar").abrir()
+	await _capturar("04_como_jugar")
+	menu.get_node("%PanelComoJugar").cerrar()
+	menu.get_node("%PanelCreditos").abrir()
+	await _capturar("05_creditos")
+	menu.queue_free()
+	await _esperar(2)
+
+	# --- Partida ---
+	EstadoPartida.nueva_partida()
+	var viaje: Control = load("res://escenas/juego/viaje.tscn").instantiate()
+	add_child(viaje)
+	await _esperar(2)
+	var reproductor = viaje.get_node("%Reproductor")
+	reproductor._completar_texto()
+	await _capturar("06_dialogo_carlos")
+	reproductor._ir_a("interrupcion")
+	reproductor._completar_texto()
+	await _capturar("07_dialogo_narrador")
+	reproductor._ir_a("raimundo_1")
+	reproductor._completar_texto()
+	await _capturar("08_dialogo_raimundo")
+	reproductor._ir_a("eleccion_saludo")
+	reproductor._completar_texto()
+	await _capturar("09_eleccion")
+	reproductor._ir_a("minijuego_presentacion")
+	await _capturar("10_minijuego")
+	var minijuego = reproductor.get_node("%Minijuego")
+	for palabra in ["condutor", "Eu", "o"]:
+		for ficha in minijuego._zona_banco.get_children():
+			if ficha.palabra == palabra:
+				minijuego._zona_frase.recibir_ficha(ficha)
+				break
+	minijuego._comprobar()
+	minijuego._pedir_pista()
+	await _capturar("11_minijuego_reaccion")
+	minijuego.hide()
+	reproductor._al_terminar_minijuego({"primer_intento": true})
+	reproductor._completar_texto()
+
+	viaje.get_node("%PanelCuaderno").abrir()
+	await _capturar("12_cuaderno")
+	viaje.get_node("%PanelCuaderno").cerrar()
+	viaje.get_node("%PanelVinculos").abrir()
+	await _capturar("13_vinculos")
+	viaje.get_node("%PanelVinculos").cerrar()
+	viaje.get_node("%PanelMapa").abrir()
+	await _capturar("14_mapa_en_viaje")
+	viaje.get_node("%PanelMapa").cerrar()
+
+	var pausa = viaje.get_node("%MenuPausa")
+	pausa.abrir()
+	await _capturar("15_pausa")
+	pausa.get_node("%PanelAjustes").abrir()
+	await _capturar("16_pausa_ajustes")
+	pausa.get_node("%PanelAjustes").cerrar()
+	pausa.get_node("%PanelRanuras").abrir_en_modo(0)
+	await _capturar("17_pausa_guardar")
+	pausa.get_node("%PanelRanuras").cerrar()
+	pausa.cerrar()
+
+	reproductor._ir_a("fin")
+	reproductor._completar_texto()
+	await _capturar("18_fin_texto")
+	reproductor._avanzar()
+	await _esperar(2)
+	await _capturar("19_cierre")
+	viaje.get_node("%PanelCierre").cerrar()
+	viaje.get_node("%PanelMapa").abrir()
+	await _capturar("20_mapa_completado")
+	viaje.queue_free()
+	get_tree().paused = false
+	await _esperar(2)
+
+
+func _capturar(nombre: String) -> void:
+	await _esperar(4)
+	await RenderingServer.frame_post_draw
+	var imagen := get_viewport().get_texture().get_image()
+	imagen.save_png(ProjectSettings.globalize_path("%s/%s.png" % [_carpeta, nombre]))
+
+
+func _esperar(fotogramas: int) -> void:
+	for _i in fotogramas:
+		await get_tree().process_frame

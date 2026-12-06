@@ -19,7 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.03, 0.06, 0.6)
+color = Color(0.02, 0.03, 0.06, 0.85)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -28,6 +28,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_top = 56.0
+offset_bottom = -8.0
 
 [node name="Panel" type="PanelContainer" parent="Centro"]
 layout_mode = 2
@@ -61,13 +63,16 @@ layout_mode = 2
 text = "Tu frase:"
 
 [node name="MarcoFrase" type="PanelContainer" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_type_variation = &"Marco"
 
 [node name="ZonaFrase" type="HFlowContainer" parent="Centro/Panel/Columna/MarcoFrase"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 52)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 0
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
@@ -78,13 +83,16 @@ layout_mode = 2
 text = "Palabras disponibles (arrástralas o haz clic en ellas):"
 
 [node name="MarcoBanco" type="PanelContainer" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
 theme_type_variation = &"Marco"
 
 [node name="ZonaBanco" type="HFlowContainer" parent="Centro/Panel/Columna/MarcoBanco"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 52)
+custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
+size_flags_vertical = 4
 mouse_filter = 0
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8

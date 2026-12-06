@@ -18,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.03, 0.06, 0.72)
+color = Color(0.02, 0.03, 0.06, 0.9)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -30,7 +30,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Centro"]
 layout_mode = 2
-custom_minimum_size = Vector2(820, 580)
+custom_minimum_size = Vector2(860, 640)
 
 [node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
 layout_mode = 2
@@ -59,19 +59,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
 fit_content = true
-text = "[center][b]Expreso Saudade[/b]
+text = "[center][color=#f2c230]Expreso Saudade[/color]
 Base de desarrollo 0.1.0[/center]
 
-[b]Idea, ambientación y diseño[/b]
+[color=#f2c230]Idea, ambientación y diseño[/color]
 Equipo de Expreso Saudade (nombres pendientes).
 
-[b]Guion de Cais do Sodré[/b]
+[color=#f2c230]Guion de Cais do Sodré[/color]
 Contenido provisional escrito para demostrar las mecánicas.
 
-[b]Gráficos y sonido[/b]
+[color=#f2c230]Gráficos y sonido[/color]
 Recursos provisionales.
 
-[b]Motor[/b]
+[color=#f2c230]Motor[/color]
 Hecho con Godot Engine (godotengine.org), licencia MIT.
 © 2014-presente, colaboradores de Godot Engine.
 © 2007-2014, Juan Linietsky, Ariel Manzur."

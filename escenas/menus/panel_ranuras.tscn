@@ -18,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.03, 0.06, 0.72)
+color = Color(0.02, 0.03, 0.06, 0.9)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -30,7 +30,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Centro"]
 layout_mode = 2
-custom_minimum_size = Vector2(780, 500)
+custom_minimum_size = Vector2(800, 540)
 
 [node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
 layout_mode = 2

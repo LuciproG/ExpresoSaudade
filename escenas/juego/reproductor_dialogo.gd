@@ -126,6 +126,7 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 		"fin":
 			_mostrar_personaje("", "")
 			_nombre.text = str(nodo.get("titulo", "Fin del capítulo"))
+			_nombre.show()
 			_escribir(str(nodo.get("texto", "")), "")
 			_siguiente.text = "Ver resumen"
 			_siguiente.show()
@@ -138,6 +139,7 @@ func _mostrar_personaje(id_personaje: String, id_expresion: String) -> void:
 	var personaje := Contenido.obtener_personaje(id_personaje)
 	var nombre := str(personaje.get("nombre", ""))
 	_nombre.text = nombre
+	_nombre.visible = nombre != ""
 	if personaje.is_empty() or personaje.get("sin_retrato", false):
 		_retrato.hide()
 		return
@@ -260,6 +262,7 @@ func _mostrar_error(mensaje: String) -> void:
 	_caja.show()
 	_panel_opciones.hide()
 	_nombre.text = "Error en el guion"
+	_nombre.show()
 	_texto.text = mensaje
 	_texto.visible_ratio = 1.0
 	_traduccion.text = ""

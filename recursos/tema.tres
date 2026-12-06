@@ -1,5 +1,8 @@
 [gd_resource type="Theme" format=3]
 
+[ext_resource type="Texture2D" path="res://recursos/interruptor_encendido.svg" id="1_encendido"]
+[ext_resource type="Texture2D" path="res://recursos/interruptor_apagado.svg" id="2_apagado"]
+
 [sub_resource type="StyleBoxFlat" id="boton_normal"]
 content_margin_left = 18.0
 content_margin_top = 8.0
@@ -44,7 +47,9 @@ content_margin_left = 18.0
 content_margin_top = 8.0
 content_margin_right = 18.0
 content_margin_bottom = 8.0
-bg_color = Color(0.17, 0.18, 0.2, 1)
+bg_color = Color(0.11, 0.15, 0.21, 1)
+border_width_bottom = 3
+border_color = Color(0.25, 0.3, 0.38, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -71,7 +76,7 @@ content_margin_left = 28.0
 content_margin_top = 22.0
 content_margin_right = 28.0
 content_margin_bottom = 22.0
-bg_color = Color(0.075, 0.105, 0.16, 0.97)
+bg_color = Color(0.075, 0.105, 0.16, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -133,6 +138,88 @@ bg_color = Color(0.06, 0.085, 0.13, 0.92)
 border_width_bottom = 2
 border_color = Color(0.949, 0.761, 0.188, 0.6)
 
+[sub_resource type="StyleBoxEmpty" id="vacio"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="campo"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.1, 0.14, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.52, 0.62, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="barra_fondo"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.14, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.36, 0.45, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="barra_relleno"]
+bg_color = Color(0.949, 0.761, 0.188, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="panel_dialogo"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+bg_color = Color(0.075, 0.105, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="ventana"]
+bg_color = Color(0.075, 0.105, 0.16, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.761, 0.188, 0.8)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 8.0
+expand_margin_top = 38.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="menu_desplegable"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1, 0.14, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.949, 0.761, 0.188, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [resource]
 default_font_size = 20
 Button/colors/font_color = Color(0.95, 0.93, 0.88, 1)
@@ -161,7 +248,7 @@ Subtitulo/font_sizes/font_size = 26
 Traduccion/base_type = &"Label"
 Traduccion/colors/font_color = Color(0.64, 0.74, 0.86, 1)
 Pista/base_type = &"Label"
-Pista/colors/font_color = Color(0.72, 0.9, 0.72, 1)
+Pista/colors/font_color = Color(0.8, 0.96, 0.78, 1)
 FichaPalabra/base_type = &"Button"
 FichaPalabra/colors/font_color = Color(0.12, 0.12, 0.15, 1)
 FichaPalabra/colors/font_hover_color = Color(0.12, 0.12, 0.15, 1)
@@ -170,3 +257,41 @@ FichaPalabra/colors/font_focus_color = Color(0.12, 0.12, 0.15, 1)
 FichaPalabra/styles/normal = SubResource("ficha")
 FichaPalabra/styles/hover = SubResource("ficha_encima")
 FichaPalabra/styles/pressed = SubResource("ficha_encima")
+CheckButton/styles/normal = SubResource("vacio")
+CheckButton/styles/hover = SubResource("vacio")
+CheckButton/styles/pressed = SubResource("vacio")
+CheckButton/styles/hover_pressed = SubResource("vacio")
+CheckButton/styles/disabled = SubResource("vacio")
+CheckButton/styles/focus = SubResource("foco")
+LineEdit/colors/font_color = Color(0.95, 0.93, 0.88, 1)
+LineEdit/colors/font_placeholder_color = Color(0.55, 0.62, 0.72, 1)
+LineEdit/colors/caret_color = Color(0.949, 0.761, 0.188, 1)
+LineEdit/styles/normal = SubResource("campo")
+LineEdit/styles/focus = SubResource("foco")
+ProgressBar/styles/background = SubResource("barra_fondo")
+ProgressBar/styles/fill = SubResource("barra_relleno")
+HSlider/styles/slider = SubResource("barra_fondo")
+HSlider/styles/grabber_area = SubResource("barra_relleno")
+HSlider/styles/grabber_area_highlight = SubResource("barra_relleno")
+VScrollBar/styles/scroll = SubResource("barra_fondo")
+VScrollBar/styles/grabber = SubResource("barra_relleno")
+VScrollBar/styles/grabber_highlight = SubResource("barra_relleno")
+VScrollBar/styles/grabber_pressed = SubResource("barra_relleno")
+HScrollBar/styles/scroll = SubResource("barra_fondo")
+HScrollBar/styles/grabber = SubResource("barra_relleno")
+HScrollBar/styles/grabber_highlight = SubResource("barra_relleno")
+HScrollBar/styles/grabber_pressed = SubResource("barra_relleno")
+AcceptDialog/styles/panel = SubResource("panel_dialogo")
+Window/styles/embedded_border = SubResource("ventana")
+Window/styles/embedded_unfocused_border = SubResource("ventana")
+Window/colors/title_color = Color(0.949, 0.761, 0.188, 1)
+Window/constants/title_height = 36
+Window/font_sizes/title_font_size = 20
+PopupMenu/styles/panel = SubResource("menu_desplegable")
+PopupMenu/styles/hover = SubResource("boton_encima")
+PopupMenu/colors/font_color = Color(0.95, 0.93, 0.88, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.86, 0.4, 1)
+CheckButton/icons/checked = ExtResource("1_encendido")
+CheckButton/icons/unchecked = ExtResource("2_apagado")
+CheckButton/icons/checked_disabled = ExtResource("1_encendido")
+CheckButton/icons/unchecked_disabled = ExtResource("2_apagado")

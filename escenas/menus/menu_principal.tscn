@@ -26,7 +26,7 @@ color = Color(0.063, 0.094, 0.149, 1)
 [node name="Rio" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 12
-anchor_top = 0.78
+anchor_top = 0.9
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -37,9 +37,9 @@ color = Color(0.075, 0.16, 0.25, 1)
 [node name="Rieles" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 12
-anchor_top = 0.78
+anchor_top = 0.9
 anchor_right = 1.0
-anchor_bottom = 0.78
+anchor_bottom = 0.9
 offset_bottom = 6.0
 grow_horizontal = 2
 mouse_filter = 2
@@ -47,9 +47,9 @@ color = Color(0.949, 0.761, 0.188, 0.85)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
-anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.9
+offset_top = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 

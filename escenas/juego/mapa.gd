@@ -4,7 +4,12 @@ extends PanelSuperpuesto
 
 signal estacion_elegida(id_estacion: String)
 
-@onready var _linea: HBoxContainer = %Linea
+const ANCHO_RIEL := 32
+const COLOR_ACTIVO := Color(0.949, 0.761, 0.188)
+const COLOR_INACTIVO := Color(0.4, 0.46, 0.55)
+const COLOR_VIA := Color(0.55, 0.6, 0.68)
+
+@onready var _linea: VBoxContainer = %Linea
 @onready var _explicacion: Label = %Explicacion
 
 
@@ -19,8 +24,11 @@ func _al_abrir() -> void:
 	for hijo in _linea.get_children():
 		_linea.remove_child(hijo)
 		hijo.queue_free()
-	for estacion in Contenido.estaciones:
-		_linea.add_child(_crear_tarjeta(estacion, en_curso))
+	var estaciones: Array = Contenido.estaciones
+	for i in estaciones.size():
+		if i > 0:
+			_linea.add_child(_crear_tramo())
+		_linea.add_child(_crear_tarjeta(estaciones[i], en_curso))
 
 
 func _todo_completado() -> bool:
@@ -32,33 +40,44 @@ func _todo_completado() -> bool:
 
 
 func _control_con_foco_inicial() -> Control:
-	for tarjeta in _linea.get_children():
-		var boton := tarjeta.find_child("Accion", true, false) as Button
+	for bloque in _linea.get_children():
+		var boton := bloque.find_child("Accion", true, false) as Button
 		if boton and not boton.disabled:
 			return boton
 	return get_node_or_null("%Volver") as Control
 
 
-## Tarjeta compacta: nombre, estado y acción primero; el tema y el pasajero, en «Detalles».
+## Fila de una parada: punto en la línea, nombre y estado, «Detalles» y la acción.
 func _crear_tarjeta(estacion: Dictionary, en_curso: String) -> Control:
 	var id_estacion := str(estacion.get("id", ""))
 	var capitulo = estacion.get("capitulo")
 	var tiene_contenido := capitulo is String and Contenido.existe_capitulo(capitulo)
 	var completada := EstadoPartida.estacion_completada(id_estacion)
 
-	var tarjeta := PanelContainer.new()
-	tarjeta.theme_type_variation = &"Marco"
-	tarjeta.custom_minimum_size = Vector2(205, 0)
-	tarjeta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tarjeta.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	if not tiene_contenido:
-		tarjeta.modulate = Color(1, 1, 1, 0.6)
-	var columna := VBoxContainer.new()
-	columna.add_theme_constant_override("separation", 6)
-	tarjeta.add_child(columna)
+	var bloque := VBoxContainer.new()
+	bloque.add_theme_constant_override("separation", 4)
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 14)
+	bloque.add_child(fila)
 
-	_agregar_etiqueta(columna, str(estacion.get("nombre", "")), &"Subtitulo")
+	var riel := CenterContainer.new()
+	riel.custom_minimum_size = Vector2(ANCHO_RIEL, 0)
+	var punto := Panel.new()
+	punto.custom_minimum_size = Vector2(20, 20)
+	var estilo := StyleBoxFlat.new()
+	estilo.bg_color = COLOR_ACTIVO if tiene_contenido else COLOR_INACTIVO
+	estilo.set_corner_radius_all(10)
+	if id_estacion == en_curso:
+		estilo.border_color = Color.WHITE
+		estilo.set_border_width_all(3)
+	punto.add_theme_stylebox_override("panel", estilo)
+	riel.add_child(punto)
+	fila.add_child(riel)
 
+	var textos := VBoxContainer.new()
+	textos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	textos.add_theme_constant_override("separation", 0)
+	_agregar_etiqueta(textos, str(estacion.get("nombre", "")), &"Subtitulo")
 	var estado := ""
 	if not tiene_contenido:
 		estado = "Sin contenido todavía"
@@ -70,10 +89,34 @@ func _crear_tarjeta(estacion: Dictionary, en_curso: String) -> Control:
 		estado = "Disponible"
 	if estacion.get("provisional", false) and tiene_contenido:
 		estado += " · guion provisional"
-	_agregar_etiqueta(columna, estado, &"Pista")
+	_agregar_etiqueta(textos, estado, &"Pista" if tiene_contenido else &"Traduccion")
+	fila.add_child(textos)
+
+	var nivel = estacion.get("nivel")
+	var texto_nivel: String = nivel if nivel is String and nivel != "" else "pendiente de definir"
+	var detalles := Label.new()
+	detalles.text = "Tema: %s\nPasajero: %s\nNivel: %s" % [estacion.get("tema", ""), estacion.get("pasajero_posible", ""), texto_nivel]
+	detalles.theme_type_variation = &"Traduccion"
+	detalles.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var margen := MarginContainer.new()
+	margen.add_theme_constant_override("margin_left", ANCHO_RIEL + 14)
+	margen.add_theme_constant_override("margin_bottom", 6)
+	margen.add_child(detalles)
+	margen.visible = false
+
+	var boton_detalles := Button.new()
+	boton_detalles.text = "Detalles"
+	boton_detalles.toggle_mode = true
+	boton_detalles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	boton_detalles.toggled.connect(func(activo: bool):
+		margen.visible = activo
+		boton_detalles.text = "Ocultar" if activo else "Detalles")
+	fila.add_child(boton_detalles)
 
 	var accion := Button.new()
 	accion.name = "Accion"
+	accion.custom_minimum_size = Vector2(190, 0)
+	accion.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if not tiene_contenido:
 		accion.text = "Próximamente"
 		accion.disabled = true
@@ -84,25 +127,22 @@ func _crear_tarjeta(estacion: Dictionary, en_curso: String) -> Control:
 		accion.text = "Practicar" if completada else "Viajar"
 		accion.tooltip_text = "Repite la parada sin cambiar tu partida." if completada else ""
 		accion.pressed.connect(func(): estacion_elegida.emit(id_estacion))
-	columna.add_child(accion)
+	fila.add_child(accion)
+	bloque.add_child(margen)
+	return bloque
 
-	var nivel = estacion.get("nivel")
-	var texto_nivel: String = nivel if nivel is String and nivel != "" else "pendiente de definir"
-	var detalles := Label.new()
-	detalles.text = "Tema: %s\nPasajero: %s\nNivel: %s" % [estacion.get("tema", ""), estacion.get("pasajero_posible", ""), texto_nivel]
-	detalles.theme_type_variation = &"Traduccion"
-	detalles.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	detalles.visible = false
-	var boton_detalles := Button.new()
-	boton_detalles.text = "Detalles"
-	boton_detalles.toggle_mode = true
-	boton_detalles.flat = true
-	boton_detalles.toggled.connect(func(activo: bool):
-		detalles.visible = activo
-		boton_detalles.text = "Ocultar detalles" if activo else "Detalles")
-	columna.add_child(boton_detalles)
-	columna.add_child(detalles)
-	return tarjeta
+
+## Tramo de vía que une dos paradas.
+func _crear_tramo() -> Control:
+	var fila := HBoxContainer.new()
+	var riel := CenterContainer.new()
+	riel.custom_minimum_size = Vector2(ANCHO_RIEL, 0)
+	var via := ColorRect.new()
+	via.custom_minimum_size = Vector2(4, 18)
+	via.color = COLOR_VIA
+	riel.add_child(via)
+	fila.add_child(riel)
+	return fila
 
 
 func _agregar_etiqueta(padre: Control, texto: String, variacion: StringName) -> void:

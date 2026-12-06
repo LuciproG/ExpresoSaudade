@@ -18,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.03, 0.06, 0.72)
+color = Color(0.02, 0.03, 0.06, 0.9)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -30,7 +30,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Centro"]
 layout_mode = 2
-custom_minimum_size = Vector2(820, 600)
+custom_minimum_size = Vector2(860, 640)
 
 [node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
 layout_mode = 2
@@ -65,7 +65,8 @@ theme_override_constants/separation = 16
 [node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaResolucion"]
 layout_mode = 2
 text = "Resolución de la ventana"
-custom_minimum_size = Vector2(340, 0)
+custom_minimum_size = Vector2(300, 0)
+autowrap_mode = 3
 
 [node name="Resolucion" type="OptionButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaResolucion"]
 unique_name_in_owner = true
@@ -79,7 +80,8 @@ theme_override_constants/separation = 16
 [node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaPantallaCompleta"]
 layout_mode = 2
 text = "Pantalla completa sin bordes"
-custom_minimum_size = Vector2(340, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
 
 [node name="PantallaCompleta" type="CheckButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaPantallaCompleta"]
 unique_name_in_owner = true
@@ -104,7 +106,8 @@ theme_override_constants/separation = 16
 [node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
 layout_mode = 2
 text = "Volumen general"
-custom_minimum_size = Vector2(340, 0)
+custom_minimum_size = Vector2(300, 0)
+autowrap_mode = 3
 
 [node name="Volumen" type="HSlider" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
 unique_name_in_owner = true
@@ -132,7 +135,8 @@ theme_override_constants/separation = 16
 [node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTextoGrande"]
 layout_mode = 2
 text = "Texto grande"
-custom_minimum_size = Vector2(340, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
 
 [node name="TextoGrande" type="CheckButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTextoGrande"]
 unique_name_in_owner = true
@@ -145,7 +149,8 @@ theme_override_constants/separation = 16
 [node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTraducciones"]
 layout_mode = 2
 text = "Mostrar traducciones de apoyo"
-custom_minimum_size = Vector2(340, 0)
+size_flags_horizontal = 3
+autowrap_mode = 3
 
 [node name="Traducciones" type="CheckButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTraducciones"]
 unique_name_in_owner = true
@@ -185,7 +190,7 @@ text = "Volver"
 unique_name_in_owner = true
 title = "Borrar todos los datos"
 initial_position = 2
-size = Vector2i(620, 280)
+size = Vector2i(620, 200)
 ok_button_text = "Sí, borrar todo"
 cancel_button_text = "Cancelar"
 dialog_autowrap = true

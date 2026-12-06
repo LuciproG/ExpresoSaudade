@@ -216,6 +216,7 @@ func _pedir_pista() -> void:
 		_pista.text = "Ya no quedan más pistas. Puedes ver la solución."
 		_boton_solucion.show()
 	_pistas_usadas += 1
+	_actualizar_traducciones()
 	_avisar_estado()
 
 
@@ -279,6 +280,9 @@ func _poner_estado_botones() -> void:
 func _actualizar_traducciones() -> void:
 	_significado.visible = Preferencias.mostrar_traducciones
 	_reaccion_traduccion.visible = Preferencias.mostrar_traducciones and _reaccion_traduccion.text != ""
+	# Las etiquetas vacías se ocultan para no dejar huecos entre el banco y los botones.
+	_reaccion.visible = _reaccion.text != ""
+	_pista.visible = _pista.text != ""
 
 
 ## Devuelve la respuesta válida que coincide con la frase, o un arreglo vacío.
