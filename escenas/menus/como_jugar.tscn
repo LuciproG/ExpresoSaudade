@@ -18,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.03, 0.06, 0.72)
+color = Color(0.02, 0.03, 0.06, 0.9)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -30,7 +30,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Centro"]
 layout_mode = 2
-custom_minimum_size = Vector2(820, 580)
+custom_minimum_size = Vector2(860, 640)
 
 [node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
 layout_mode = 2
@@ -59,28 +59,28 @@ layout_mode = 2
 size_flags_horizontal = 3
 bbcode_enabled = true
 fit_content = true
-text = "[b]El viaje[/b]
+text = "[color=#f2c230]El viaje[/color]
 Eres el nuevo conductor del Expreso Saudade, un tren histórico de Lisboa. En cada parada suben pasajeros que hablan portugués de Brasil. Cada parada es un capítulo de la historia.
 
-[b]Diálogos y decisiones[/b]
+[color=#f2c230]Diálogos y decisiones[/color]
 • Avanza con el botón «Continuar», con un clic sobre el cuadro de diálogo o con Intro.
 • En las decisiones, varias respuestas pueden ser correctas pero tienen un tono distinto: educado, seco o de confianza. Cada pasajero reacciona a su manera.
 
-[b]Armar frases[/b]
+[color=#f2c230]Armar frases[/color]
 Arrastra las palabras hasta la frase o haz clic en ellas para moverlas. Si algo no suena bien, el pasajero reaccionará y recibirás una pista. Un error nunca termina la partida.
 
-[b]Vínculos y recuerdos[/b]
+[color=#f2c230]Vínculos y recuerdos[/color]
 Tus palabras cambian lo que cada pasajero siente por ti. Con un buen vínculo, algunos te contarán su historia o te regalarán un recuerdo.
 
-[b]Cuaderno del conductor[/b]
+[color=#f2c230]Cuaderno del conductor[/color]
 Las palabras que escuchas o usas se anotan solas en el cuaderno para que puedas repasarlas.
 
-[b]Controles[/b]
+[color=#f2c230]Controles[/color]
 • Esc: pausa o cerrar el panel abierto.
 • Intro o Espacio: avanzar o pulsar el botón seleccionado.
 • Tab y flechas: moverse por los menús con el teclado.
 
-[b]Traducciones de apoyo[/b]
+[color=#f2c230]Traducciones de apoyo[/color]
 Puedes mostrarlas u ocultarlas en Ajustes."
 
 [node name="Volver" type="Button" parent="Centro/Panel/Columna"]

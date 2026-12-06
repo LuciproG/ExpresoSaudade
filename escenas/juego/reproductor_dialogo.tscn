@@ -98,14 +98,13 @@ horizontal_scroll_mode = 0
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 6
 theme_override_constants/separation = 10
 
 [node name="CajaDialogo" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.04
-anchor_top = 0.61
+anchor_top = 0.62
 anchor_right = 0.96
 anchor_bottom = 0.97
 mouse_filter = 0
@@ -124,9 +123,9 @@ text = ""
 [node name="Texto" type="RichTextLabel" parent="CajaDialogo/Columna"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 3
 mouse_filter = 2
 bbcode_enabled = true
+fit_content = true
 
 [node name="Traduccion" type="Label" parent="CajaDialogo/Columna"]
 unique_name_in_owner = true
@@ -134,6 +133,11 @@ layout_mode = 2
 theme_type_variation = &"Traduccion"
 text = ""
 autowrap_mode = 3
+
+[node name="Relleno" type="Control" parent="CajaDialogo/Columna"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="Pie" type="HBoxContainer" parent="CajaDialogo/Columna"]
 layout_mode = 2

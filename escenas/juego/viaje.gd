@@ -181,7 +181,8 @@ func _mostrar_siguiente_aviso() -> void:
 	_mostrando_aviso = true
 	var aviso: Dictionary = _cola_avisos.pop_front()
 	_aviso.text = aviso["texto"]
-	var tween := create_tween()
+	# El aviso se procesa siempre (también en pausa), así nunca se queda congelado en pantalla.
+	var tween := _aviso.create_tween()
 	tween.tween_property(_aviso, "modulate:a", 1.0, 0.2)
 	tween.tween_interval(DURACION_AVISO)
 	tween.tween_property(_aviso, "modulate:a", 0.0, 0.3)

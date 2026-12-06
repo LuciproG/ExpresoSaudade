@@ -11,7 +11,7 @@ var _id_capitulo := ""
 
 @onready var _titulo: Label = %Titulo
 @onready var _subtitulo: Label = %Subtitulo
-@onready var _contenido: VBoxContainer = %Contenido
+@onready var _contenido: HBoxContainer = %Contenido
 @onready var _aviso: Label = %Aviso
 
 
@@ -38,9 +38,17 @@ func preparar(id_capitulo: String) -> void:
 		_contenido.remove_child(hijo)
 		hijo.queue_free()
 
+	# Dos columnas: a la izquierda los pasajeros, a la derecha el aprendizaje.
+	var columna_pasajeros := VBoxContainer.new()
+	columna_pasajeros.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	columna_pasajeros.add_theme_constant_override("separation", 12)
 	for id_personaje in capitulo.get("pasajeros", []):
-		_contenido.add_child(_crear_bloque_pasajero(id_personaje))
-	_contenido.add_child(_crear_bloque_aprendizaje(capitulo))
+		columna_pasajeros.add_child(_crear_bloque_pasajero(id_personaje))
+	_contenido.add_child(columna_pasajeros)
+	var aprendizaje := _crear_bloque_aprendizaje(capitulo)
+	aprendizaje.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	aprendizaje.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	_contenido.add_child(aprendizaje)
 
 	var avisos: PackedStringArray = []
 	if EstadoPartida.en_practica():
@@ -69,7 +77,8 @@ func _crear_bloque_pasajero(id_personaje: String) -> Control:
 	barra.max_value = EstadoPartida.VINCULO_MAXIMO
 	barra.value = valor
 	barra.show_percentage = false
-	barra.custom_minimum_size = Vector2(300, 18)
+	barra.custom_minimum_size = Vector2(200, 18)
+	barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	barra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var nivel := Label.new()
 	nivel.text = "Vínculo: %s (%d/%d)" % [EstadoPartida.nombre_nivel_vinculo(valor), valor, EstadoPartida.VINCULO_MAXIMO]
@@ -97,6 +106,7 @@ func _crear_bloque_aprendizaje(capitulo: Dictionary) -> Control:
 	var marco := PanelContainer.new()
 	marco.theme_type_variation = &"Marco"
 	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 8)
 	marco.add_child(columna)
 
 	var del_capitulo := _vocabulario_del_capitulo(capitulo)
@@ -106,8 +116,12 @@ func _crear_bloque_aprendizaje(capitulo: Dictionary) -> Control:
 			descubiertas.append(id_vocablo)
 
 	var titulo := Label.new()
-	titulo.text = "Aprendizaje: %d de %d palabras de esta parada" % [descubiertas.size(), del_capitulo.size()]
+	titulo.text = "Aprendizaje"
 	titulo.theme_type_variation = &"Subtitulo"
+	columna.add_child(titulo)
+	titulo = Label.new()
+	titulo.text = "%d de %d palabras de esta parada" % [descubiertas.size(), del_capitulo.size()]
+	titulo.theme_type_variation = &"Pista"
 	columna.add_child(titulo)
 
 	var palabras: PackedStringArray = []

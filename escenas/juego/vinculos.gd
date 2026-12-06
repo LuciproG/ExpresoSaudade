@@ -54,6 +54,7 @@ func _crear_ficha(id_personaje: String, personaje: Dictionary) -> Control:
 	barra.value = valor
 	barra.show_percentage = false
 	barra.custom_minimum_size = Vector2(260, 18)
+	barra.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	barra.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var nivel := Label.new()
 	nivel.text = "Vínculo: %s (%d/%d)" % [EstadoPartida.nombre_nivel_vinculo(valor), valor, EstadoPartida.VINCULO_MAXIMO]

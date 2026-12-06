@@ -26,7 +26,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.03, 0.06, 0.72)
+color = Color(0.02, 0.03, 0.06, 0.9)
 
 [node name="Centro" type="CenterContainer" parent="Raiz"]
 layout_mode = 1
@@ -96,7 +96,7 @@ visible = false
 unique_name_in_owner = true
 title = "Volver al menú"
 initial_position = 2
-size = Vector2i(560, 220)
+size = Vector2i(560, 150)
 ok_button_text = "Volver al menú"
 cancel_button_text = "Seguir jugando"
 dialog_autowrap = true

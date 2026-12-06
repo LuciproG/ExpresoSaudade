@@ -16,6 +16,8 @@ const NOMBRES_RESOLUCIONES := ["1280×720 — 16:9", "1280×800 — 16:10", "192
 
 const TAMANO_TEXTO_NORMAL := 20
 const TAMANO_TEXTO_GRANDE := 26
+## Tamaño base (texto normal) de las variaciones de título del tema.
+const TAMANOS_TITULOS := {"Titulo": 44, "Subtitulo": 26}
 
 const VALORES_POR_DEFECTO := {
 	"indice_resolucion": 0,
@@ -196,6 +198,12 @@ func aplicar_volumen() -> void:
 ## se avisa a todo el árbol para que los controles se vuelvan a dibujar.
 func aplicar_texto() -> void:
 	_tema.default_font_size = TAMANO_TEXTO_GRANDE if texto_grande else TAMANO_TEXTO_NORMAL
+	# Los títulos crecen en la misma proporción para seguir destacando sobre el texto.
+	for variacion in TAMANOS_TITULOS:
+		var base: int = TAMANOS_TITULOS[variacion]
+		var tamano := roundi(base * TAMANO_TEXTO_GRANDE / float(TAMANO_TEXTO_NORMAL)) if texto_grande else base
+		_tema.set_font_size("font_size", variacion, tamano)
+	_tema.set_font_size("title_font_size", "Window", TAMANO_TEXTO_GRANDE if texto_grande else TAMANO_TEXTO_NORMAL)
 	var raiz := get_tree().root
 	raiz.theme = null
 	raiz.theme = _tema

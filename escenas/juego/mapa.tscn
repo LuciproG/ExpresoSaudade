@@ -18,7 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.02, 0.03, 0.06, 0.72)
+color = Color(0.02, 0.03, 0.06, 0.9)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
@@ -30,7 +30,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Centro"]
 layout_mode = 2
-custom_minimum_size = Vector2(1180, 600)
+custom_minimum_size = Vector2(900, 640)
 
 [node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
 layout_mode = 2
@@ -52,13 +52,13 @@ autowrap_mode = 3
 [node name="Desplazamiento" type="ScrollContainer" parent="Centro/Panel/Columna"]
 layout_mode = 2
 size_flags_vertical = 3
+horizontal_scroll_mode = 0
 
-[node name="Linea" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento"]
+[node name="Linea" type="VBoxContainer" parent="Centro/Panel/Columna/Desplazamiento"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 12
+theme_override_constants/separation = 0
 
 [node name="Nota" type="Label" parent="Centro/Panel/Columna"]
 layout_mode = 2
