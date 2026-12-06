@@ -1,0 +1,30 @@
+{
+	"_nota": "Vocabulario del cuaderno del conductor (portugués de Brasil). «pt» y «es» son obligatorios; «nota» es opcional. El audio de pronunciación queda pendiente.",
+	"vocabulario": {
+		"bem_vindo": {"pt": "bem-vindo / bem-vinda", "es": "bienvenido / bienvenida", "nota": "Concuerda con la persona a quien se recibe."},
+		"passageiro": {"pt": "passageiro / passageira", "es": "pasajero / pasajera"},
+		"condutor": {"pt": "condutor", "es": "conductor"},
+		"novo": {"pt": "novo / nova", "es": "nuevo / nueva"},
+		"eu_sou": {"pt": "eu sou", "es": "yo soy", "nota": "Del verbo «ser». Sirve para presentarse: «Eu sou o Carlos»."},
+		"madrugada": {"pt": "madrugada", "es": "madrugada"},
+		"pescador": {"pt": "pescador", "es": "pescador"},
+		"bom_dia": {"pt": "bom dia", "es": "buenos días", "nota": "Se usa hasta el mediodía. Luego: «boa tarde» y «boa noite»."},
+		"tudo_bem": {"pt": "tudo bem?", "es": "¿todo bien? / ¿cómo estás?", "nota": "La respuesta habitual también es «tudo bem»."},
+		"o_senhor": {"pt": "o senhor / a senhora", "es": "usted (trato respetuoso)", "nota": "En Brasil se usa con personas mayores o desconocidas para mostrar respeto."},
+		"voce": {"pt": "você", "es": "tú / usted (trato cotidiano)", "nota": "Es la forma más común en Brasil. No es descortés, aunque con mayores muchos prefieren «o senhor»."},
+		"e_ai_beleza": {"pt": "e aí, beleza?", "es": "¿qué tal, todo bien?", "nota": "Saludo muy informal y totalmente correcto. Habitual entre amigos y gente joven."},
+		"passagem": {"pt": "passagem", "es": "pasaje, billete", "nota": "En Portugal se diría «bilhete»."},
+		"rapaz": {"pt": "rapaz", "es": "muchacho, chico"},
+		"rio": {"pt": "rio", "es": "río"},
+		"peixe": {"pt": "peixe", "es": "pez / pescado"},
+		"que_pena": {"pt": "que pena!", "es": "¡qué pena!"},
+		"amanha": {"pt": "amanhã", "es": "mañana (el día siguiente)"},
+		"de_onde": {"pt": "de onde o senhor é?", "es": "¿de dónde es usted?", "nota": "Con «você»: «de onde você é?»."},
+		"saudade": {"pt": "saudade", "es": "añoranza, nostalgia", "nota": "Palabra sin traducción exacta: echar de menos algo o a alguien con cariño."},
+		"muito_prazer": {"pt": "muito prazer", "es": "mucho gusto"},
+		"obrigado": {"pt": "obrigado / obrigada", "es": "gracias", "nota": "Concuerda con quien habla: un hombre dice «obrigado», una mujer «obrigada»."},
+		"tchau": {"pt": "tchau", "es": "chau, adiós"},
+		"ate_logo": {"pt": "até logo", "es": "hasta luego"},
+		"ate_amanha": {"pt": "até amanhã", "es": "hasta mañana"}
+	}
+}

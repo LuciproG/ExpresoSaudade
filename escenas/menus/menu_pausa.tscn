@@ -1,0 +1,103 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://escenas/menus/menu_pausa.gd" id="1_menu_pausa"]
+[ext_resource type="PackedScene" path="res://escenas/menus/panel_ranuras.tscn" id="2_panel_ranuras"]
+[ext_resource type="PackedScene" path="res://escenas/menus/ajustes.tscn" id="3_ajustes"]
+
+[node name="MenuPausa" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_menu_pausa")
+
+[node name="Raiz" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fondo" type="ColorRect" parent="Raiz"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.72)
+
+[node name="Centro" type="CenterContainer" parent="Raiz"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Raiz/Centro"]
+layout_mode = 2
+custom_minimum_size = Vector2(440, 0)
+
+[node name="Columna" type="VBoxContainer" parent="Raiz/Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Raiz/Centro/Panel/Columna"]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="Reanudar" type="Button" parent="Raiz/Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reanudar"
+
+[node name="Guardar" type="Button" parent="Raiz/Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Guardar"
+
+[node name="Cargar" type="Button" parent="Raiz/Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cargar"
+
+[node name="Ajustes" type="Button" parent="Raiz/Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ajustes"
+
+[node name="VolverMenu" type="Button" parent="Raiz/Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volver al menú"
+
+[node name="Mensaje" type="Label" parent="Raiz/Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Pista"
+text = ""
+autowrap_mode = 3
+horizontal_alignment = 1
+custom_minimum_size = Vector2(380, 0)
+
+[node name="PanelRanuras" parent="." instance=ExtResource("2_panel_ranuras")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelAjustes" parent="." instance=ExtResource("3_ajustes")]
+unique_name_in_owner = true
+visible = false
+
+[node name="ConfirmarSalida" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Volver al menú"
+initial_position = 2
+size = Vector2i(560, 220)
+ok_button_text = "Volver al menú"
+cancel_button_text = "Seguir jugando"
+dialog_autowrap = true
+dialog_text = "¿Quieres volver al menú principal? Se perderá el progreso que no hayas guardado."

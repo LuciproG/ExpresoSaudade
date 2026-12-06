@@ -1,0 +1,35 @@
+; Archivo de configuración del proyecto de Godot.
+; Puede editarse desde Proyecto > Configuración del proyecto.
+
+config_version=5
+
+[application]
+
+config/name="Expreso Saudade"
+config/description="Novela visual educativa para aprender portugués de Brasil a bordo de un tren en Lisboa."
+config/version="0.1.0"
+run/main_scene="res://escenas/menus/menu_principal.tscn"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="ExpresoSaudade"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Contenido="*res://nucleo/contenido.gd"
+Preferencias="*res://nucleo/preferencias.gd"
+EstadoPartida="*res://nucleo/estado_partida.gd"
+Guardado="*res://nucleo/guardado.gd"
+GestorEscenas="*res://nucleo/gestor_escenas.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

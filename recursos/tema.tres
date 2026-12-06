@@ -1,0 +1,172 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="boton_normal"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.141, 0.204, 0.302, 1)
+border_width_bottom = 3
+border_color = Color(0.949, 0.761, 0.188, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="boton_encima"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.2, 0.29, 0.42, 1)
+border_width_bottom = 3
+border_color = Color(1, 0.84, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="boton_pulsado"]
+content_margin_left = 18.0
+content_margin_top = 9.0
+content_margin_right = 18.0
+content_margin_bottom = 7.0
+bg_color = Color(0.1, 0.15, 0.23, 1)
+border_width_top = 3
+border_color = Color(0.949, 0.761, 0.188, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="boton_desactivado"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+bg_color = Color(0.17, 0.18, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="foco"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.9, 0.55, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.075, 0.105, 0.16, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.949, 0.761, 0.188, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="marco"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+bg_color = Color(0.13, 0.17, 0.25, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4, 0.47, 0.58, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="ficha"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.96, 0.92, 0.8, 1)
+border_width_bottom = 3
+border_color = Color(0.75, 0.6, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="ficha_encima"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(1, 0.97, 0.86, 1)
+border_width_bottom = 3
+border_color = Color(0.949, 0.761, 0.188, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="barra"]
+content_margin_left = 16.0
+content_margin_top = 6.0
+content_margin_right = 16.0
+content_margin_bottom = 6.0
+bg_color = Color(0.06, 0.085, 0.13, 0.92)
+border_width_bottom = 2
+border_color = Color(0.949, 0.761, 0.188, 0.6)
+
+[resource]
+default_font_size = 20
+Button/colors/font_color = Color(0.95, 0.93, 0.88, 1)
+Button/colors/font_hover_color = Color(1, 0.86, 0.4, 1)
+Button/colors/font_pressed_color = Color(1, 0.86, 0.4, 1)
+Button/colors/font_focus_color = Color(1, 0.9, 0.6, 1)
+Button/colors/font_disabled_color = Color(0.55, 0.57, 0.6, 1)
+Button/styles/normal = SubResource("boton_normal")
+Button/styles/hover = SubResource("boton_encima")
+Button/styles/pressed = SubResource("boton_pulsado")
+Button/styles/disabled = SubResource("boton_desactivado")
+Button/styles/focus = SubResource("foco")
+Label/colors/font_color = Color(0.95, 0.93, 0.88, 1)
+RichTextLabel/colors/default_color = Color(0.95, 0.93, 0.88, 1)
+PanelContainer/styles/panel = SubResource("panel")
+Marco/base_type = &"PanelContainer"
+Marco/styles/panel = SubResource("marco")
+BarraSuperior/base_type = &"PanelContainer"
+BarraSuperior/styles/panel = SubResource("barra")
+Titulo/base_type = &"Label"
+Titulo/colors/font_color = Color(0.949, 0.761, 0.188, 1)
+Titulo/font_sizes/font_size = 44
+Subtitulo/base_type = &"Label"
+Subtitulo/colors/font_color = Color(0.98, 0.84, 0.45, 1)
+Subtitulo/font_sizes/font_size = 26
+Traduccion/base_type = &"Label"
+Traduccion/colors/font_color = Color(0.64, 0.74, 0.86, 1)
+Pista/base_type = &"Label"
+Pista/colors/font_color = Color(0.72, 0.9, 0.72, 1)
+FichaPalabra/base_type = &"Button"
+FichaPalabra/colors/font_color = Color(0.12, 0.12, 0.15, 1)
+FichaPalabra/colors/font_hover_color = Color(0.12, 0.12, 0.15, 1)
+FichaPalabra/colors/font_pressed_color = Color(0.12, 0.12, 0.15, 1)
+FichaPalabra/colors/font_focus_color = Color(0.12, 0.12, 0.15, 1)
+FichaPalabra/styles/normal = SubResource("ficha")
+FichaPalabra/styles/hover = SubResource("ficha_encima")
+FichaPalabra/styles/pressed = SubResource("ficha_encima")

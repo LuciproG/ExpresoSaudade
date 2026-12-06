@@ -1,0 +1,46 @@
+{
+	"_nota": "Las cinco paradas del documento de diseño. «capitulo» es el nombre del archivo en contenido/capitulos/ (null = sin contenido todavía). «nivel» queda en null hasta definir la distribución A1–B2.",
+	"estaciones": [
+		{
+			"id": "cais_do_sodre",
+			"nombre": "Cais do Sodré",
+			"tema": "Saludos, presentarse, trato formal/informal",
+			"pasajero_posible": "Un pescador que vuelve de madrugada",
+			"capitulo": "cais_do_sodre",
+			"nivel": null,
+			"provisional": true
+		},
+		{
+			"id": "alfama",
+			"nombre": "Alfama",
+			"tema": "Familia, recuerdos, pasado (pretérito)",
+			"pasajero_posible": "Una señora mayor que canta fado",
+			"capitulo": null,
+			"nivel": null
+		},
+		{
+			"id": "belem",
+			"nombre": "Belém",
+			"tema": "Pedir comida, restaurantes",
+			"pasajero_posible": "Un turista perdido y un pastelero",
+			"capitulo": null,
+			"nivel": null
+		},
+		{
+			"id": "sintra",
+			"nombre": "Sintra",
+			"tema": "Direcciones, descripciones, futuro",
+			"pasajero_posible": "Una pareja con un secreto",
+			"capitulo": null,
+			"nivel": null
+		},
+		{
+			"id": "cascais",
+			"nombre": "Cascais",
+			"tema": "Opiniones, subjuntivo, emociones",
+			"pasajero_posible": "Un pasajero que no quiere bajar",
+			"capitulo": null,
+			"nivel": null
+		}
+	]
+}

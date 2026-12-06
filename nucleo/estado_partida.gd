@@ -1,0 +1,219 @@
+extends Node
+## Estado de la partida en curso.
+##
+## Guarda los vínculos con cada personaje, el vocabulario descubierto, los recuerdos
+## desbloqueados, las marcas de decisiones y la posición en la historia. No sabe nada de
+## archivos: Guardado se encarga de convertir este estado en JSON y viceversa.
+
+signal vinculo_cambiado(id_personaje: String, valor: int, diferencia: int)
+signal vocabulario_descubierto(id_vocablo: String)
+signal recuerdo_desbloqueado(id_recuerdo: String)
+
+const VERSION_ESTADO := 1
+const ESTACION_INICIAL := "cais_do_sodre"
+const VINCULO_MINIMO := 0
+const VINCULO_MAXIMO := 10
+## Valor con el que empieza el vínculo al conocer a un personaje (deja margen para bajar).
+const VINCULO_INICIAL := 2
+
+## Nombre de cada tramo del medidor de vínculo, de menor a mayor: [valor mínimo, nombre].
+const NIVELES_VINCULO := [[0, "Distante"], [3, "Cordial"], [6, "Cercano"], [9, "Amistad"]]
+
+## Indica si hay una partida cargada o empezada.
+var en_partida := false
+## Personaje -> valor del vínculo (0 a 10). Un personaje aparece aquí desde que se conoce.
+var vinculos: Dictionary = {}
+## Término -> número de veces que se escuchó o usó.
+var vocabulario: Dictionary = {}
+var recuerdos: Array = []
+## Marcas de decisiones tomadas (por ejemplo, «saludo_formal»). Sirven para condiciones futuras.
+var marcas: Dictionary = {}
+var estaciones_completadas: Array = []
+## Capítulo y nodo donde está el jugador. Vacíos cuando el tren espera en el mapa.
+var capitulo_actual := ""
+var nodo_actual := ""
+
+
+func nueva_partida() -> void:
+	reiniciar()
+	en_partida = true
+	iniciar_capitulo(ESTACION_INICIAL)
+
+
+func reiniciar() -> void:
+	en_partida = false
+	vinculos.clear()
+	vocabulario.clear()
+	recuerdos.clear()
+	marcas.clear()
+	estaciones_completadas.clear()
+	capitulo_actual = ""
+	nodo_actual = ""
+
+
+# --- Historia -------------------------------------------------------------------------
+
+func iniciar_capitulo(id_capitulo: String) -> void:
+	var capitulo := Contenido.obtener_capitulo(id_capitulo)
+	capitulo_actual = id_capitulo if not capitulo.is_empty() else ""
+	nodo_actual = str(capitulo.get("inicio", ""))
+
+
+func completar_capitulo() -> void:
+	if capitulo_actual != "" and not capitulo_actual in estaciones_completadas:
+		estaciones_completadas.append(capitulo_actual)
+	capitulo_actual = ""
+	nodo_actual = ""
+
+
+func estacion_completada(id_estacion: String) -> bool:
+	return id_estacion in estaciones_completadas
+
+
+# --- Vínculos, vocabulario, recuerdos y marcas ------------------------------------
+
+func conoce_a(id_personaje: String) -> bool:
+	return vinculos.has(id_personaje)
+
+
+func obtener_vinculo(id_personaje: String) -> int:
+	return int(vinculos.get(id_personaje, 0))
+
+
+## Registra que el jugador conoce a un personaje, con el vínculo inicial. No cambia un vínculo existente.
+func conocer(id_personaje: String) -> void:
+	if conoce_a(id_personaje):
+		return
+	vinculos[id_personaje] = VINCULO_INICIAL
+	vinculo_cambiado.emit(id_personaje, VINCULO_INICIAL, 0)
+
+
+func cambiar_vinculo(id_personaje: String, diferencia: int) -> void:
+	conocer(id_personaje)
+	var anterior := obtener_vinculo(id_personaje)
+	var nuevo := clampi(anterior + diferencia, VINCULO_MINIMO, VINCULO_MAXIMO)
+	vinculos[id_personaje] = nuevo
+	vinculo_cambiado.emit(id_personaje, nuevo, nuevo - anterior)
+
+
+static func nombre_nivel_vinculo(valor: int) -> String:
+	var nombre := ""
+	for nivel in NIVELES_VINCULO:
+		if valor >= nivel[0]:
+			nombre = nivel[1]
+	return nombre
+
+
+func registrar_vocablo(id_vocablo: String) -> void:
+	var es_nuevo := not vocabulario.has(id_vocablo)
+	vocabulario[id_vocablo] = int(vocabulario.get(id_vocablo, 0)) + 1
+	if es_nuevo:
+		vocabulario_descubierto.emit(id_vocablo)
+
+
+func desbloquear_recuerdo(id_recuerdo: String) -> void:
+	if id_recuerdo in recuerdos:
+		return
+	recuerdos.append(id_recuerdo)
+	recuerdo_desbloqueado.emit(id_recuerdo)
+
+
+func tiene_recuerdo(id_recuerdo: String) -> bool:
+	return id_recuerdo in recuerdos
+
+
+func poner_marca(id_marca: String) -> void:
+	marcas[id_marca] = true
+
+
+func tiene_marca(id_marca: String) -> bool:
+	return marcas.has(id_marca)
+
+
+## Aplica los efectos descritos en el contenido. Formato:
+## {"conocer": ["personaje"], "vinculos": {"personaje": 2}, "vocabulario": ["bom_dia"],
+##  "recuerdos": ["id"], "marcas": ["id"]}
+func aplicar_efectos(efectos: Dictionary) -> void:
+	for id_personaje in efectos.get("conocer", []):
+		conocer(id_personaje)
+	var cambios_vinculo: Dictionary = efectos.get("vinculos", {})
+	for id_personaje in cambios_vinculo:
+		cambiar_vinculo(id_personaje, int(cambios_vinculo[id_personaje]))
+	for id_vocablo in efectos.get("vocabulario", []):
+		registrar_vocablo(id_vocablo)
+	for id_recuerdo in efectos.get("recuerdos", []):
+		desbloquear_recuerdo(id_recuerdo)
+	for id_marca in efectos.get("marcas", []):
+		poner_marca(id_marca)
+
+
+## Evalúa una condición del contenido. Todas las claves deben cumplirse. Formato:
+## {"vinculo_minimo": {"personaje": 4}, "vinculo_maximo": {"personaje": 1},
+##  "marcas": ["id"], "sin_marcas": ["id"], "recuerdos": ["id"]}
+func cumple_condicion(condicion: Dictionary) -> bool:
+	var minimos: Dictionary = condicion.get("vinculo_minimo", {})
+	for id_personaje in minimos:
+		if obtener_vinculo(id_personaje) < int(minimos[id_personaje]):
+			return false
+	var maximos: Dictionary = condicion.get("vinculo_maximo", {})
+	for id_personaje in maximos:
+		if obtener_vinculo(id_personaje) > int(maximos[id_personaje]):
+			return false
+	for id_marca in condicion.get("marcas", []):
+		if not tiene_marca(id_marca):
+			return false
+	for id_marca in condicion.get("sin_marcas", []):
+		if tiene_marca(id_marca):
+			return false
+	for id_recuerdo in condicion.get("recuerdos", []):
+		if not tiene_recuerdo(id_recuerdo):
+			return false
+	return true
+
+
+# --- Conversión para el guardado -----------------------------------------------------
+
+func a_diccionario() -> Dictionary:
+	return {
+		"version": VERSION_ESTADO,
+		"vinculos": vinculos.duplicate(),
+		"vocabulario": vocabulario.duplicate(),
+		"recuerdos": recuerdos.duplicate(),
+		"marcas": marcas.keys(),
+		"estaciones_completadas": estaciones_completadas.duplicate(),
+		"capitulo_actual": capitulo_actual,
+		"nodo_actual": nodo_actual,
+	}
+
+
+## Restaura el estado desde un diccionario. Devuelve false (sin cambiar nada) si los datos no son válidos.
+func desde_diccionario(datos: Dictionary) -> bool:
+	if int(datos.get("version", 0)) < 1 or int(datos.get("version", 0)) > VERSION_ESTADO:
+		return false
+	var claves_diccionario := ["vinculos", "vocabulario"]
+	var claves_lista := ["recuerdos", "marcas", "estaciones_completadas"]
+	for clave in claves_diccionario:
+		if not datos.get(clave) is Dictionary:
+			return false
+	for clave in claves_lista:
+		if not datos.get(clave) is Array:
+			return false
+	if not datos.get("capitulo_actual") is String or not datos.get("nodo_actual") is String:
+		return false
+
+	reiniciar()
+	# JSON convierte los enteros en decimales: se vuelven a convertir aquí.
+	for id_personaje in datos["vinculos"]:
+		vinculos[str(id_personaje)] = clampi(int(datos["vinculos"][id_personaje]), VINCULO_MINIMO, VINCULO_MAXIMO)
+	for id_vocablo in datos["vocabulario"]:
+		vocabulario[str(id_vocablo)] = maxi(1, int(datos["vocabulario"][id_vocablo]))
+	for id_recuerdo in datos["recuerdos"]:
+		recuerdos.append(str(id_recuerdo))
+	for id_marca in datos["marcas"]:
+		marcas[str(id_marca)] = true
+	for id_estacion in datos["estaciones_completadas"]:
+		estaciones_completadas.append(str(id_estacion))
+	capitulo_actual = datos["capitulo_actual"]
+	nodo_actual = datos["nodo_actual"]
+	en_partida = true
+	return true

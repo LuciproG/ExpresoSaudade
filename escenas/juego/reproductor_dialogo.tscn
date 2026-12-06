@@ -1,0 +1,155 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://escenas/juego/reproductor_dialogo.gd" id="1_reproductor_dialogo"]
+[ext_resource type="PackedScene" path="res://escenas/juego/minijuego_ordenar.tscn" id="2_minijuego_ordenar"]
+
+[node name="ReproductorDialogo" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_reproductor_dialogo")
+
+[node name="MensajeVacio" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_left = 80.0
+offset_right = -80.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_type_variation = &"Subtitulo"
+text = "El tren está detenido en la vía. Abre el mapa para elegir tu próxima parada."
+
+[node name="Retrato" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.11
+anchor_right = 0.3
+anchor_bottom = 0.58
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Marco" type="PanelContainer" parent="Retrato"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"Marco"
+mouse_filter = 2
+
+[node name="ColorRetrato" type="ColorRect" parent="Retrato/Marco"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.52, 0.67, 1)
+
+[node name="Inicial" type="Label" parent="Retrato/Marco/ColorRetrato"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 96
+theme_override_colors/font_color = Color(1, 1, 1, 0.9)
+text = "?"
+
+[node name="NombreRetrato" type="Label" parent="Retrato"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = ""
+horizontal_alignment = 1
+
+[node name="Expresion" type="Label" parent="Retrato"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="PanelOpciones" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchor_left = 0.34
+anchor_top = 0.11
+anchor_right = 0.96
+anchor_bottom = 0.58
+theme_type_variation = &"Marco"
+
+[node name="Desplazamiento" type="ScrollContainer" parent="PanelOpciones"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Opciones" type="VBoxContainer" parent="PanelOpciones/Desplazamiento"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_constants/separation = 10
+
+[node name="CajaDialogo" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.04
+anchor_top = 0.61
+anchor_right = 0.96
+anchor_bottom = 0.97
+mouse_filter = 0
+
+[node name="Columna" type="VBoxContainer" parent="CajaDialogo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Nombre" type="Label" parent="CajaDialogo/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = ""
+
+[node name="Texto" type="RichTextLabel" parent="CajaDialogo/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+bbcode_enabled = true
+
+[node name="Traduccion" type="Label" parent="CajaDialogo/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+autowrap_mode = 3
+
+[node name="Pie" type="HBoxContainer" parent="CajaDialogo/Columna"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Espacio" type="Control" parent="CajaDialogo/Columna/Pie"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Siguiente" type="Button" parent="CajaDialogo/Columna/Pie"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Continuar"
+
+[node name="Minijuego" parent="." instance=ExtResource("2_minijuego_ordenar")]
+unique_name_in_owner = true
+visible = false

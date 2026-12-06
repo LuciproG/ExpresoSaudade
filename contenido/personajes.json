@@ -1,0 +1,35 @@
+{
+	"_nota": "Personajes y expresiones. «color» se usa en el retrato provisional. «es_pasajero» hace que aparezca en la pantalla de vínculos.",
+	"expresiones": {
+		"neutral": "",
+		"sonrisa": "sonríe",
+		"risa": "se ríe",
+		"risa_nerviosa": "suelta una risa nerviosa",
+		"disgusto": "frunce el ceño",
+		"sorpresa": "se sorprende",
+		"tristeza": "baja la mirada",
+		"orgullo": "sonríe con orgullo",
+		"pensativo": "se queda pensativo",
+		"nostalgia": "mira lejos, con saudade",
+		"severo": "te mira con severidad"
+	},
+	"personajes": {
+		"narrador": {
+			"nombre": "",
+			"sin_retrato": true,
+			"es_pasajero": false
+		},
+		"carlos": {
+			"nombre": "Carlos",
+			"color": "#b03a2e",
+			"descripcion": "Azafato del Expreso Saudade. Lleva en el tren más tiempo del que admite.",
+			"es_pasajero": false
+		},
+		"seu_raimundo": {
+			"nombre": "Seu Raimundo",
+			"color": "#2e86ab",
+			"descripcion": "Pescador bahiano que lleva treinta años lanzando el anzuelo en el Tajo. Vuelve a casa de madrugada.",
+			"es_pasajero": true
+		}
+	}
+}

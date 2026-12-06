@@ -1,0 +1,170 @@
+# Expreso Saudade
+
+Novela visual educativa para aprender **portugués de Brasil** a bordo de un tren histórico de Lisboa. Eres el nuevo conductor del Expreso Saudade: cada parada es un capítulo, y tus palabras y decisiones cambian tus vínculos con los pasajeros.
+
+Este repositorio contiene la **primera base funcional** del juego, no el juego completo.
+
+- **Motor:** Godot 4.3 o superior (estable), con GDScript y el renderizador *Compatibility*. No usa plugins.
+- **Idioma de la interfaz y del código:** español.
+- **Idioma que se enseña:** portugués de Brasil, con un alcance futuro de A1 a B2. Todavía no se asignan niveles a las paradas.
+
+## Cómo ejecutarlo
+
+1. Instala [Godot 4.3 o una versión 4.x posterior](https://godotengine.org/download) (la versión estándar, no la de .NET).
+2. Abre Godot, pulsa **Importar** y elige el archivo `project.godot` de esta carpeta.
+3. Pulsa **F5** (o el botón ▶) para iniciar desde el menú principal.
+
+Para probar solo la partida, abre `escenas/juego/viaje.tscn` y pulsa **F6**: si no hay partida cargada, empieza una nueva.
+
+### Prueba automática
+
+Hay una prueba de humo que revisa el contenido, recorre el capítulo, guarda y carga, simula archivos dañados, prueba las preferencias, el borrado de datos y el minijuego:
+
+```
+godot --headless --path . res://pruebas/prueba_humo.tscn
+```
+
+Termina con `RESULTADO: CORRECTO` (código 0) o con la lista de fallos (código 1). Usa una carpeta temporal propia, así que no toca tus partidas ni tus ajustes. La primera vez, abre el proyecto en el editor (o ejecuta `godot --headless --path . --import`) para que Godot registre las clases.
+
+## Qué incluye esta base
+
+| Pieza | Estado |
+|---|---|
+| Menú principal: Nuevo viaje, Continuar, Ajustes, Cómo jugar, Créditos y Salir | Hecho |
+| Menú de pausa (Esc): Reanudar, Guardar, Cargar, Ajustes y Volver al menú | Hecho |
+| Secuencia de Cais do Sodré: introducción de Carlos, conversación con Seu Raimundo, dos decisiones con registro distinto, minijuego y tres cierres posibles | Hecho (guion **provisional**) |
+| Minijuego de ordenar palabras, con arrastre o clic | Hecho |
+| Cuaderno del conductor con búsqueda | Hecho (sin audio) |
+| Vínculos con medidor y recuerdos desbloqueables | Hecho (base) |
+| Mapa con las cinco paradas; las que no tienen contenido se marcan «Sin contenido todavía» | Hecho |
+| Guardado y carga en 3 ranuras, con respaldo y detección de archivos dañados | Hecho |
+| Ajustes: resolución, pantalla completa sin bordes, volumen, texto grande, traducciones y «Borrar todos los datos» | Hecho |
+
+### Contenido provisional
+
+El guion de `contenido/capitulos/cais_do_sodre.json` es **contenido provisional** escrito solo para demostrar las mecánicas. Lo mismo vale para Seu Raimundo, sus recuerdos y el texto de los créditos. Está marcado con `"provisional": true` y el mapa lo indica como «guion provisional».
+
+## Estructura del proyecto
+
+```
+project.godot            Configuración: escena inicial, singletons y ventana base 1280×720
+icon.svg                 Icono provisional
+nucleo/                  Lógica sin interfaz (singletons autocargados)
+  contenido.gd           Contenido: lee y valida los JSON de contenido/
+  estado_partida.gd      EstadoPartida: vínculos, vocabulario, recuerdos, marcas y posición
+  guardado.gd            Guardado: ranuras en JSON con suma MD5 y copia de respaldo
+  preferencias.gd        Preferencias: pantalla, volumen y lectura (user://preferencias.cfg)
+  gestor_escenas.gd      GestorEscenas: navegación y acciones entre pantallas
+escenas/
+  comunes/panel_superpuesto.gd   Base de los paneles que se abren encima (Esc los cierra)
+  menus/                 Menú principal, pausa, ajustes, ranuras, cómo jugar y créditos
+  juego/
+    viaje.tscn           Pantalla de juego: barra superior, avisos y paneles
+    reproductor_dialogo  Reproduce los capítulos (diálogos, elecciones, minijuegos...)
+    minijuego_ordenar    Minijuego de armar frases; usa ficha_palabra.gd y zona_palabras.gd
+    mapa, cuaderno, vinculos
+contenido/               Todo el texto del juego, editable sin tocar código
+  estaciones.json        Las cinco paradas del documento de diseño
+  personajes.json        Personajes y descripciones de expresiones
+  vocabulario.json       Términos del cuaderno (pt, es, nota)
+  recuerdos.json         Recuerdos desbloqueables
+  capitulos/             Un archivo JSON por parada con contenido
+recursos/tema.tres       Tema visual (colores, botones, tamaños de letra)
+pruebas/                 Prueba de humo automática
+```
+
+Las escenas se pueden abrir y modificar desde el editor. Los scripts acceden a los nodos importantes con nombres únicos (`%Nombre`), así que puedes reordenar o recolocar nodos sin romper la lógica mientras conserves esos nombres.
+
+## Cómo añadir contenido
+
+### Un capítulo nuevo
+
+1. Crea `contenido/capitulos/<id>.json` (copia `cais_do_sodre.json` como plantilla).
+2. En `contenido/estaciones.json`, pon `"capitulo": "<id>"` en la parada correspondiente. El mapa la mostrará como disponible.
+3. Añade los personajes, el vocabulario y los recuerdos nuevos en sus archivos.
+
+Al cargar un capítulo, Godot muestra en la consola cualquier referencia rota (nodos, personajes, vocabulario o recuerdos que no existen). La prueba de humo también lo comprueba.
+
+### Formato de un capítulo
+
+```json
+{
+  "id": "alfama",
+  "titulo": "Alfama",
+  "provisional": true,
+  "pasajeros": ["dona_amalia"],
+  "inicio": "primer_nodo",
+  "nodos": { "primer_nodo": { "tipo": "dialogo", "...": "..." } }
+}
+```
+
+Cada nodo tiene un `tipo`:
+
+| Tipo | Campos | Qué hace |
+|---|---|---|
+| `dialogo` | `personaje`, `expresion`, `texto`, `traduccion`, `vocabulario`, `siguiente` | Muestra una línea. `texto` admite BBCode (`[b]`, `[i]`). |
+| `eleccion` | `personaje`, `texto`, `opciones` | Cada opción tiene `texto`, `traduccion`, `registro`, `vocabulario`, `efectos` y `siguiente`. |
+| `ordenar` | `titulo`, `consigna`, `traduccion`, `palabras`, `respuestas_validas`, `variantes`, `reacciones_error`, `pistas`, `reaccion_exito`, `reaccion_con_ayuda`, `efectos`, `efectos_primer_intento`, `siguiente` | Minijuego de armar la frase. |
+| `efecto` | `efectos`, `siguiente` | Aplica efectos sin mostrar nada. |
+| `condicion` | `si`, `entonces`, `sino` | Elige el camino según el estado. |
+| `fin` | `titulo`, `texto` | Cierra el capítulo y muestra un resumen de consecuencias. |
+
+**Efectos:** `{"conocer": ["id"], "vinculos": {"id": 2}, "vocabulario": ["id"], "recuerdos": ["id"], "marcas": ["id"]}`.
+`conocer` presenta a un pasajero con el vínculo inicial (2 de 10). Los vínculos van de 0 a 10.
+
+**Condiciones:** `{"vinculo_minimo": {"id": 4}, "vinculo_maximo": {"id": 1}, "marcas": ["id"], "sin_marcas": ["id"], "recuerdos": ["id"]}`. Deben cumplirse todas.
+
+**Minijuego `ordenar`:**
+- `respuestas_validas` es una lista de órdenes aceptados. Cada uno debe usar todas las palabras.
+- `variantes` describe órdenes concretos. Con `"valida": true` se aceptan y se muestra una `nota` con el matiz (por ejemplo, «o condutor novo» también es correcto). Con `"valida": false` el pasajero reacciona y se muestra una `pista`.
+- Los errores nunca castigan: hay reacción del personaje, pista y, tras 3 intentos, la opción «Ver solución». Acertar a la primera aplica `efectos_primer_intento`.
+- Las reacciones son objetos `{"personaje", "expresion", "texto", "traduccion"}`.
+
+**Pautas de lenguaje** (del documento de diseño): las opciones pueden ser todas correctas y diferir en registro (educado, seco, de confianza). Una expresión informal correcta, como «E aí, beleza?», no se trata como error: el personaje reacciona según el contexto y se explica el matiz.
+
+## Datos del jugador
+
+Las partidas y los ajustes se guardan fuera del proyecto, en la carpeta de usuario de Godot:
+
+- Windows: `%APPDATA%\ExpresoSaudade\`
+- Linux: `~/.local/share/ExpresoSaudade/`
+- macOS: `~/Library/Application Support/ExpresoSaudade/`
+
+Contiene `preferencias.cfg` y `partidas/ranura_N.json` (más `.bak` con la copia anterior). «Borrar todos los datos» elimina solo esos archivos.
+
+## Supuestos y decisiones
+
+- **Godot 4.3+ y renderizador Compatibility**, para que funcione en equipos modestos y facilite llevarlo a web más adelante.
+- **JSON propio en lugar de Dialogue Manager**, para no depender de un plugin en esta base. El formato es sencillo de migrar si más adelante se adopta.
+- **Ventana base de 1280×720 con estirado `canvas_items` y aspecto `expand`:** en 16:10 aparece más espacio vertical en lugar de deformar la imagen. Los paneles usan anclas y contenedores, y los textos largos se desplazan.
+- **Pantalla completa sin bordes** usa el modo `WINDOW_MODE_FULLSCREEN` de Godot (no exclusivo), que toma la resolución nativa del monitor. La resolución elegida se recuerda y se aplica al volver a ventana. Si no cabe en el monitor, la ventana se reduce manteniendo la proporción.
+- **Texto grande** sube el tamaño base de letra de 20 a 26 puntos en todo el juego.
+- **Tres ranuras manuales.** «Continuar» carga la partida válida más reciente. Guardar sobrescribe sin pedir confirmación, pero conserva la versión anterior como respaldo.
+- **Al guardar a mitad de capítulo** se recuerda el nodo visible. Los efectos se aplican al elegir o al pasar por nodos de efecto, por eso cargar no los repite.
+- **Repetir un capítulo** completado vuelve a aplicar sus efectos. Habrá que decidir si se quiere así.
+- **Carlos habla en español con palabras en portugués** y los pasajeros hablan en portugués con traducción de apoyo, siguiendo la idea de «rutas de inmersión».
+- **Volumen:** el control ya ajusta el bus principal, aunque esta base aún no tiene sonidos.
+
+## Pendiente
+
+- Gestión completa del tren (componente de *management sim*).
+- Voces y audio de pronunciación en el cuaderno.
+- Repetición espaciada (pasajeros recurrentes que retoman vocabulario).
+- Capítulos de Alfama, Belém, Sintra y Cascais, y guion definitivo de Cais do Sodré.
+- Distribución de niveles A1–B2 entre paradas.
+- Arte, retratos con expresiones, música y efectos de sonido.
+- Finales globales según las acciones del jugador.
+- Exportación: al crear un ajuste de exportación, añade `*.json` en **Recursos > Filtros para exportar archivos que no son recursos**, o el contenido no se incluirá.
+
+## Lista de comprobación manual
+
+1. **Arranque:** F5 abre el menú principal sin errores en la consola. «Continuar» está desactivado si no hay partidas.
+2. **Navegación:** abre y cierra Ajustes, Cómo jugar y Créditos con el botón y con Esc. Recorre el menú con Tab y flechas.
+3. **Capítulo:** Nuevo viaje → introducción de Carlos → saludo a Seu Raimundo. Prueba cada saludo en partidas distintas y comprueba que la reacción y el aviso de vínculo cambian.
+4. **Minijuego:** arrastra fichas, haz clic en ellas y suéltalas sobre otras para reordenar. Prueba un orden incorrecto (reacción y pista), «Sou eu o novo condutor» (pista específica), «Eu sou o condutor novo» (aceptada con matiz) y «Ver solución» tras 3 intentos.
+5. **Cierre:** termina con los tres finales (amable: formal + ánimo; cordial; frío: seco + «Hum.»). El resumen muestra vínculo, recuerdos y palabras.
+6. **Cuaderno, vínculos y mapa:** las palabras escuchadas aparecen y se pueden buscar; el medidor y los recuerdos se actualizan; el mapa marca Cais do Sodré como completada y las otras cuatro como «Sin contenido todavía».
+7. **Guardado:** Esc → Guardar en la ranura 1 a mitad del capítulo → Volver al menú → Continuar. Debe retomar en el mismo diálogo.
+8. **Archivo dañado:** con el juego cerrado, edita `ranura_1.json` y borra la mitad. Al cargar debe usarse el respaldo (si hay) o mostrarse «dañado» sin cerrarse el juego.
+9. **Pantalla:** prueba las cuatro resoluciones y la pantalla completa. Al salir de pantalla completa debe volver la resolución elegida. Activa texto grande y revisa que no haya controles cortados.
+10. **Borrar datos:** Ajustes → «Borrar todos los datos» → Cancelar no cambia nada. Repite y confirma: vuelve al menú, sin partidas y con los ajustes iniciales.

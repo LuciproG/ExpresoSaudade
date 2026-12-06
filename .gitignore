@@ -1,0 +1,34 @@
+# Caché de Godot 4 (los archivos *.import sí se versionan: guardan la configuración de importación)
+.godot/
+
+# Exportaciones y compilaciones
+/exportaciones/
+/build/
+*.pck
+*.exe
+*.x86_64
+*.apk
+*.zip
+
+# Partidas y datos locales (normalmente viven en user://, pero por si se copian aquí)
+partidas/
+*.cfg.bak
+preferencias.cfg
+ranura_*.json
+ranura_*.json.bak
+ranura_*.json.tmp
+
+# Herramientas locales, editores y sistema
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.mono/
+data_*/
+mono_crash.*.json
+*.tmp
+*.log
+__pycache__/

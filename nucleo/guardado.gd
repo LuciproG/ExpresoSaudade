@@ -1,0 +1,174 @@
+extends Node
+## Guardado y carga local de partidas.
+##
+## Cada ranura es un archivo JSON en user://partidas/. El estado se guarda como texto junto
+## con su suma MD5: si el archivo se corta o alguien lo edita mal, la suma no coincide y la
+## partida se considera dañada. Antes de sobrescribir una ranura válida se conserva una copia
+## de respaldo (.bak), que se usa automáticamente si el archivo principal está dañado.
+
+const CARPETA_POR_DEFECTO := "user://partidas"
+const NUMERO_RANURAS := 3
+const VERSION_FORMATO := 1
+const IDENTIFICADOR_JUEGO := "expreso_saudade"
+
+## Carpeta de partidas. Las pruebas automáticas la cambian para no tocar los datos reales.
+var carpeta := CARPETA_POR_DEFECTO
+
+
+func ruta_ranura(ranura: int) -> String:
+	return "%s/ranura_%d.json" % [carpeta, ranura]
+
+
+func ruta_respaldo(ranura: int) -> String:
+	return ruta_ranura(ranura) + ".bak"
+
+
+# --- Guardar ---------------------------------------------------------------------------
+
+## Guarda la partida actual. Devuelve {"ok": bool, "mensaje": String}.
+func guardar(ranura: int) -> Dictionary:
+	if ranura < 1 or ranura > NUMERO_RANURAS:
+		return _resultado(false, "La ranura %d no existe." % ranura)
+	if not EstadoPartida.en_partida:
+		return _resultado(false, "No hay ninguna partida en curso para guardar.")
+	var error := DirAccess.make_dir_recursive_absolute(carpeta)
+	if error != OK:
+		return _resultado(false, "No se pudo crear la carpeta de partidas (%s)." % error_string(error))
+
+	var texto_estado := JSON.stringify(EstadoPartida.a_diccionario(), "", true)
+	var envoltorio := {
+		"juego": IDENTIFICADOR_JUEGO,
+		"formato": VERSION_FORMATO,
+		"fecha": Time.get_datetime_string_from_system(false, true),
+		"marca_tiempo": Time.get_unix_time_from_system(),
+		"resumen": _resumen_partida(),
+		"estado": texto_estado,
+		"suma": texto_estado.md5_text(),
+	}
+	var ruta := ruta_ranura(ranura)
+	var temporal := ruta + ".tmp"
+	var archivo := FileAccess.open(temporal, FileAccess.WRITE)
+	if archivo == null:
+		return _resultado(false, "No se pudo escribir la partida (%s)." % error_string(FileAccess.get_open_error()))
+	archivo.store_string(JSON.stringify(envoltorio, "\t"))
+	archivo.close()
+
+	# Se escribe primero en un temporal: si el juego se cierra a mitad, la partida anterior sigue intacta.
+	if FileAccess.file_exists(ruta):
+		if _leer_y_validar(ruta)["ok"]:
+			DirAccess.copy_absolute(ruta, ruta_respaldo(ranura))
+		DirAccess.remove_absolute(ruta)
+	error = DirAccess.rename_absolute(temporal, ruta)
+	if error != OK:
+		return _resultado(false, "No se pudo completar el guardado (%s)." % error_string(error))
+	return _resultado(true, "Partida guardada en la ranura %d." % ranura)
+
+
+# --- Cargar ----------------------------------------------------------------------------
+
+## Carga una ranura en EstadoPartida. Devuelve {"ok": bool, "mensaje": String}.
+## Si el archivo principal está dañado y hay respaldo válido, se carga el respaldo.
+func cargar(ranura: int) -> Dictionary:
+	var lectura := _leer_y_validar(ruta_ranura(ranura))
+	var mensaje := "Partida de la ranura %d cargada." % ranura
+	if not lectura["ok"]:
+		var respaldo := _leer_y_validar(ruta_respaldo(ranura))
+		if not respaldo["ok"]:
+			return _resultado(false, lectura["mensaje"])
+		lectura = respaldo
+		mensaje = "La partida de la ranura %d estaba dañada. Se cargó su copia de respaldo anterior." % ranura
+	if not EstadoPartida.desde_diccionario(lectura["estado"]):
+		return _resultado(false, "La partida de la ranura %d tiene datos incompatibles con esta versión." % ranura)
+	return _resultado(true, mensaje)
+
+
+## Lee un archivo y comprueba que sea una partida íntegra.
+## Devuelve {"ok", "mensaje", "envoltorio", "estado"}.
+func _leer_y_validar(ruta: String) -> Dictionary:
+	var fallo := {"ok": false, "mensaje": "", "envoltorio": {}, "estado": {}}
+	if not FileAccess.file_exists(ruta):
+		fallo["mensaje"] = "La ranura está vacía."
+		return fallo
+	fallo["mensaje"] = "El archivo de partida está dañado y no se puede cargar."
+	var texto := FileAccess.get_file_as_string(ruta)
+	if texto.strip_edges().is_empty():
+		return fallo
+	var json := JSON.new()
+	if json.parse(texto) != OK or not json.data is Dictionary:
+		return fallo
+	var envoltorio: Dictionary = json.data
+	if str(envoltorio.get("juego", "")) != IDENTIFICADOR_JUEGO:
+		return fallo
+	if int(envoltorio.get("formato", 0)) > VERSION_FORMATO:
+		fallo["mensaje"] = "La partida se creó con una versión más nueva del juego."
+		return fallo
+	var texto_estado = envoltorio.get("estado")
+	if not texto_estado is String or texto_estado.md5_text() != str(envoltorio.get("suma", "")):
+		return fallo
+	var json_estado := JSON.new()
+	if json_estado.parse(texto_estado) != OK or not json_estado.data is Dictionary:
+		return fallo
+	return {"ok": true, "mensaje": "", "envoltorio": envoltorio, "estado": json_estado.data}
+
+
+# --- Información de ranuras ------------------------------------------------------------
+
+## Información para mostrar en la lista de ranuras:
+## {"existe", "valida", "solo_respaldo", "fecha", "resumen", "marca_tiempo"}
+func info_ranura(ranura: int) -> Dictionary:
+	var info := {"existe": false, "valida": false, "solo_respaldo": false, "fecha": "", "resumen": "", "marca_tiempo": 0.0}
+	var ruta := ruta_ranura(ranura)
+	info["existe"] = FileAccess.file_exists(ruta) or FileAccess.file_exists(ruta_respaldo(ranura))
+	if not info["existe"]:
+		return info
+	var lectura := _leer_y_validar(ruta)
+	if not lectura["ok"]:
+		lectura = _leer_y_validar(ruta_respaldo(ranura))
+		info["solo_respaldo"] = lectura["ok"]
+	if lectura["ok"]:
+		var envoltorio: Dictionary = lectura["envoltorio"]
+		info["valida"] = true
+		info["fecha"] = str(envoltorio.get("fecha", "")).replace("T", " ")
+		info["resumen"] = str(envoltorio.get("resumen", ""))
+		info["marca_tiempo"] = float(envoltorio.get("marca_tiempo", 0.0))
+	return info
+
+
+## Ranura válida guardada más recientemente, o -1 si no hay ninguna.
+func ranura_mas_reciente() -> int:
+	var mejor := -1
+	var mejor_tiempo := -1.0
+	for ranura in range(1, NUMERO_RANURAS + 1):
+		var info := info_ranura(ranura)
+		if info["valida"] and info["marca_tiempo"] > mejor_tiempo:
+			mejor = ranura
+			mejor_tiempo = info["marca_tiempo"]
+	return mejor
+
+
+## Borra solo los archivos que crea el juego: partidas, respaldos, temporales y preferencias.
+func borrar_todos_los_datos() -> void:
+	for ranura in range(1, NUMERO_RANURAS + 1):
+		for ruta in [ruta_ranura(ranura), ruta_respaldo(ranura), ruta_ranura(ranura) + ".tmp"]:
+			if FileAccess.file_exists(ruta):
+				DirAccess.remove_absolute(ruta)
+	if DirAccess.dir_exists_absolute(carpeta):
+		var directorio := DirAccess.open(carpeta)
+		# Solo se elimina la carpeta si quedó vacía, para no tocar nada ajeno.
+		if directorio and directorio.get_files().is_empty() and directorio.get_directories().is_empty():
+			DirAccess.remove_absolute(carpeta)
+	if FileAccess.file_exists(Preferencias.ruta_archivo):
+		DirAccess.remove_absolute(Preferencias.ruta_archivo)
+
+
+func _resumen_partida() -> String:
+	var partes: PackedStringArray = []
+	var estacion := Contenido.obtener_estacion(EstadoPartida.capitulo_actual)
+	partes.append(str(estacion.get("nombre", "En el mapa")))
+	partes.append("%d palabras" % EstadoPartida.vocabulario.size())
+	partes.append("%d recuerdos" % EstadoPartida.recuerdos.size())
+	return " · ".join(partes)
+
+
+func _resultado(ok: bool, mensaje: String) -> Dictionary:
+	return {"ok": ok, "mensaje": mensaje}

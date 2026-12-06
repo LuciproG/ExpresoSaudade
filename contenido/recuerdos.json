@@ -1,0 +1,19 @@
+{
+	"_nota": "Recuerdos desbloqueables (objetos decorativos o de ayuda). Se desbloquean desde los capítulos con el efecto «recuerdos».",
+	"recuerdos": {
+		"foto_itapua": {
+			"titulo": "Foto de Itapuã",
+			"descripcion": "Una foto gastada de la playa de Itapuã, en Salvador de Bahía. Seu Raimundo te la mostró al contarte de dónde viene.",
+			"personaje": "seu_raimundo",
+			"tipo": "objeto_decorativo",
+			"pista_bloqueado": "Quizá te lo cuente si le preguntas por su origen."
+		},
+		"anzol_da_sorte": {
+			"titulo": "Anzol da sorte",
+			"descripcion": "Un anzuelo viejo que le dio suerte a Seu Raimundo durante treinta años. Te lo regaló al bajarse del tren.",
+			"personaje": "seu_raimundo",
+			"tipo": "objeto_decorativo",
+			"pista_bloqueado": "Solo lo regala a quien se gana su confianza."
+		}
+	}
+}

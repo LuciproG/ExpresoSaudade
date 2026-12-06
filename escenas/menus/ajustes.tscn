@@ -1,0 +1,194 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://escenas/menus/ajustes.gd" id="1_ajustes"]
+
+[node name="PanelAjustes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ajustes")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.72)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+custom_minimum_size = Vector2(820, 600)
+
+[node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "Ajustes"
+
+[node name="Desplazamiento" type="ScrollContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/Panel/Columna/Desplazamiento"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="SeccionPantalla" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Pantalla"
+
+[node name="FilaResolucion" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaResolucion"]
+layout_mode = 2
+text = "Resolución de la ventana"
+custom_minimum_size = Vector2(340, 0)
+
+[node name="Resolucion" type="OptionButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaResolucion"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FilaPantallaCompleta" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaPantallaCompleta"]
+layout_mode = 2
+text = "Pantalla completa sin bordes"
+custom_minimum_size = Vector2(340, 0)
+
+[node name="PantallaCompleta" type="CheckButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaPantallaCompleta"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NotaPantalla" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+autowrap_mode = 3
+
+[node name="SeccionSonido" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Sonido"
+
+[node name="FilaVolumen" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
+layout_mode = 2
+text = "Volumen general"
+custom_minimum_size = Vector2(340, 0)
+
+[node name="Volumen" type="HSlider" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 80.0
+
+[node name="ValorVolumen" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80 %"
+custom_minimum_size = Vector2(80, 0)
+
+[node name="SeccionLectura" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Lectura"
+
+[node name="FilaTextoGrande" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTextoGrande"]
+layout_mode = 2
+text = "Texto grande"
+custom_minimum_size = Vector2(340, 0)
+
+[node name="TextoGrande" type="CheckButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTextoGrande"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FilaTraducciones" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTraducciones"]
+layout_mode = 2
+text = "Mostrar traducciones de apoyo"
+custom_minimum_size = Vector2(340, 0)
+
+[node name="Traducciones" type="CheckButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTraducciones"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="NotaTraducciones" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = "Las traducciones al español acompañan los diálogos en portugués. Puedes ocultarlas para practicar."
+autowrap_mode = 3
+
+[node name="SeccionDatos" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Datos"
+
+[node name="BorrarDatos" type="Button" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Borrar todos los datos"
+
+[node name="NotaDatos" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = "Elimina tus partidas guardadas y restablece los ajustes. Se pedirá confirmación."
+autowrap_mode = 3
+
+[node name="Volver" type="Button" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(220, 0)
+text = "Volver"
+
+[node name="ConfirmarBorrado" type="ConfirmationDialog" parent="."]
+unique_name_in_owner = true
+title = "Borrar todos los datos"
+initial_position = 2
+size = Vector2i(620, 280)
+ok_button_text = "Sí, borrar todo"
+cancel_button_text = "Cancelar"
+dialog_autowrap = true
+dialog_text = "Atención: se eliminarán de forma permanente todas tus partidas guardadas y los ajustes volverán a sus valores iniciales. Esta acción no se puede deshacer.
+
+¿Quieres borrar todos los datos del juego?"

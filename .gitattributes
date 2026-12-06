@@ -1,0 +1,5 @@
+# Normaliza los finales de línea para evitar diferencias entre Windows y Linux.
+* text=auto eol=lf
+*.png binary
+*.ogg binary
+*.wav binary

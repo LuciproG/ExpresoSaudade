@@ -1,0 +1,84 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://escenas/menus/creditos.gd" id="1_creditos"]
+
+[node name="PanelCreditos" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_creditos")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.72)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+custom_minimum_size = Vector2(820, 580)
+
+[node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "Créditos"
+
+[node name="Desplazamiento" type="ScrollContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/Panel/Columna/Desplazamiento"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="Texto" type="RichTextLabel" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+bbcode_enabled = true
+fit_content = true
+text = "[center][b]Expreso Saudade[/b]
+Base de desarrollo 0.1.0[/center]
+
+[b]Idea, ambientación y diseño[/b]
+Equipo de Expreso Saudade (nombres pendientes).
+
+[b]Guion de Cais do Sodré[/b]
+Contenido provisional escrito para demostrar las mecánicas.
+
+[b]Gráficos y sonido[/b]
+Recursos provisionales.
+
+[b]Motor[/b]
+Hecho con Godot Engine (godotengine.org), licencia MIT.
+© 2014-presente, colaboradores de Godot Engine.
+© 2007-2014, Juan Linietsky, Ariel Manzur."
+
+[node name="Volver" type="Button" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(220, 0)
+text = "Volver"

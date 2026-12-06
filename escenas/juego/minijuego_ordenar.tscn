@@ -1,0 +1,143 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://escenas/juego/minijuego_ordenar.gd" id="1_minijuego_ordenar"]
+[ext_resource type="Script" path="res://escenas/juego/zona_palabras.gd" id="2_zona_palabras"]
+
+[node name="MinijuegoOrdenar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_minijuego_ordenar")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.6)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+custom_minimum_size = Vector2(960, 0)
+
+[node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Arma la frase"
+
+[node name="Consigna" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+
+[node name="Significado" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+autowrap_mode = 3
+
+[node name="EtiquetaFrase" type="Label" parent="Centro/Panel/Columna"]
+layout_mode = 2
+text = "Tu frase:"
+
+[node name="MarcoFrase" type="PanelContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+theme_type_variation = &"Marco"
+
+[node name="ZonaFrase" type="HFlowContainer" parent="Centro/Panel/Columna/MarcoFrase"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+script = ExtResource("2_zona_palabras")
+
+[node name="EtiquetaBanco" type="Label" parent="Centro/Panel/Columna"]
+layout_mode = 2
+text = "Palabras disponibles (arrástralas o haz clic en ellas):"
+
+[node name="MarcoBanco" type="PanelContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+theme_type_variation = &"Marco"
+
+[node name="ZonaBanco" type="HFlowContainer" parent="Centro/Panel/Columna/MarcoBanco"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+mouse_filter = 0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+script = ExtResource("2_zona_palabras")
+
+[node name="Reaccion" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+
+[node name="ReaccionTraduccion" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+autowrap_mode = 3
+
+[node name="Pista" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Pista"
+text = ""
+autowrap_mode = 3
+
+[node name="Botones" type="HBoxContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="PedirPista" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pedir pista"
+
+[node name="Devolver" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Devolver palabras"
+
+[node name="Solucion" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Ver solución"
+
+[node name="Comprobar" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Comprobar"
+
+[node name="Continuar" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Continuar"

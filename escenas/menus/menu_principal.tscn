@@ -1,0 +1,167 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://escenas/menus/menu_principal.gd" id="1_menu_principal"]
+[ext_resource type="PackedScene" path="res://escenas/menus/ajustes.tscn" id="2_ajustes"]
+[ext_resource type="PackedScene" path="res://escenas/menus/como_jugar.tscn" id="3_como_jugar"]
+[ext_resource type="PackedScene" path="res://escenas/menus/creditos.tscn" id="4_creditos"]
+
+[node name="MenuPrincipal" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu_principal")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.063, 0.094, 0.149, 1)
+
+[node name="Rio" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.78
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.075, 0.16, 0.25, 1)
+
+[node name="Rieles" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.78
+anchor_right = 1.0
+anchor_bottom = 0.78
+offset_bottom = 6.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.949, 0.761, 0.188, 0.85)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Columna" type="VBoxContainer" parent="Centro"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Titulo" type="Label" parent="Centro/Columna"]
+layout_mode = 2
+theme_type_variation = &"Titulo"
+text = "Expreso Saudade"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 60
+
+[node name="Lema" type="Label" parent="Centro/Columna"]
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = "Una novela visual para aprender portugués de Brasil a bordo de un tren en Lisboa"
+horizontal_alignment = 1
+
+[node name="Espacio" type="Control" parent="Centro/Columna"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 12)
+
+[node name="Nuevo" type="Button" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(360, 0)
+text = "Nuevo viaje"
+
+[node name="Continuar" type="Button" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(360, 0)
+text = "Continuar"
+
+[node name="AyudaContinuar" type="Label" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+horizontal_alignment = 1
+
+[node name="Ajustes" type="Button" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(360, 0)
+text = "Ajustes"
+
+[node name="ComoJugar" type="Button" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(360, 0)
+text = "Cómo jugar"
+
+[node name="Creditos" type="Button" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(360, 0)
+text = "Créditos"
+
+[node name="Salir" type="Button" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(360, 0)
+text = "Salir"
+
+[node name="Aviso" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 40.0
+offset_top = 20.0
+offset_right = -40.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme_type_variation = &"Pista"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -420.0
+offset_top = -44.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"Traduccion"
+horizontal_alignment = 2
+text = "v0.1.0 · base de desarrollo"
+
+[node name="PanelAjustes" parent="." instance=ExtResource("2_ajustes")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelComoJugar" parent="." instance=ExtResource("3_como_jugar")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelCreditos" parent="." instance=ExtResource("4_creditos")]
+unique_name_in_owner = true
+visible = false

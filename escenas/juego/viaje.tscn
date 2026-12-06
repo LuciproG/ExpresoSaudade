@@ -1,0 +1,128 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://escenas/juego/viaje.gd" id="1_viaje"]
+[ext_resource type="PackedScene" path="res://escenas/juego/reproductor_dialogo.tscn" id="2_reproductor_dialogo"]
+[ext_resource type="PackedScene" path="res://escenas/juego/mapa.tscn" id="3_mapa"]
+[ext_resource type="PackedScene" path="res://escenas/juego/cuaderno.tscn" id="4_cuaderno"]
+[ext_resource type="PackedScene" path="res://escenas/juego/vinculos.tscn" id="5_vinculos"]
+[ext_resource type="PackedScene" path="res://escenas/menus/menu_pausa.tscn" id="6_menu_pausa"]
+
+[node name="Viaje" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_viaje")
+
+[node name="Fondo" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.11, 0.16, 0.24, 1)
+
+[node name="Rio" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.07, 0.15, 0.24, 1)
+
+[node name="NombreFondo" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+anchor_top = 0.18
+anchor_bottom = 0.4
+grow_horizontal = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+modulate = Color(1, 1, 1, 0.08)
+theme_override_font_sizes/font_size = 96
+text = ""
+
+[node name="Reproductor" parent="." instance=ExtResource("2_reproductor_dialogo")]
+unique_name_in_owner = true
+
+[node name="Barra" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.0
+grow_horizontal = 2
+theme_type_variation = &"BarraSuperior"
+
+[node name="Fila" type="HBoxContainer" parent="Barra"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Estacion" type="Label" parent="Barra/Fila"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Expreso Saudade"
+size_flags_horizontal = 3
+vertical_alignment = 1
+clip_text = true
+
+[node name="BotonMapa" type="Button" parent="Barra/Fila"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mapa"
+
+[node name="BotonCuaderno" type="Button" parent="Barra/Fila"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cuaderno"
+
+[node name="BotonVinculos" type="Button" parent="Barra/Fila"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Vínculos"
+
+[node name="BotonPausa" type="Button" parent="Barra/Fila"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pausa (Esc)"
+
+[node name="Aviso" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 200.0
+offset_top = 62.0
+offset_right = -200.0
+offset_bottom = 100.0
+grow_horizontal = 2
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0)
+theme_type_variation = &"Pista"
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="PanelMapa" parent="." instance=ExtResource("3_mapa")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelCuaderno" parent="." instance=ExtResource("4_cuaderno")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelVinculos" parent="." instance=ExtResource("5_vinculos")]
+unique_name_in_owner = true
+visible = false
+
+[node name="MenuPausa" parent="." instance=ExtResource("6_menu_pausa")]
+unique_name_in_owner = true
