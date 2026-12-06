@@ -36,6 +36,11 @@ func cerrar() -> void:
 	get_tree().paused = false
 
 
+## Pide confirmación para volver al menú principal (también se usa desde la pantalla de cierre).
+func pedir_volver_al_menu() -> void:
+	_confirmar_salida.popup_centered()
+
+
 func esta_abierto() -> bool:
 	return _raiz.visible
 

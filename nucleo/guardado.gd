@@ -46,21 +46,37 @@ func guardar(ranura: int) -> Dictionary:
 		"suma": texto_estado.md5_text(),
 	}
 	var ruta := ruta_ranura(ranura)
+	var respaldo := ruta_respaldo(ranura)
 	var temporal := ruta + ".tmp"
 	var archivo := FileAccess.open(temporal, FileAccess.WRITE)
 	if archivo == null:
-		return _resultado(false, "No se pudo escribir la partida (%s)." % error_string(FileAccess.get_open_error()))
+		return _resultado(false, "No se pudo escribir la partida (%s). Comprueba el espacio libre y los permisos." % error_string(FileAccess.get_open_error()))
 	archivo.store_string(JSON.stringify(envoltorio, "\t"))
 	archivo.close()
 
-	# Se escribe primero en un temporal: si el juego se cierra a mitad, la partida anterior sigue intacta.
+	# 1) El temporal debe leerse bien antes de tocar nada: si el disco falló, la partida anterior sigue intacta.
+	if not _leer_y_validar(temporal)["ok"]:
+		DirAccess.remove_absolute(temporal)
+		return _resultado(false, "La partida no se escribió correctamente (¿disco lleno?). Se conserva la partida anterior.")
+
+	# 2) La partida anterior válida pasa a ser el respaldo. Si no se puede copiar, no se sigue.
 	if FileAccess.file_exists(ruta):
 		if _leer_y_validar(ruta)["ok"]:
-			DirAccess.copy_absolute(ruta, ruta_respaldo(ranura))
-		DirAccess.remove_absolute(ruta)
+			error = DirAccess.copy_absolute(ruta, respaldo)
+			if error != OK or not _leer_y_validar(respaldo)["ok"]:
+				DirAccess.remove_absolute(temporal)
+				return _resultado(false, "No se pudo crear la copia de respaldo (%s). Se conserva la partida anterior." % error_string(error))
+		error = DirAccess.remove_absolute(ruta)
+		if error != OK:
+			DirAccess.remove_absolute(temporal)
+			return _resultado(false, "No se pudo reemplazar la partida anterior (%s). Se conserva tal como estaba." % error_string(error))
+
+	# 3) El temporal ocupa su lugar. Si falla, se recupera el respaldo para no dejar la ranura vacía.
 	error = DirAccess.rename_absolute(temporal, ruta)
 	if error != OK:
-		return _resultado(false, "No se pudo completar el guardado (%s)." % error_string(error))
+		if FileAccess.file_exists(respaldo):
+			DirAccess.copy_absolute(respaldo, ruta)
+		return _resultado(false, "No se pudo completar el guardado (%s). La ranura conserva la partida anterior." % error_string(error))
 	return _resultado(true, "Partida guardada en la ranura %d." % ranura)
 
 

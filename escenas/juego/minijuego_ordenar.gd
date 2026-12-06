@@ -5,6 +5,8 @@ extends Control
 ## el pasajero reacciona, se ofrece una pista y, tras varios intentos, se puede ver la solución.
 
 signal terminado(resultado: Dictionary)
+## Se emite cada vez que cambia el ejercicio, para poder guardarlo y retomarlo tal cual.
+signal estado_cambiado(estado: Dictionary)
 
 ## Intentos fallidos tras los que aparece el botón «Ver solución».
 const INTENTOS_PARA_SOLUCION := 3
@@ -38,10 +40,16 @@ func _ready() -> void:
 	_boton_comprobar.pressed.connect(_comprobar)
 	_boton_continuar.pressed.connect(_continuar)
 	Preferencias.preferencias_cambiadas.connect(_actualizar_traducciones)
+	_zona_frase.contenido_cambiado.connect(_avisar_estado)
+	_zona_banco.contenido_cambiado.connect(_avisar_estado)
+	# Soltar una ficha en el borde del marco también cuenta como soltarla en su zona.
+	for zona in [_zona_frase, _zona_banco]:
+		zona.get_parent().set_drag_forwarding(Callable(), zona._can_drop_data, zona._drop_data)
 
 
 ## Prepara el ejercicio con los datos del nodo y lo muestra.
-func iniciar(datos: Dictionary) -> void:
+## Si se pasa un estado guardado válido (ver obtener_estado), se retoma tal como estaba.
+func iniciar(datos: Dictionary, estado_guardado: Dictionary = {}) -> void:
 	_datos = datos
 	_intentos = 0
 	_pistas_usadas = 0
@@ -57,16 +65,70 @@ func iniciar(datos: Dictionary) -> void:
 	_zona_frase.vaciar()
 	_zona_banco.vaciar()
 	var palabras: Array = datos.get("palabras", []).duplicate()
-	_barajar(palabras)
+	var restaurado := _estado_valido(estado_guardado, palabras)
+	var en_frase: Array = []
+	if restaurado:
+		en_frase = estado_guardado["frase"]
+		palabras = estado_guardado["banco"]
+		_intentos = int(estado_guardado.get("intentos", 0))
+		_pistas_usadas = int(estado_guardado.get("pistas_usadas", 0))
+		_solucion_vista = bool(estado_guardado.get("solucion_vista", false))
+		_resuelto = bool(estado_guardado.get("resuelto", false))
+		_indice_reaccion = int(estado_guardado.get("indice_reaccion", 0))
+	else:
+		_barajar(palabras)
+	for palabra in en_frase:
+		_zona_frase.add_child(_crear_ficha(str(palabra)))
 	for palabra in palabras:
-		var ficha := FichaPalabra.new(str(palabra))
-		ficha.pulsada.connect(_al_pulsar_ficha)
-		_zona_banco.add_child(ficha)
+		_zona_banco.add_child(_crear_ficha(str(palabra)))
 	_poner_estado_botones()
+	if restaurado and _intentos >= INTENTOS_PARA_SOLUCION and not _resuelto:
+		_boton_solucion.show()
+	if restaurado and _resuelto:
+		_mostrar_reaccion(_datos.get("reaccion_exito", {}), "")
 	_actualizar_traducciones()
 	show()
 	if _zona_banco.get_child_count() > 0:
 		Foco.enfocar_luego(_zona_banco.get_child(0))
+
+
+func _crear_ficha(palabra: String) -> FichaPalabra:
+	var ficha := FichaPalabra.new(palabra)
+	ficha.pulsada.connect(_al_pulsar_ficha)
+	return ficha
+
+
+## Estado actual del ejercicio, listo para guardarse en JSON.
+func obtener_estado() -> Dictionary:
+	return {
+		"frase": _zona_frase.palabras(),
+		"banco": _zona_banco.palabras(),
+		"intentos": _intentos,
+		"pistas_usadas": _pistas_usadas,
+		"solucion_vista": _solucion_vista,
+		"resuelto": _resuelto,
+		"indice_reaccion": _indice_reaccion,
+	}
+
+
+## Un estado guardado solo se usa si contiene exactamente las palabras del ejercicio.
+func _estado_valido(estado: Dictionary, palabras: Array) -> bool:
+	if not estado.get("frase") is Array or not estado.get("banco") is Array:
+		return false
+	var guardadas: Array = []
+	for palabra in estado["frase"] + estado["banco"]:
+		guardadas.append(str(palabra))
+	var esperadas: Array = []
+	for palabra in palabras:
+		esperadas.append(str(palabra))
+	guardadas.sort()
+	esperadas.sort()
+	return guardadas == esperadas
+
+
+func _avisar_estado() -> void:
+	if visible:
+		estado_cambiado.emit(obtener_estado())
 
 
 func _barajar(palabras: Array) -> void:
@@ -100,6 +162,7 @@ func _comprobar() -> void:
 		_mostrar_reaccion({}, "Todavía quedan palabras en el banco. Usa todas para armar la frase.")
 		return
 	_intentos += 1
+	_avisar_estado()
 
 	# 1) Respuestas válidas: se acepta y se felicita.
 	if not _buscar_respuesta(frase).is_empty():
@@ -153,6 +216,7 @@ func _pedir_pista() -> void:
 		_pista.text = "Ya no quedan más pistas. Puedes ver la solución."
 		_boton_solucion.show()
 	_pistas_usadas += 1
+	_avisar_estado()
 
 
 ## Coloca las fichas en el orden de la primera respuesta válida.
@@ -170,6 +234,7 @@ func _ver_solucion() -> void:
 
 func _resolver(reaccion: Dictionary, nota: String) -> void:
 	_resuelto = true
+	_avisar_estado()
 	_mostrar_reaccion(reaccion, nota)
 	_poner_estado_botones()
 	Foco.enfocar_luego(_boton_continuar)

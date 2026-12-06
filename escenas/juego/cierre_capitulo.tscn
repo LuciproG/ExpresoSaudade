@@ -1,0 +1,97 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://escenas/juego/cierre_capitulo.gd" id="1_cierre_capitulo"]
+
+[node name="PanelCierre" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cierre_capitulo")
+cerrable = false
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.8)
+
+[node name="Centro" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro"]
+layout_mode = 2
+custom_minimum_size = Vector2(900, 600)
+
+[node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+horizontal_alignment = 1
+text = "Fin del capítulo"
+
+[node name="Subtitulo" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="Desplazamiento" type="ScrollContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Contenido" type="VBoxContainer" parent="Centro/Panel/Columna/Desplazamiento"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Aviso" type="Label" parent="Centro/Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Pista"
+horizontal_alignment = 1
+autowrap_mode = 3
+text = ""
+
+[node name="Botones" type="HBoxContainer" parent="Centro/Panel/Columna"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="Repetir" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Repetir capítulo"
+
+[node name="Repasar" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Repasar palabras"
+
+[node name="VerMapa" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ver mapa"
+
+[node name="VolverMenu" type="Button" parent="Centro/Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volver al menú"

@@ -40,7 +40,10 @@ var _tema: Theme
 
 
 func _ready() -> void:
-	_tema = load(RUTA_TEMA) as Theme
+	# Se usa el mismo objeto que el tema del proyecto, para que el cambio llegue a todas partes.
+	_tema = ThemeDB.get_project_theme()
+	if _tema == null:
+		_tema = load(RUTA_TEMA) as Theme
 	if _tema == null:
 		_tema = Theme.new()
 	cargar()
@@ -188,9 +191,12 @@ func aplicar_volumen() -> void:
 	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(volumen, 0.0001)))
 
 
-## El tema se asigna a la ventana raíz, así todas las escenas heredan el tamaño de letra.
+## El tema es el «tema del proyecto» (Proyecto > Configuración > GUI > Tema), así llega también
+## a los controles bajo un CanvasLayer (pausa) y a los diálogos. Al cambiar el tamaño de letra
+## se avisa a todo el árbol para que los controles se vuelvan a dibujar.
 func aplicar_texto() -> void:
 	_tema.default_font_size = TAMANO_TEXTO_GRANDE if texto_grande else TAMANO_TEXTO_NORMAL
 	var raiz := get_tree().root
 	raiz.theme = null
 	raiz.theme = _tema
+	raiz.propagate_notification(Control.NOTIFICATION_THEME_CHANGED)

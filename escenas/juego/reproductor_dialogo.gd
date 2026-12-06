@@ -15,6 +15,7 @@ const MAXIMO_SALTOS := 100
 var _capitulo: Dictionary = {}
 var _id_capitulo := ""
 var _nodo: Dictionary = {}
+var _id_nodo := ""
 var _tween_texto: Tween
 
 @onready var _mensaje_vacio: Label = %MensajeVacio
@@ -37,6 +38,7 @@ func _ready() -> void:
 	_siguiente.pressed.connect(_avanzar)
 	_caja.gui_input.connect(_al_pulsar_caja)
 	_minijuego.terminado.connect(_al_terminar_minijuego)
+	_minijuego.estado_cambiado.connect(_al_cambiar_minijuego)
 	Preferencias.preferencias_cambiadas.connect(_actualizar_traducciones)
 	mostrar_vacio()
 
@@ -94,10 +96,16 @@ func _ir_a(id_nodo: String) -> void:
 
 func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 	_nodo = nodo
+	_id_nodo = id_nodo
 	# Solo se guarda la posición en nodos visibles: al cargar, los efectos no se repiten.
 	EstadoPartida.nodo_actual = id_nodo
-	for id_vocablo in nodo.get("vocabulario", []):
-		EstadoPartida.registrar_vocablo(id_vocablo)
+	# Al volver a mostrar el mismo nodo tras cargar, su vocabulario no se cuenta otra vez.
+	if EstadoPartida.nodo_registrado != id_nodo:
+		EstadoPartida.nodo_registrado = id_nodo
+		for id_vocablo in nodo.get("vocabulario", []):
+			EstadoPartida.registrar_vocablo(id_vocablo)
+	if str(EstadoPartida.estado_minijuego.get("nodo", "")) != id_nodo:
+		EstadoPartida.estado_minijuego.clear()
 	_panel_opciones.hide()
 	_caja.show()
 	_mostrar_personaje(str(nodo.get("personaje", "")), str(nodo.get("expresion", "")))
@@ -114,12 +122,12 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 		"ordenar":
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
 			_siguiente.hide()
-			_minijuego.iniciar(nodo)
+			_minijuego.iniciar(nodo, EstadoPartida.estado_minijuego)
 		"fin":
 			_mostrar_personaje("", "")
 			_nombre.text = str(nodo.get("titulo", "Fin del capítulo"))
-			_escribir(str(nodo.get("texto", "")) + "\n\n" + _resumen_capitulo(), "")
-			_siguiente.text = "Ir al mapa"
+			_escribir(str(nodo.get("texto", "")), "")
+			_siguiente.text = "Ver resumen"
 			_siguiente.show()
 			Foco.enfocar_luego(_siguiente)
 		var desconocido:
@@ -143,13 +151,15 @@ func _mostrar_personaje(id_personaje: String, id_expresion: String) -> void:
 func _escribir(texto: String, traduccion: String) -> void:
 	_texto.text = texto
 	_traduccion.text = traduccion
-	_actualizar_traducciones()
 	if _tween_texto:
 		_tween_texto.kill()
 	_texto.visible_ratio = 0.0
+	_actualizar_traducciones()
 	var duracion := maxf(0.1, texto.length() / VELOCIDAD_TEXTO)
 	_tween_texto = create_tween()
 	_tween_texto.tween_property(_texto, "visible_ratio", 1.0, duracion)
+	# La traducción aparece cuando el portugués termina de escribirse.
+	_tween_texto.tween_callback(_actualizar_traducciones)
 
 
 func _texto_completo() -> bool:
@@ -160,6 +170,7 @@ func _completar_texto() -> void:
 	if _tween_texto:
 		_tween_texto.kill()
 	_texto.visible_ratio = 1.0
+	_actualizar_traducciones()
 
 
 func _crear_opciones(opciones: Array) -> void:
@@ -196,7 +207,13 @@ func _elegir(opcion: Dictionary) -> void:
 	_ir_a(str(opcion.get("siguiente", "")))
 
 
+func _al_cambiar_minijuego(estado: Dictionary) -> void:
+	EstadoPartida.estado_minijuego = estado.duplicate(true)
+	EstadoPartida.estado_minijuego["nodo"] = _id_nodo
+
+
 func _al_terminar_minijuego(resultado: Dictionary) -> void:
+	EstadoPartida.estado_minijuego.clear()
 	EstadoPartida.aplicar_efectos(_nodo.get("efectos", {}))
 	if resultado.get("primer_intento", false):
 		EstadoPartida.aplicar_efectos(_nodo.get("efectos_primer_intento", {}))
@@ -233,25 +250,9 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 func _actualizar_traducciones() -> void:
 	var mostrar := Preferencias.mostrar_traducciones
-	_traduccion.visible = mostrar and _traduccion.text != ""
+	_traduccion.visible = mostrar and _traduccion.text != "" and _texto_completo()
 	for etiqueta in get_tree().get_nodes_in_group("traducciones_opciones"):
 		etiqueta.visible = mostrar
-
-
-## Resumen de consecuencias que se muestra en el cierre provisional.
-func _resumen_capitulo() -> String:
-	var lineas: PackedStringArray = ["[b]Consecuencias de este viaje[/b]"]
-	for id_personaje in _capitulo.get("pasajeros", []):
-		var valor := EstadoPartida.obtener_vinculo(id_personaje)
-		lineas.append("• Vínculo con %s: %d/%d (%s)" % [Contenido.nombre_personaje(id_personaje), valor, EstadoPartida.VINCULO_MAXIMO, EstadoPartida.nombre_nivel_vinculo(valor)])
-		for id_recuerdo in Contenido.recuerdos:
-			var recuerdo: Dictionary = Contenido.recuerdos[id_recuerdo]
-			if recuerdo.get("personaje", "") == id_personaje:
-				var estado := "desbloqueado" if EstadoPartida.tiene_recuerdo(id_recuerdo) else "bloqueado"
-				var titulo := str(recuerdo.get("titulo", "")) if EstadoPartida.tiene_recuerdo(id_recuerdo) else "???"
-				lineas.append("• Recuerdo «%s»: %s" % [titulo, estado])
-	lineas.append("• Palabras en el cuaderno: %d" % EstadoPartida.vocabulario.size())
-	return "\n".join(lineas)
 
 
 func _mostrar_error(mensaje: String) -> void:

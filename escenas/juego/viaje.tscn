@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://escenas/juego/viaje.gd" id="1_viaje"]
 [ext_resource type="PackedScene" path="res://escenas/juego/reproductor_dialogo.tscn" id="2_reproductor_dialogo"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://escenas/juego/cuaderno.tscn" id="4_cuaderno"]
 [ext_resource type="PackedScene" path="res://escenas/juego/vinculos.tscn" id="5_vinculos"]
 [ext_resource type="PackedScene" path="res://escenas/menus/menu_pausa.tscn" id="6_menu_pausa"]
+[ext_resource type="PackedScene" path="res://escenas/juego/cierre_capitulo.tscn" id="7_cierre_capitulo"]
 
 [node name="Viaje" type="Control"]
 layout_mode = 3
@@ -111,6 +112,10 @@ theme_type_variation = &"Pista"
 horizontal_alignment = 1
 autowrap_mode = 3
 text = ""
+
+[node name="PanelCierre" parent="." instance=ExtResource("7_cierre_capitulo")]
+unique_name_in_owner = true
+visible = false
 
 [node name="PanelMapa" parent="." instance=ExtResource("3_mapa")]
 unique_name_in_owner = true

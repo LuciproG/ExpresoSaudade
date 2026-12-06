@@ -21,6 +21,7 @@ func _ready() -> void:
 	_probar_contenido()
 	_probar_recorrido_capitulo()
 	_probar_guardado_y_carga()
+	_probar_modo_practica()
 	_probar_archivos_danados()
 	_probar_preferencias()
 	_probar_borrado()
@@ -106,6 +107,33 @@ func _probar_guardado_y_carga() -> void:
 	_comprobar(EstadoPartida.nodo_actual == "raimundo_2", "la posición en la historia se conserva")
 	_comprobar(Guardado.ranura_mas_reciente() == 1, "Continuar encuentra la ranura 1")
 	_comprobar(not Guardado.cargar(2)["ok"], "una ranura vacía no se carga")
+
+
+## Repetir un capítulo completado no debe acumular vínculo, recuerdos ni marcas.
+func _probar_modo_practica() -> void:
+	print("Modo práctica")
+	var nodos: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
+	EstadoPartida.nueva_partida()
+	EstadoPartida.aplicar_efectos(nodos["conocer_raimundo"]["efectos"])
+	EstadoPartida.aplicar_efectos(nodos["eleccion_saludo"]["opciones"][0]["efectos"])
+	EstadoPartida.completar_capitulo()
+	var vinculo_real := EstadoPartida.obtener_vinculo("seu_raimundo")
+	_comprobar(EstadoPartida.estacion_completada("cais_do_sodre"), "el capítulo queda completado")
+	EstadoPartida.iniciar_capitulo("cais_do_sodre")
+	_comprobar(EstadoPartida.en_practica(), "repetir una parada completada entra en modo práctica")
+	_comprobar(not EstadoPartida.conoce_a("seu_raimundo"), "la práctica parte del estado previo al capítulo")
+	# Guardar y cargar en mitad de la práctica conserva el respaldo.
+	Guardado.guardar(1)
+	EstadoPartida.reiniciar()
+	Guardado.cargar(1)
+	_comprobar(EstadoPartida.en_practica(), "la práctica sobrevive a guardar y cargar")
+	EstadoPartida.aplicar_efectos(nodos["conocer_raimundo"]["efectos"])
+	EstadoPartida.aplicar_efectos(nodos["eleccion_saludo"]["opciones"][2]["efectos"])
+	EstadoPartida.completar_capitulo()
+	_comprobar(EstadoPartida.obtener_vinculo("seu_raimundo") == vinculo_real, "al terminar la práctica se recupera el vínculo real")
+	_comprobar(EstadoPartida.tiene_marca("saludo_formal") and not EstadoPartida.tiene_marca("saludo_seco"), "las decisiones de la práctica no se mezclan con las reales")
+	_comprobar(not EstadoPartida.en_practica(), "se sale del modo práctica")
+	Guardado.borrar_todos_los_datos()
 
 
 func _probar_archivos_danados() -> void:
@@ -194,6 +222,7 @@ func _probar_escenas() -> void:
 		"res://escenas/juego/vinculos.tscn",
 		"res://escenas/juego/minijuego_ordenar.tscn",
 		"res://escenas/juego/reproductor_dialogo.tscn",
+		"res://escenas/juego/cierre_capitulo.tscn",
 		"res://escenas/juego/viaje.tscn",
 	]
 	for ruta in escenas:
@@ -231,6 +260,14 @@ func _probar_escenas() -> void:
 	_comprobar(terminado[0], "el capítulo se puede recorrer de principio a fin")
 	_comprobar(EstadoPartida.tiene_recuerdo("anzol_da_sorte"), "el camino amable desbloquea el anzuelo")
 	_comprobar(EstadoPartida.vocabulario.size() >= 10, "el cuaderno registra el vocabulario escuchado")
+
+	# Retomar el mismo diálogo tras cargar no vuelve a contar sus palabras.
+	EstadoPartida.nueva_partida()
+	reproductor.iniciar("cais_do_sodre", "raimundo_1")
+	var veces := int(EstadoPartida.vocabulario.get("bom_dia", 0))
+	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
+	reproductor.iniciar("cais_do_sodre", EstadoPartida.nodo_actual)
+	_comprobar(veces == 1 and int(EstadoPartida.vocabulario.get("bom_dia", 0)) == 1, "cargar no vuelve a contar el vocabulario del diálogo visible")
 	reproductor.queue_free()
 	await get_tree().process_frame
 
@@ -264,6 +301,22 @@ func _probar_minijuego() -> void:
 	minijuego._comprobar()
 	minijuego._continuar()
 	_comprobar(resultado[0].get("primer_intento") == true, "acertar a la primera se reconoce")
+
+	# Guardar a mitad del ejercicio conserva fichas e intentos: no se recupera la bonificación.
+	minijuego.iniciar(datos)
+	_colocar(minijuego, ["condutor", "Eu", "o", "sou", "novo"])
+	minijuego._comprobar()
+	_colocar(minijuego, ["Eu", "sou"])
+	var estado: Dictionary = JSON.parse_string(JSON.stringify(minijuego.obtener_estado()))
+	minijuego.iniciar(datos, estado)
+	_comprobar(str(minijuego._zona_frase.palabras()) == str(["Eu", "sou"]), "al retomar, las fichas siguen donde estaban")
+	_colocar(minijuego, ["Eu", "sou", "o", "novo", "condutor"])
+	minijuego._comprobar()
+	minijuego._continuar()
+	_comprobar(resultado[0].get("primer_intento") == false and resultado[0].get("intentos") == 2, "al retomar se conservan los intentos y no hay bonificación")
+	var estado_raro := {"frase": ["Eu", "sou", "hacker"], "banco": []}
+	minijuego.iniciar(datos, estado_raro)
+	_comprobar(minijuego._zona_banco.get_child_count() == 5, "un estado guardado que no coincide se descarta")
 
 	# Mover fichas con la función de arrastrar y soltar.
 	minijuego.iniciar(datos)

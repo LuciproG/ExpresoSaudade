@@ -6,6 +6,8 @@ extends Button
 signal pulsada(ficha: FichaPalabra)
 
 var palabra := ""
+## Verdadero mientras dura un arrastre que empezó en esta ficha.
+var _arrastrando := false
 var _fotograma_fin_arrastre := -10
 
 
@@ -22,15 +24,18 @@ func _ready() -> void:
 
 
 func _al_pulsar() -> void:
-	# Un arrastre recién terminado no debe contar también como clic.
-	if Engine.get_process_frames() - _fotograma_fin_arrastre < 2:
+	# Un arrastre recién terminado no debe contar también como clic
+	# (si no, la ficha soltada en la frase volvería al banco).
+	if _arrastrando or Engine.get_process_frames() - _fotograma_fin_arrastre < 2:
 		return
 	pulsada.emit(self)
 
 
 func _notification(que: int) -> void:
-	if que == NOTIFICATION_DRAG_END:
+	if que == NOTIFICATION_DRAG_END and _arrastrando:
 		_fotograma_fin_arrastre = Engine.get_process_frames()
+		# Se limpia al final del fotograma, después de que el botón procese la suelta.
+		set_deferred("_arrastrando", false)
 
 
 func _get_drag_data(_posicion: Vector2) -> Variant:
@@ -39,6 +44,7 @@ func _get_drag_data(_posicion: Vector2) -> Variant:
 	vista.theme_type_variation = &"FichaPalabra"
 	vista.modulate = Color(1, 1, 1, 0.85)
 	set_drag_preview(vista)
+	_arrastrando = true
 	return {"tipo": "ficha_palabra", "ficha": self}
 
 

@@ -37,6 +37,7 @@ Termina con `RESULTADO: CORRECTO` (código 0) o con la lista de fallos (código 
 | Cuaderno del conductor con búsqueda | Hecho (sin audio) |
 | Vínculos con medidor y recuerdos desbloqueables | Hecho (base) |
 | Mapa con las cinco paradas; las que no tienen contenido se marcan «Sin contenido todavía» | Hecho |
+| Pantalla de cierre con vínculo, recuerdos y aprendizaje; Repetir (práctica), Repasar, Ver mapa y Volver al menú | Hecho |
 | Guardado y carga en 3 ranuras, con respaldo y detección de archivos dañados | Hecho |
 | Ajustes: resolución, pantalla completa sin bordes, volumen, texto grande, traducciones y «Borrar todos los datos» | Hecho |
 
@@ -107,7 +108,7 @@ Cada nodo tiene un `tipo`:
 | `ordenar` | `titulo`, `consigna`, `traduccion`, `palabras`, `respuestas_validas`, `variantes`, `reacciones_error`, `pistas`, `reaccion_exito`, `reaccion_con_ayuda`, `efectos`, `efectos_primer_intento`, `siguiente` | Minijuego de armar la frase. |
 | `efecto` | `efectos`, `siguiente` | Aplica efectos sin mostrar nada. |
 | `condicion` | `si`, `entonces`, `sino` | Elige el camino según el estado. |
-| `fin` | `titulo`, `texto` | Cierra el capítulo y muestra un resumen de consecuencias. |
+| `fin` | `titulo`, `texto` | Cierra el capítulo y abre la pantalla de cierre con las consecuencias. |
 
 **Efectos:** `{"conocer": ["id"], "vinculos": {"id": 2}, "vocabulario": ["id"], "recuerdos": ["id"], "marcas": ["id"]}`.
 `conocer` presenta a un pasajero con el vínculo inicial (2 de 10). Los vínculos van de 0 a 10.
@@ -141,7 +142,10 @@ Contiene `preferencias.cfg` y `partidas/ranura_N.json` (más `.bak` con la copia
 - **Texto grande** sube el tamaño base de letra de 20 a 26 puntos en todo el juego.
 - **Tres ranuras manuales.** «Continuar» carga la partida válida más reciente. Guardar sobrescribe sin pedir confirmación, pero conserva la versión anterior como respaldo.
 - **Al guardar a mitad de capítulo** se recuerda el nodo visible. Los efectos se aplican al elegir o al pasar por nodos de efecto, por eso cargar no los repite.
-- **Repetir un capítulo** completado vuelve a aplicar sus efectos. Habrá que decidir si se quiere así.
+- **Repetir un capítulo completado es «modo práctica».** Se juega desde el estado que había antes de la primera vez y, al terminar, se recupera el estado real. Así no se acumulan vínculo, recuerdos ni decisiones incompatibles; el vocabulario visto sí se conserva.
+- **Al cargar**, el diálogo visible no vuelve a contar sus palabras, y el minijuego se retoma con sus fichas, intentos y pistas (no se puede recuperar la bonificación de primer intento).
+- **Guardado seguro:** se escribe un temporal, se verifica, se copia la partida anterior como respaldo y solo entonces se reemplaza. Si falla cualquier paso, se conserva una copia válida y se muestra el motivo.
+- **Tema del proyecto:** `recursos/tema.tres` está configurado en Proyecto > Configuración > GUI > Tema, para que también lo usen la pausa (bajo un `CanvasLayer`) y los diálogos.
 - **Carlos habla en español con palabras en portugués** y los pasajeros hablan en portugués con traducción de apoyo, siguiendo la idea de «rutas de inmersión».
 - **Volumen:** el control ya ajusta el bus principal, aunque esta base aún no tiene sonidos.
 
@@ -154,6 +158,7 @@ Contiene `preferencias.cfg` y `partidas/ranura_N.json` (más `.bak` con la copia
 - Distribución de niveles A1–B2 entre paradas.
 - Arte, retratos con expresiones, música y efectos de sonido.
 - Finales globales según las acciones del jugador.
+- Ideas de la primera prueba (ver la conversación del proyecto): retratos y fondo del vagón, una acción temprana del conductor, confianza más gradual y reencuentros, tres modos de traducción, palabras vistas frente a dominadas, historial y velocidad de texto, y minijuegos de estilo arcade.
 - Exportación: al crear un ajuste de exportación, añade `*.json` en **Recursos > Filtros para exportar archivos que no son recursos**, o el contenido no se incluirá.
 
 ## Lista de comprobación manual

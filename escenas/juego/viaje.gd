@@ -1,11 +1,20 @@
 extends Control
 ## Pantalla de juego: barra superior, reproductor de capítulos, mapa, cuaderno,
-## vínculos y menú de pausa. Coordina estas piezas, pero no contiene historia.
+## vínculos, cierre de capítulo y menú de pausa. Coordina estas piezas, pero no contiene historia.
 
-const DURACION_AVISO := 2.6
+const DURACION_AVISO := 2.4
+## Máximo de avisos esperando. Si hay más, se descartan los menos importantes y más antiguos.
+const MAXIMO_AVISOS_EN_COLA := 3
+## Tiempo para juntar varias palabras nuevas en un solo aviso.
+const ESPERA_AGRUPAR_PALABRAS := 0.6
 
-var _cola_avisos: PackedStringArray = []
+enum Prioridad { PALABRAS, VINCULO, RECUERDO, SISTEMA }
+
+## Cada aviso es {"texto": String, "prioridad": Prioridad}.
+var _cola_avisos: Array = []
 var _mostrando_aviso := false
+var _palabras_pendientes: PackedStringArray = []
+var _temporizador_palabras: Timer
 
 @onready var _reproductor = %Reproductor
 @onready var _estacion: Label = %Estacion
@@ -14,6 +23,7 @@ var _mostrando_aviso := false
 @onready var _panel_mapa = %PanelMapa
 @onready var _panel_cuaderno: PanelSuperpuesto = %PanelCuaderno
 @onready var _panel_vinculos: PanelSuperpuesto = %PanelVinculos
+@onready var _panel_cierre = %PanelCierre
 @onready var _menu_pausa = %MenuPausa
 
 
@@ -24,22 +34,34 @@ func _ready() -> void:
 	%BotonPausa.pressed.connect(_menu_pausa.abrir)
 	_reproductor.capitulo_terminado.connect(_al_terminar_capitulo)
 	_panel_mapa.estacion_elegida.connect(_viajar_a)
+	_panel_cierre.repetir_pedido.connect(_repetir)
+	_panel_cierre.repasar_pedido.connect(_panel_cuaderno.abrir)
+	_panel_cierre.mapa_pedido.connect(_ir_al_mapa_desde_cierre)
+	_panel_cierre.menu_pedido.connect(_menu_pausa.pedir_volver_al_menu)
 	EstadoPartida.vocabulario_descubierto.connect(_al_descubrir_vocablo)
 	EstadoPartida.recuerdo_desbloqueado.connect(_al_desbloquear_recuerdo)
 	EstadoPartida.vinculo_cambiado.connect(_al_cambiar_vinculo)
+
+	_temporizador_palabras = Timer.new()
+	_temporizador_palabras.one_shot = true
+	_temporizador_palabras.wait_time = ESPERA_AGRUPAR_PALABRAS
+	_temporizador_palabras.timeout.connect(_publicar_palabras)
+	add_child(_temporizador_palabras)
 
 	# Permite probar esta escena sola con F6: si no hay partida, se empieza una nueva.
 	if not EstadoPartida.en_partida:
 		EstadoPartida.nueva_partida()
 	var mensaje := GestorEscenas.tomar_mensaje()
 	if mensaje != "":
-		_avisar(mensaje)
+		_avisar(mensaje, Prioridad.SISTEMA)
 	_comenzar()
 
 
 func _comenzar() -> void:
 	if EstadoPartida.capitulo_actual != "" and Contenido.existe_capitulo(EstadoPartida.capitulo_actual):
 		_reproductor.iniciar(EstadoPartida.capitulo_actual, EstadoPartida.nodo_actual)
+		if EstadoPartida.en_practica():
+			_avisar("Modo práctica: lo que pase no cambia tu partida.", Prioridad.SISTEMA)
 	else:
 		EstadoPartida.capitulo_actual = ""
 		EstadoPartida.nodo_actual = ""
@@ -49,15 +71,31 @@ func _comenzar() -> void:
 
 
 func _viajar_a(id_estacion: String) -> void:
+	_limpiar_avisos()
 	EstadoPartida.iniciar_capitulo(id_estacion)
 	_panel_mapa.cerrar()
+	_panel_cierre.cerrar()
 	_reproductor.iniciar(EstadoPartida.capitulo_actual, EstadoPartida.nodo_actual)
+	if EstadoPartida.en_practica():
+		_avisar("Modo práctica: lo que pase no cambia tu partida.", Prioridad.SISTEMA)
 	_actualizar_estacion()
 
 
-func _al_terminar_capitulo(_id_capitulo: String) -> void:
+func _repetir(id_capitulo: String) -> void:
+	_viajar_a(id_capitulo)
+
+
+func _al_terminar_capitulo(id_capitulo: String) -> void:
+	_limpiar_avisos()
+	# El resumen se prepara antes de cerrar el capítulo (en práctica, el cierre restaura el estado real).
+	_panel_cierre.preparar(id_capitulo)
 	EstadoPartida.completar_capitulo()
 	_actualizar_estacion()
+	_panel_cierre.abrir()
+
+
+func _ir_al_mapa_desde_cierre() -> void:
+	_panel_cierre.cerrar()
 	_panel_mapa.abrir()
 
 
@@ -67,7 +105,8 @@ func _actualizar_estacion() -> void:
 		_estacion.text = "Expreso Saudade · En la vía"
 		_nombre_fondo.text = ""
 	else:
-		_estacion.text = "Expreso Saudade · Parada: %s" % estacion.get("nombre", "")
+		var practica := " (práctica)" if EstadoPartida.en_practica() else ""
+		_estacion.text = "Expreso Saudade · Parada: %s%s" % [estacion.get("nombre", ""), practica]
 		_nombre_fondo.text = str(estacion.get("nombre", ""))
 
 
@@ -80,27 +119,59 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 # --- Avisos breves ---------------------------------------------------------------------
 
+## Las palabras nuevas se juntan unos instantes para mostrar un solo aviso.
 func _al_descubrir_vocablo(id_vocablo: String) -> void:
 	var vocablo: Dictionary = Contenido.vocabulario.get(id_vocablo, {})
-	_avisar("Nuevo en el cuaderno: %s" % vocablo.get("pt", id_vocablo))
+	_palabras_pendientes.append(str(vocablo.get("pt", id_vocablo)))
+	_temporizador_palabras.start()
+
+
+func _publicar_palabras() -> void:
+	if _palabras_pendientes.is_empty():
+		return
+	var cantidad := _palabras_pendientes.size()
+	var texto := ""
+	if cantidad == 1:
+		texto = "Nueva palabra en el cuaderno: %s" % _palabras_pendientes[0]
+	else:
+		var muestra := _palabras_pendientes.slice(0, 3)
+		var resto := " y %d más" % (cantidad - 3) if cantidad > 3 else ""
+		texto = "%d palabras nuevas en el cuaderno: %s%s" % [cantidad, ", ".join(muestra), resto]
+	_palabras_pendientes.clear()
+	# Un aviso de palabras anterior que aún espera queda sustituido por el más reciente.
+	_cola_avisos = _cola_avisos.filter(func(aviso): return aviso["prioridad"] != Prioridad.PALABRAS)
+	_avisar(texto, Prioridad.PALABRAS)
 
 
 func _al_desbloquear_recuerdo(id_recuerdo: String) -> void:
 	var recuerdo: Dictionary = Contenido.recuerdos.get(id_recuerdo, {})
-	_avisar("Recuerdo desbloqueado: %s" % recuerdo.get("titulo", id_recuerdo))
+	_avisar("Recuerdo desbloqueado: %s" % recuerdo.get("titulo", id_recuerdo), Prioridad.RECUERDO)
 
 
 func _al_cambiar_vinculo(id_personaje: String, _valor: int, diferencia: int) -> void:
 	if diferencia == 0:
 		return
 	var sentido := "mejora" if diferencia > 0 else "empeora"
-	_avisar("Tu vínculo con %s %s (%+d)" % [Contenido.nombre_personaje(id_personaje), sentido, diferencia])
+	_avisar("Tu vínculo con %s %s" % [Contenido.nombre_personaje(id_personaje), sentido], Prioridad.VINCULO)
 
 
-func _avisar(texto: String) -> void:
-	_cola_avisos.append(texto)
+func _avisar(texto: String, prioridad: Prioridad) -> void:
+	_cola_avisos.append({"texto": texto, "prioridad": prioridad})
+	# Si la cola crece demasiado, se descarta el aviso menos importante y más antiguo.
+	while _cola_avisos.size() > MAXIMO_AVISOS_EN_COLA:
+		var indice_menor := 0
+		for i in _cola_avisos.size():
+			if _cola_avisos[i]["prioridad"] < _cola_avisos[indice_menor]["prioridad"]:
+				indice_menor = i
+		_cola_avisos.remove_at(indice_menor)
 	if not _mostrando_aviso:
 		_mostrar_siguiente_aviso()
+
+
+func _limpiar_avisos() -> void:
+	_cola_avisos.clear()
+	_palabras_pendientes.clear()
+	_temporizador_palabras.stop()
 
 
 func _mostrar_siguiente_aviso() -> void:
@@ -108,10 +179,10 @@ func _mostrar_siguiente_aviso() -> void:
 		_mostrando_aviso = false
 		return
 	_mostrando_aviso = true
-	_aviso.text = _cola_avisos[0]
-	_cola_avisos.remove_at(0)
+	var aviso: Dictionary = _cola_avisos.pop_front()
+	_aviso.text = aviso["texto"]
 	var tween := create_tween()
 	tween.tween_property(_aviso, "modulate:a", 1.0, 0.2)
 	tween.tween_interval(DURACION_AVISO)
-	tween.tween_property(_aviso, "modulate:a", 0.0, 0.4)
+	tween.tween_property(_aviso, "modulate:a", 0.0, 0.3)
 	tween.tween_callback(_mostrar_siguiente_aviso)

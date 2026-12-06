@@ -32,6 +32,16 @@ var estaciones_completadas: Array = []
 ## Capítulo y nodo donde está el jugador. Vacíos cuando el tren espera en el mapa.
 var capitulo_actual := ""
 var nodo_actual := ""
+## Último nodo cuyo vocabulario ya se registró. Evita contar dos veces una palabra
+## al volver a mostrar el mismo diálogo tras cargar una partida.
+var nodo_registrado := ""
+## Estado del minijuego en curso (fichas, intentos, pistas...), para retomarlo al cargar.
+## Incluye la clave «nodo» con el nodo al que pertenece. Vacío si no hay minijuego abierto.
+var estado_minijuego: Dictionary = {}
+## Capítulo -> foto de vínculos, recuerdos y marcas justo antes de jugarlo por primera vez.
+var estados_previos: Dictionary = {}
+## Foto del estado real mientras se repite un capítulo en modo práctica ({} si no se practica).
+var respaldo_practica: Dictionary = {}
 
 
 func nueva_partida() -> void:
@@ -49,21 +59,69 @@ func reiniciar() -> void:
 	estaciones_completadas.clear()
 	capitulo_actual = ""
 	nodo_actual = ""
+	nodo_registrado = ""
+	estado_minijuego.clear()
+	estados_previos.clear()
+	respaldo_practica.clear()
 
 
 # --- Historia -------------------------------------------------------------------------
 
+## Empieza un capítulo. Si ya se completó, se juega en modo práctica: se parte del estado
+## que había antes de jugarlo la primera vez y, al terminar, se recupera el estado real.
+## Así repetir no acumula vínculo, recuerdos ni decisiones incompatibles.
 func iniciar_capitulo(id_capitulo: String) -> void:
 	var capitulo := Contenido.obtener_capitulo(id_capitulo)
 	capitulo_actual = id_capitulo if not capitulo.is_empty() else ""
 	nodo_actual = str(capitulo.get("inicio", ""))
+	nodo_registrado = ""
+	estado_minijuego.clear()
+	if capitulo_actual == "":
+		return
+	if estacion_completada(id_capitulo) and estados_previos.has(id_capitulo):
+		respaldo_practica = _foto()
+		_aplicar_foto(estados_previos[id_capitulo])
+	else:
+		respaldo_practica = {}
+		estados_previos[id_capitulo] = _foto()
+
+
+func en_practica() -> bool:
+	return not respaldo_practica.is_empty()
 
 
 func completar_capitulo() -> void:
-	if capitulo_actual != "" and not capitulo_actual in estaciones_completadas:
+	if en_practica():
+		_aplicar_foto(respaldo_practica)
+		respaldo_practica = {}
+	elif capitulo_actual != "" and not capitulo_actual in estaciones_completadas:
 		estaciones_completadas.append(capitulo_actual)
 	capitulo_actual = ""
 	nodo_actual = ""
+	nodo_registrado = ""
+	estado_minijuego.clear()
+
+
+## Copia de lo que cambia al jugar un capítulo (el vocabulario aprendido no se deshace).
+func _foto() -> Dictionary:
+	return {"vinculos": vinculos.duplicate(), "recuerdos": recuerdos.duplicate(), "marcas": marcas.keys()}
+
+
+func _aplicar_foto(foto: Dictionary) -> void:
+	vinculos.clear()
+	var foto_vinculos: Dictionary = foto.get("vinculos", {})
+	for id_personaje in foto_vinculos:
+		vinculos[str(id_personaje)] = clampi(int(foto_vinculos[id_personaje]), VINCULO_MINIMO, VINCULO_MAXIMO)
+	recuerdos.clear()
+	for id_recuerdo in foto.get("recuerdos", []):
+		recuerdos.append(str(id_recuerdo))
+	marcas.clear()
+	for id_marca in foto.get("marcas", []):
+		marcas[str(id_marca)] = true
+
+
+func _foto_valida(foto: Variant) -> bool:
+	return foto is Dictionary and foto.get("vinculos") is Dictionary and foto.get("recuerdos") is Array and foto.get("marcas") is Array
 
 
 func estacion_completada(id_estacion: String) -> bool:
@@ -183,6 +241,10 @@ func a_diccionario() -> Dictionary:
 		"estaciones_completadas": estaciones_completadas.duplicate(),
 		"capitulo_actual": capitulo_actual,
 		"nodo_actual": nodo_actual,
+		"nodo_registrado": nodo_registrado,
+		"estado_minijuego": estado_minijuego.duplicate(true),
+		"estados_previos": estados_previos.duplicate(true),
+		"respaldo_practica": respaldo_practica.duplicate(true),
 	}
 
 
@@ -200,6 +262,17 @@ func desde_diccionario(datos: Dictionary) -> bool:
 			return false
 	if not datos.get("capitulo_actual") is String or not datos.get("nodo_actual") is String:
 		return false
+	# Claves opcionales (añadidas después): si faltan se usan valores vacíos.
+	var previos = datos.get("estados_previos", {})
+	var practica = datos.get("respaldo_practica", {})
+	var minijuego = datos.get("estado_minijuego", {})
+	if not previos is Dictionary or not practica is Dictionary or not minijuego is Dictionary:
+		return false
+	for id_capitulo in previos:
+		if not _foto_valida(previos[id_capitulo]):
+			return false
+	if not practica.is_empty() and not _foto_valida(practica):
+		return false
 
 	reiniciar()
 	# JSON convierte los enteros en decimales: se vuelven a convertir aquí.
@@ -215,5 +288,9 @@ func desde_diccionario(datos: Dictionary) -> bool:
 		estaciones_completadas.append(str(id_estacion))
 	capitulo_actual = datos["capitulo_actual"]
 	nodo_actual = datos["nodo_actual"]
+	nodo_registrado = str(datos.get("nodo_registrado", ""))
+	estado_minijuego = minijuego.duplicate(true)
+	estados_previos = previos.duplicate(true)
+	respaldo_practica = practica.duplicate(true)
 	en_partida = true
 	return true
