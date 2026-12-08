@@ -220,6 +220,37 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="caja_dialogo"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 16.0
+bg_color = Color(0.04, 0.06, 0.1, 0.72)
+border_width_top = 2
+border_color = Color(0.949, 0.761, 0.188, 0.55)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.25)
+shadow_size = 12
+
+[sub_resource type="StyleBoxFlat" id="marco_translucido"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.05, 0.075, 0.12, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.949, 0.761, 0.188, 0.45)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [resource]
 default_font_size = 20
 Button/colors/font_color = Color(0.95, 0.93, 0.88, 1)
@@ -237,6 +268,10 @@ RichTextLabel/colors/default_color = Color(0.95, 0.93, 0.88, 1)
 PanelContainer/styles/panel = SubResource("panel")
 Marco/base_type = &"PanelContainer"
 Marco/styles/panel = SubResource("marco")
+CajaDialogo/base_type = &"PanelContainer"
+CajaDialogo/styles/panel = SubResource("caja_dialogo")
+MarcoTranslucido/base_type = &"PanelContainer"
+MarcoTranslucido/styles/panel = SubResource("marco_translucido")
 BarraSuperior/base_type = &"PanelContainer"
 BarraSuperior/styles/panel = SubResource("barra")
 Titulo/base_type = &"Label"

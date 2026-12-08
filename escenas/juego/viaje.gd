@@ -1,5 +1,5 @@
 extends Control
-## Pantalla de juego: barra superior, reproductor de capítulos, mapa, cuaderno,
+## Pantalla de juego: fondo a pantalla completa (Escenario), barra superior, reproductor de capítulos, mapa, cuaderno,
 ## vínculos, cierre de capítulo y menú de pausa. Coordina estas piezas, pero no contiene historia.
 
 const DURACION_AVISO := 2.4
@@ -18,7 +18,7 @@ var _temporizador_palabras: Timer
 
 @onready var _reproductor = %Reproductor
 @onready var _estacion: Label = %Estacion
-@onready var _nombre_fondo: Label = %NombreFondo
+@onready var _escenario = %Escenario
 @onready var _aviso: Label = %Aviso
 @onready var _panel_mapa = %PanelMapa
 @onready var _panel_cuaderno: PanelSuperpuesto = %PanelCuaderno
@@ -33,6 +33,7 @@ func _ready() -> void:
 	%BotonVinculos.pressed.connect(_panel_vinculos.abrir)
 	%BotonPausa.pressed.connect(_menu_pausa.abrir)
 	_reproductor.capitulo_terminado.connect(_al_terminar_capitulo)
+	_reproductor.escena_cambiada.connect(_escenario.mostrar)
 	_panel_mapa.estacion_elegida.connect(_viajar_a)
 	_panel_cierre.repetir_pedido.connect(_repetir)
 	_panel_cierre.repasar_pedido.connect(_panel_cuaderno.abrir)
@@ -103,11 +104,9 @@ func _actualizar_estacion() -> void:
 	var estacion := Contenido.obtener_estacion(EstadoPartida.capitulo_actual)
 	if estacion.is_empty():
 		_estacion.text = "Expreso Saudade · En la vía"
-		_nombre_fondo.text = ""
 	else:
 		var practica := " (práctica)" if EstadoPartida.en_practica() else ""
 		_estacion.text = "Expreso Saudade · Parada: %s%s" % [estacion.get("nombre", ""), practica]
-		_nombre_fondo.text = str(estacion.get("nombre", ""))
 
 
 func _unhandled_input(evento: InputEvent) -> void:

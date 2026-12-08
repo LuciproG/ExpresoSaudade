@@ -35,6 +35,10 @@ var nodo_actual := ""
 ## Último nodo cuyo vocabulario ya se registró. Evita contar dos veces una palabra
 ## al volver a mostrar el mismo diálogo tras cargar una partida.
 var nodo_registrado := ""
+## Fondo y paisaje (vista tras los vitrales) que se ven ahora. Vacíos = los iniciales del capítulo.
+## Se guardan porque un nodo puede cambiarlos y, al cargar, los nodos anteriores no se repiten.
+var fondo_actual := ""
+var paisaje_actual := ""
 ## Estado del minijuego en curso (fichas, intentos, pistas...), para retomarlo al cargar.
 ## Incluye la clave «nodo» con el nodo al que pertenece. Vacío si no hay minijuego abierto.
 var estado_minijuego: Dictionary = {}
@@ -60,6 +64,8 @@ func reiniciar() -> void:
 	capitulo_actual = ""
 	nodo_actual = ""
 	nodo_registrado = ""
+	fondo_actual = ""
+	paisaje_actual = ""
 	estado_minijuego.clear()
 	estados_previos.clear()
 	respaldo_practica.clear()
@@ -75,6 +81,8 @@ func iniciar_capitulo(id_capitulo: String) -> void:
 	capitulo_actual = id_capitulo if not capitulo.is_empty() else ""
 	nodo_actual = str(capitulo.get("inicio", ""))
 	nodo_registrado = ""
+	fondo_actual = ""
+	paisaje_actual = ""
 	estado_minijuego.clear()
 	if capitulo_actual == "":
 		return
@@ -99,6 +107,8 @@ func completar_capitulo() -> void:
 	capitulo_actual = ""
 	nodo_actual = ""
 	nodo_registrado = ""
+	fondo_actual = ""
+	paisaje_actual = ""
 	estado_minijuego.clear()
 
 
@@ -242,6 +252,8 @@ func a_diccionario() -> Dictionary:
 		"capitulo_actual": capitulo_actual,
 		"nodo_actual": nodo_actual,
 		"nodo_registrado": nodo_registrado,
+		"fondo_actual": fondo_actual,
+		"paisaje_actual": paisaje_actual,
 		"estado_minijuego": estado_minijuego.duplicate(true),
 		"estados_previos": estados_previos.duplicate(true),
 		"respaldo_practica": respaldo_practica.duplicate(true),
@@ -289,6 +301,10 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	capitulo_actual = datos["capitulo_actual"]
 	nodo_actual = datos["nodo_actual"]
 	nodo_registrado = str(datos.get("nodo_registrado", ""))
+	var fondo = datos.get("fondo_actual", "")
+	var paisaje = datos.get("paisaje_actual", "")
+	fondo_actual = fondo if fondo is String else ""
+	paisaje_actual = paisaje if paisaje is String else ""
 	estado_minijuego = minijuego.duplicate(true)
 	estados_previos = previos.duplicate(true)
 	respaldo_practica = practica.duplicate(true)

@@ -1,0 +1,145 @@
+extends Control
+## Fondo a pantalla completa, al estilo de una novela visual.
+##
+## Se compone por capas, de atrás hacia delante:
+##   1. Paisaje: lo que se ve por los vitrales del tren (cambia según la estación).
+##   2. Fondo: la imagen principal (por ejemplo, el interior del tren con los vitrales
+##      transparentes en el PNG). Si el fondo no tiene «vitrales», tapa todo y el paisaje no se usa.
+## Los fondos y paisajes se describen en contenido/fondos.json. Si su PNG aún no existe,
+## se dibuja un marcador provisional (fondo_provisional.gd) con la misma composición.
+## Al cambiar de fondo o de paisaje, la nueva composición aparece con un fundido.
+
+const FondoProvisional := preload("res://escenas/comunes/fondo_provisional.gd")
+const DURACION_FUNDIDO := 0.6
+const CARPETA_FONDOS := "res://recursos/fondos/"
+const CARPETA_PAISAJES := "res://recursos/fondos/paisajes/"
+
+## Fondo y paisaje que se muestran al abrir la escena (vacío = los de por defecto en fondos.json).
+@export var fondo_inicial := ""
+@export var paisaje_inicial := ""
+
+var id_fondo := ""
+var id_paisaje := ""
+## Indica si la composición actual usa algún marcador provisional (falta algún PNG).
+var es_provisional := false
+
+var _composicion: Control
+var _fundido: Tween
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mostrar(fondo_inicial, paisaje_inicial, true)
+
+
+## Muestra un fondo y, si tiene vitrales, el paisaje tras ellos. Sin «instantaneo», hace un fundido.
+func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false) -> void:
+	if nuevo_fondo == "":
+		nuevo_fondo = Contenido.fondo_por_defecto
+	if nuevo_paisaje == "":
+		nuevo_paisaje = Contenido.paisaje_por_defecto
+	if _composicion and nuevo_fondo == id_fondo and nuevo_paisaje == id_paisaje:
+		return
+	# Si un fundido anterior no terminó, se completa al instante antes de empezar otro.
+	if _fundido and _fundido.is_valid():
+		_fundido.kill()
+	for hijo in get_children():
+		if hijo != _composicion:
+			hijo.queue_free()
+	if _composicion:
+		_composicion.modulate.a = 1.0
+
+	id_fondo = nuevo_fondo
+	id_paisaje = nuevo_paisaje
+	var anterior := _composicion
+	_composicion = _crear_composicion()
+	add_child(_composicion)
+	if anterior == null or instantaneo or not is_inside_tree():
+		if anterior:
+			anterior.queue_free()
+		return
+	_composicion.modulate.a = 0.0
+	_fundido = create_tween()
+	_fundido.tween_property(_composicion, "modulate:a", 1.0, DURACION_FUNDIDO)
+	_fundido.tween_callback(anterior.queue_free)
+
+
+## Ruta del PNG de un fondo: la de «imagen» en fondos.json o, si falta, recursos/fondos/<id>.png.
+func ruta_imagen_fondo(id: String) -> String:
+	return str(Contenido.obtener_fondo(id).get("imagen", CARPETA_FONDOS + id + ".png"))
+
+
+func ruta_imagen_paisaje(id: String) -> String:
+	return str(Contenido.obtener_paisaje(id).get("imagen", CARPETA_PAISAJES + id + ".png"))
+
+
+## Carga una imagen si existe (importada por Godot). Devuelve null si todavía no está.
+func cargar_textura(ruta: String) -> Texture2D:
+	if ruta == "" or not ResourceLoader.exists(ruta):
+		return null
+	return load(ruta) as Texture2D
+
+
+func _crear_composicion() -> Control:
+	var raiz := Control.new()
+	raiz.name = "Composicion"
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+	var datos_fondo := Contenido.obtener_fondo(id_fondo)
+	if datos_fondo.is_empty():
+		push_warning("Escenario: el fondo «%s» no está en contenido/fondos.json." % id_fondo)
+		datos_fondo = {"color": "#1a1a1a"}
+	var datos_paisaje := Contenido.obtener_paisaje(id_paisaje)
+	var usa_paisaje := bool(datos_fondo.get("vitrales", false))
+	if usa_paisaje and datos_paisaje.is_empty():
+		push_warning("Escenario: el paisaje «%s» no está en contenido/fondos.json." % id_paisaje)
+		datos_paisaje = {"nombre": id_paisaje}
+
+	var ruta_fondo := ruta_imagen_fondo(id_fondo)
+	var ruta_paisaje := ruta_imagen_paisaje(id_paisaje)
+	var textura_fondo: Texture2D = cargar_textura(ruta_fondo)
+	var textura_paisaje: Texture2D = cargar_textura(ruta_paisaje) if usa_paisaje else null
+	var faltan: PackedStringArray = []
+	if not textura_fondo:
+		faltan.append(ruta_fondo.get_file())
+	if usa_paisaje and not textura_paisaje:
+		faltan.append("paisajes/" + ruta_paisaje.get_file())
+	es_provisional = not faltan.is_empty()
+	var aviso := "Fondo provisional · falta: " + ", ".join(faltan) if es_provisional else ""
+
+	if textura_fondo:
+		if usa_paisaje:
+			if textura_paisaje:
+				raiz.add_child(_crear_imagen(textura_paisaje, "Paisaje"))
+			else:
+				raiz.add_child(_crear_provisional({}, datos_paisaje, null, aviso))
+		raiz.add_child(_crear_imagen(textura_fondo, "Fondo"))
+	else:
+		raiz.add_child(_crear_provisional(datos_fondo, datos_paisaje if usa_paisaje else {}, textura_paisaje, aviso))
+	return raiz
+
+
+## Imagen a pantalla completa que cubre todo sin deformarse: si la pantalla no es 16:9,
+## se recortan un poco los bordes en lugar de dejar franjas negras.
+func _crear_imagen(textura: Texture2D, nombre: String) -> TextureRect:
+	var imagen := TextureRect.new()
+	imagen.name = nombre
+	imagen.texture = textura
+	imagen.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	imagen.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	imagen.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	imagen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	imagen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return imagen
+
+
+func _crear_provisional(datos_fondo: Dictionary, datos_paisaje: Dictionary, textura_paisaje: Texture2D, aviso: String) -> Control:
+	var provisional := FondoProvisional.new()
+	provisional.name = "Provisional"
+	provisional.fondo = datos_fondo
+	provisional.paisaje = datos_paisaje
+	provisional.id_paisaje = id_paisaje
+	provisional.textura_paisaje = textura_paisaje
+	provisional.aviso = aviso
+	return provisional

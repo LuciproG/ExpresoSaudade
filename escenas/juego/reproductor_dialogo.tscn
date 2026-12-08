@@ -27,6 +27,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 theme_type_variation = &"Subtitulo"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 8
 text = "El tren está detenido en la vía. Abre el mapa para elegir tu próxima parada."
 
 [node name="Retrato" type="VBoxContainer" parent="."]
@@ -69,6 +71,8 @@ text = "?"
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Subtitulo"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 8
 text = ""
 horizontal_alignment = 1
 
@@ -76,6 +80,8 @@ horizontal_alignment = 1
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Traduccion"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 8
 text = ""
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -88,7 +94,7 @@ anchor_left = 0.34
 anchor_top = 0.11
 anchor_right = 0.96
 anchor_bottom = 0.58
-theme_type_variation = &"Marco"
+theme_type_variation = &"MarcoTranslucido"
 
 [node name="Desplazamiento" type="ScrollContainer" parent="PanelOpciones"]
 layout_mode = 2
@@ -108,6 +114,7 @@ anchor_top = 0.62
 anchor_right = 0.96
 anchor_bottom = 0.97
 mouse_filter = 0
+theme_type_variation = &"CajaDialogo"
 
 [node name="Columna" type="VBoxContainer" parent="CajaDialogo"]
 layout_mode = 2

@@ -1,8 +1,9 @@
 {
-	"_nota": "Las cinco paradas del documento de diseño. «capitulo» es el nombre del archivo en contenido/capitulos/ (null = sin contenido todavía). «nivel» queda en null hasta definir la distribución A1–B2.",
+	"_nota": "Las cinco paradas del documento de diseño. «capitulo» es el nombre del archivo en contenido/capitulos/ (null = sin contenido todavía). «paisaje» es la vista tras los vitrales del tren (ver contenido/fondos.json). «nivel» queda en null hasta definir la distribución A1–B2.",
 	"estaciones": [
 		{
 			"id": "cais_do_sodre",
+			"paisaje": "cais_do_sodre",
 			"nombre": "Cais do Sodré",
 			"tema": "Saludos, presentarse, trato formal/informal",
 			"pasajero_posible": "Un pescador que vuelve de madrugada",
@@ -12,6 +13,7 @@
 		},
 		{
 			"id": "alfama",
+			"paisaje": "alfama",
 			"nombre": "Alfama",
 			"tema": "Familia, recuerdos, pasado (pretérito)",
 			"pasajero_posible": "Una señora mayor que canta fado",
@@ -20,6 +22,7 @@
 		},
 		{
 			"id": "belem",
+			"paisaje": "belem",
 			"nombre": "Belém",
 			"tema": "Pedir comida, restaurantes",
 			"pasajero_posible": "Un turista perdido y un pastelero",
@@ -28,6 +31,7 @@
 		},
 		{
 			"id": "sintra",
+			"paisaje": "sintra",
 			"nombre": "Sintra",
 			"tema": "Direcciones, descripciones, futuro",
 			"pasajero_posible": "Una pareja con un secreto",
@@ -36,6 +40,7 @@
 		},
 		{
 			"id": "cascais",
+			"paisaje": "cascais",
 			"nombre": "Cascais",
 			"tema": "Opiniones, subjuntivo, emociones",
 			"pasajero_posible": "Un pasajero que no quiere bajar",

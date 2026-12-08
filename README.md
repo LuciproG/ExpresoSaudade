@@ -58,6 +58,7 @@ nucleo/                  Lógica sin interfaz (singletons autocargados)
   gestor_escenas.gd      GestorEscenas: navegación y acciones entre pantallas
 escenas/
   comunes/panel_superpuesto.gd   Base de los paneles que se abren encima (Esc los cierra)
+  comunes/escenario.tscn         Fondo a pantalla completa por capas (fondo + paisaje tras los vitrales)
   menus/                 Menú principal, pausa, ajustes, ranuras, cómo jugar y créditos
   juego/
     viaje.tscn           Pantalla de juego: barra superior, avisos y paneles
@@ -69,8 +70,10 @@ contenido/               Todo el texto del juego, editable sin tocar código
   personajes.json        Personajes y descripciones de expresiones
   vocabulario.json       Términos del cuaderno (pt, es, nota)
   recuerdos.json         Recuerdos desbloqueables
+  fondos.json            Fondos a pantalla completa y paisajes de cada parada
   capitulos/             Un archivo JSON por parada con contenido
 recursos/tema.tres       Tema visual (colores, botones, tamaños de letra)
+recursos/fondos/         Imágenes PNG de fondos y paisajes (ver LEEME.txt)
 pruebas/                 Prueba de humo automática
 ```
 
@@ -122,6 +125,24 @@ Cada nodo tiene un `tipo`:
 - Las reacciones son objetos `{"personaje", "expresion", "texto", "traduccion"}`.
 
 **Pautas de lenguaje** (del documento de diseño): las opciones pueden ser todas correctas y diferir en registro (educado, seco, de confianza). Una expresión informal correcta, como «E aí, beleza?», no se trata como error: el personaje reacciona según el contexto y se explica el matiz.
+
+### Fondos a pantalla completa
+
+El fondo ocupa toda la pantalla, como en una novela visual, y la caja de diálogo es semitransparente para que se vea detrás. Se compone por capas (`escenas/comunes/escenario.tscn`):
+
+1. **Paisaje**: lo que se ve por los vitrales del tren. Cambia según la parada.
+2. **Fondo**: la imagen principal. El interior del tren (`tren_interior`) tiene `"vitrales": true`, así que su PNG debe tener los vitrales transparentes para dejar ver el paisaje. Un fondo sin vitrales tapa toda la pantalla.
+
+Los fondos y paisajes se registran en `contenido/fondos.json`, cada uno con la ruta de su `imagen`. Mientras el PNG no exista, se dibuja un marcador provisional con los colores, `ventanas` y `franjas` del JSON. Al copiar el PNG en `recursos/fondos/` (los paisajes en `recursos/fondos/paisajes/`), el juego lo usa sin tocar código. Tamaño recomendado: 1920×1080. Detalles en `recursos/fondos/LEEME.txt`.
+
+En un capítulo:
+
+- `"fondo"` y `"paisaje"` en la raíz del capítulo fijan la escena inicial. Si faltan, se usa el tren y el paisaje de la estación (`"paisaje"` en `estaciones.json`).
+- Cualquier nodo puede llevar `"fondo"` o `"paisaje"`: la escena cambia con un fundido al llegar a ese nodo y se queda así hasta que otro nodo la cambie. Se guarda con la partida.
+
+```json
+"llegada": { "tipo": "dialogo", "personaje": "narrador", "paisaje": "cais_do_sodre", "texto": "El tren se detiene junto al río..." }
+```
 
 ## Datos del jugador
 

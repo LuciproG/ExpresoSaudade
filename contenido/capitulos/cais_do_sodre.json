@@ -4,6 +4,8 @@
 	"titulo": "Cais do Sodré",
 	"provisional": true,
 	"pasajeros": ["seu_raimundo"],
+	"fondo": "tren_interior",
+	"paisaje": "en_la_via",
 	"inicio": "grabacion",
 	"nodos": {
 		"grabacion": {
@@ -58,6 +60,7 @@
 		"llegada": {
 			"tipo": "dialogo",
 			"personaje": "narrador",
+			"paisaje": "cais_do_sodre",
 			"texto": "El tren se detiene junto al río. Huele a sal y a gasoil. Un hombre con botas de goma y una nevera portátil sube despacio y se sienta cerca de la cabina.",
 			"siguiente": "conocer_raimundo"
 		},

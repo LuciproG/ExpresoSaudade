@@ -19,6 +19,7 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(CARPETA_PRUEBA)
 
 	_probar_contenido()
+	_probar_fondos()
 	_probar_recorrido_capitulo()
 	_probar_guardado_y_carga()
 	_probar_modo_practica()
@@ -26,6 +27,7 @@ func _ready() -> void:
 	_probar_preferencias()
 	_probar_borrado()
 	await _probar_escenas()
+	await _probar_escenario()
 	await _probar_minijuego()
 
 	Guardado.borrar_todos_los_datos()
@@ -63,6 +65,23 @@ func _probar_contenido() -> void:
 	_comprobar(problemas.is_empty(), "el capítulo no tiene referencias rotas %s" % str(problemas))
 	_comprobar(Contenido.errores.is_empty(), "no hubo errores de lectura %s" % str(Contenido.errores))
 	_comprobar(not Contenido.existe_capitulo("alfama"), "Alfama aún no tiene contenido")
+
+
+func _probar_fondos() -> void:
+	print("Fondos")
+	_comprobar(Contenido.fondos.has("tren_interior"), "existe el fondo del interior del tren")
+	_comprobar(bool(Contenido.obtener_fondo("tren_interior").get("vitrales", false)), "el tren tiene vitrales para ver el paisaje")
+	_comprobar(Contenido.fondos.has("menu_principal"), "existe el fondo del menú principal")
+	_comprobar(Contenido.paisajes.has(Contenido.paisaje_por_defecto), "existe el paisaje por defecto (en la vía)")
+	var sin_paisaje: PackedStringArray = []
+	for estacion in Contenido.estaciones:
+		if not Contenido.paisajes.has(str(estacion.get("paisaje", ""))):
+			sin_paisaje.append(str(estacion.get("id", "")))
+	_comprobar(sin_paisaje.is_empty(), "cada estación tiene un paisaje definido %s" % str(sin_paisaje))
+	_comprobar(Contenido.fondo_inicial_de_capitulo("cais_do_sodre") == "tren_interior", "Cais do Sodré empieza en el tren")
+	_comprobar(Contenido.paisaje_inicial_de_capitulo("cais_do_sodre") == "en_la_via", "Cais do Sodré empieza en la vía")
+	var malo := {"inicio": "a", "fondo": "no_existe", "nodos": {"a": {"tipo": "fin", "paisaje": "tampoco"}}}
+	_comprobar(Contenido.validar_capitulo(malo).size() == 2, "se detectan fondos y paisajes desconocidos")
 
 
 ## Simula decisiones aplicando los mismos efectos que el reproductor.
@@ -224,6 +243,7 @@ func _probar_escenas() -> void:
 		"res://escenas/juego/reproductor_dialogo.tscn",
 		"res://escenas/juego/cierre_capitulo.tscn",
 		"res://escenas/juego/viaje.tscn",
+		"res://escenas/comunes/escenario.tscn",
 	]
 	for ruta in escenas:
 		var empaquetada := load(ruta) as PackedScene
@@ -268,6 +288,48 @@ func _probar_escenas() -> void:
 	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
 	reproductor.iniciar("cais_do_sodre", EstadoPartida.nodo_actual)
 	_comprobar(veces == 1 and int(EstadoPartida.vocabulario.get("bom_dia", 0)) == 1, "cargar no vuelve a contar el vocabulario del diálogo visible")
+	reproductor.queue_free()
+	await get_tree().process_frame
+
+
+## El fondo cambia con el guion, se guarda con la partida y se dibuja aunque falten los PNG.
+func _probar_escenario() -> void:
+	print("Escenario")
+	var escenario = (load("res://escenas/comunes/escenario.tscn") as PackedScene).instantiate()
+	add_child(escenario)
+	await get_tree().process_frame
+	_comprobar(escenario.id_fondo == Contenido.fondo_por_defecto and escenario.get_child_count() == 1, "sin datos muestra el fondo por defecto")
+	escenario.mostrar("tren_interior", "cascais")
+	_comprobar(escenario.id_paisaje == "cascais", "cambiar de paisaje actualiza el escenario")
+	escenario.mostrar("tren_interior", "alfama")
+	escenario.mostrar("menu_principal", "", true)
+	await get_tree().process_frame
+	_comprobar(escenario.get_child_count() == 1, "los fundidos interrumpidos no dejan capas sobrantes")
+	escenario.mostrar("fondo_inexistente", "", true)
+	_comprobar(escenario.get_child_count() >= 1, "un fondo desconocido no rompe el escenario")
+	escenario.queue_free()
+
+	var reproductor = (load("res://escenas/juego/reproductor_dialogo.tscn") as PackedScene).instantiate()
+	add_child(reproductor)
+	await get_tree().process_frame
+	var pedidos: Array = []
+	reproductor.escena_cambiada.connect(func(fondo, paisaje, _instantaneo): pedidos.append([fondo, paisaje]))
+	EstadoPartida.nueva_partida()
+	reproductor.iniciar("cais_do_sodre")
+	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "en_la_via"], "al empezar se pide el tren en la vía")
+	for _paso in 20:
+		if reproductor._id_nodo == "llegada":
+			break
+		reproductor._completar_texto()
+		reproductor._avanzar()
+	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre" and pedidos.back() == ["tren_interior", "cais_do_sodre"], "al llegar a la parada cambia el paisaje de los vitrales")
+	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
+	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre", "el paisaje se conserva al guardar y cargar")
+	pedidos.clear()
+	reproductor.iniciar("cais_do_sodre", EstadoPartida.nodo_actual)
+	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "cais_do_sodre"], "al cargar se recupera el paisaje guardado")
+	EstadoPartida.completar_capitulo()
+	_comprobar(EstadoPartida.paisaje_actual == "", "al terminar el capítulo se olvida el paisaje")
 	reproductor.queue_free()
 	await get_tree().process_frame
 

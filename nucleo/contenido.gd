@@ -16,6 +16,11 @@ var personajes: Dictionary = {}
 var expresiones: Dictionary = {}
 var vocabulario: Dictionary = {}
 var recuerdos: Dictionary = {}
+## Fondos a pantalla completa (tren, menú...) y paisajes que se ven tras los vitrales del tren.
+var fondos: Dictionary = {}
+var paisajes: Dictionary = {}
+var fondo_por_defecto := "tren_interior"
+var paisaje_por_defecto := "en_la_via"
 ## Errores encontrados al leer archivos. Se muestran en la consola de Godot.
 var errores: PackedStringArray = []
 
@@ -40,6 +45,12 @@ func cargar_todo() -> void:
 	vocabulario = datos_vocabulario.get("vocabulario", {}) if datos_vocabulario is Dictionary else {}
 	var datos_recuerdos = leer_json(CARPETA_CONTENIDO + "recuerdos.json")
 	recuerdos = datos_recuerdos.get("recuerdos", {}) if datos_recuerdos is Dictionary else {}
+	var datos_fondos = leer_json(CARPETA_CONTENIDO + "fondos.json")
+	if datos_fondos is Dictionary:
+		fondos = datos_fondos.get("fondos", {})
+		paisajes = datos_fondos.get("paisajes", {})
+		fondo_por_defecto = str(datos_fondos.get("fondo_por_defecto", fondo_por_defecto))
+		paisaje_por_defecto = str(datos_fondos.get("paisaje_por_defecto", paisaje_por_defecto))
 
 
 ## Lee un archivo JSON. Si falta o está mal escrito, registra el error y devuelve un diccionario vacío.
@@ -82,6 +93,38 @@ func obtener_estacion(id_estacion: String) -> Dictionary:
 	return {}
 
 
+## Estación cuyo «capitulo» es este archivo (o cuyo id coincide), o un diccionario vacío.
+func estacion_de_capitulo(id_capitulo: String) -> Dictionary:
+	for estacion in estaciones:
+		if str(estacion.get("capitulo", "")) == id_capitulo:
+			return estacion
+	return obtener_estacion(id_capitulo)
+
+
+func obtener_fondo(id_fondo: String) -> Dictionary:
+	return fondos.get(id_fondo, {})
+
+
+func obtener_paisaje(id_paisaje: String) -> Dictionary:
+	return paisajes.get(id_paisaje, {})
+
+
+## Fondo con el que empieza un capítulo: el suyo, o el fondo por defecto (el tren).
+func fondo_inicial_de_capitulo(id_capitulo: String) -> String:
+	var fondo := str(obtener_capitulo(id_capitulo).get("fondo", ""))
+	return fondo if fondo != "" else fondo_por_defecto
+
+
+## Paisaje con el que empieza un capítulo: el suyo, el de su estación o el de la vía.
+func paisaje_inicial_de_capitulo(id_capitulo: String) -> String:
+	var paisaje := str(obtener_capitulo(id_capitulo).get("paisaje", ""))
+	if paisaje != "":
+		return paisaje
+	var estacion := estacion_de_capitulo(id_capitulo)
+	paisaje = str(estacion.get("paisaje", estacion.get("id", "")))
+	return paisaje if paisajes.has(paisaje) else paisaje_por_defecto
+
+
 func obtener_personaje(id_personaje: String) -> Dictionary:
 	return personajes.get(id_personaje, {})
 
@@ -102,6 +145,7 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 	var inicio := str(capitulo.get("inicio", ""))
 	if not nodos.has(inicio):
 		problemas.append("El nodo de inicio «%s» no existe." % inicio)
+	problemas.append_array(_validar_escena("capítulo", capitulo))
 	for id_nodo in nodos:
 		var nodo: Dictionary = nodos[id_nodo]
 		var tipo := str(nodo.get("tipo", "dialogo"))
@@ -110,6 +154,7 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 		var personaje := str(nodo.get("personaje", ""))
 		if personaje != "" and not personajes.has(personaje):
 			problemas.append("Nodo «%s»: personaje desconocido «%s»." % [id_nodo, personaje])
+		problemas.append_array(_validar_escena("Nodo «%s»" % id_nodo, nodo))
 		var destinos: Array = []
 		match tipo:
 			"dialogo", "efecto", "ordenar":
@@ -139,6 +184,18 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 			for respuesta in respuestas:
 				if respuesta.size() != palabras.size():
 					problemas.append("Nodo «%s»: una respuesta válida no usa todas las palabras." % id_nodo)
+	return problemas
+
+
+## Comprueba que «fondo» y «paisaje» (si están) existan en contenido/fondos.json.
+func _validar_escena(donde: String, datos: Dictionary) -> PackedStringArray:
+	var problemas: PackedStringArray = []
+	var fondo := str(datos.get("fondo", ""))
+	if fondo != "" and not fondos.has(fondo):
+		problemas.append("%s: fondo desconocido «%s»." % [donde, fondo])
+	var paisaje := str(datos.get("paisaje", ""))
+	if paisaje != "" and not paisajes.has(paisaje):
+		problemas.append("%s: paisaje desconocido «%s»." % [donde, paisaje])
 	return problemas
 
 

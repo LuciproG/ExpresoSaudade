@@ -2,10 +2,13 @@ extends Control
 ## Reproductor de capítulos de novela visual.
 ##
 ## Recorre los nodos de un capítulo en JSON: diálogos, elecciones, minijuegos de ordenar,
-## efectos, condiciones y fin. La lógica es genérica: para cambiar la historia solo hay
-## que editar los archivos de res://contenido/capitulos/.
+## efectos, condiciones y fin. Cualquier nodo puede cambiar el «fondo» o el «paisaje» (la vista
+## tras los vitrales); el cambio se queda hasta que otro nodo lo cambie. La lógica es genérica:
+## para cambiar la historia solo hay que editar los archivos de res://contenido/capitulos/.
 
 signal capitulo_terminado(id_capitulo: String)
+## Pide mostrar otro fondo o paisaje (ver Escenario). «instantaneo» = sin fundido.
+signal escena_cambiada(id_fondo: String, id_paisaje: String, instantaneo: bool)
 
 ## Caracteres por segundo del efecto de escritura.
 const VELOCIDAD_TEXTO := 55.0
@@ -48,6 +51,7 @@ func mostrar_vacio() -> void:
 	_capitulo = {}
 	_id_capitulo = ""
 	_mensaje_vacio.show()
+	escena_cambiada.emit(Contenido.fondo_por_defecto, Contenido.paisaje_por_defecto, false)
 	_retrato.hide()
 	_caja.hide()
 	_panel_opciones.hide()
@@ -70,6 +74,12 @@ func iniciar(id_capitulo: String, id_nodo := "") -> void:
 	if id_nodo == "" or not nodos.has(id_nodo):
 		id_nodo = str(_capitulo.get("inicio", ""))
 	_mensaje_vacio.hide()
+	# Al empezar se usa la escena inicial del capítulo; al cargar, la que había al guardar.
+	if EstadoPartida.fondo_actual == "":
+		EstadoPartida.fondo_actual = Contenido.fondo_inicial_de_capitulo(id_capitulo)
+	if EstadoPartida.paisaje_actual == "":
+		EstadoPartida.paisaje_actual = Contenido.paisaje_inicial_de_capitulo(id_capitulo)
+	escena_cambiada.emit(EstadoPartida.fondo_actual, EstadoPartida.paisaje_actual, true)
 	_ir_a(id_nodo)
 
 
@@ -81,6 +91,7 @@ func _ir_a(id_nodo: String) -> void:
 			_mostrar_error("El guion no tiene el nodo «%s»." % id_nodo)
 			return
 		var nodo: Dictionary = nodos[id_nodo]
+		_aplicar_escena(nodo)
 		var tipo := str(nodo.get("tipo", "dialogo"))
 		if tipo == "efecto":
 			EstadoPartida.aplicar_efectos(nodo.get("efectos", {}))
@@ -92,6 +103,17 @@ func _ir_a(id_nodo: String) -> void:
 			_mostrar_nodo(id_nodo, nodo)
 			return
 	_mostrar_error("Demasiados saltos seguidos en el guion: revisa si hay un bucle.")
+
+
+## Si el nodo indica «fondo» o «paisaje», cambia la escena (con fundido) y lo recuerda la partida.
+func _aplicar_escena(nodo: Dictionary) -> void:
+	var fondo := str(nodo.get("fondo", EstadoPartida.fondo_actual))
+	var paisaje := str(nodo.get("paisaje", EstadoPartida.paisaje_actual))
+	if fondo == EstadoPartida.fondo_actual and paisaje == EstadoPartida.paisaje_actual:
+		return
+	EstadoPartida.fondo_actual = fondo
+	EstadoPartida.paisaje_actual = paisaje
+	escena_cambiada.emit(fondo, paisaje, false)
 
 
 func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
