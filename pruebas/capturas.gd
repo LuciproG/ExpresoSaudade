@@ -129,6 +129,9 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	arcade._modo._atrapar({"texto": "próximo", "indice": -1, "distractor": nodos["minijuego_anuncio"]["distractores"][0]})
 	await _capturar("11b_atrapar_jugando")
 	reproductor._ir_a("minijuego_nevera")
+	await get_tree().create_timer(1.6).timeout
+	await _capturar("11c0_nevera_en_negro")
+	await get_tree().create_timer(2.2).timeout
 	arcade._empezar()
 	for _i in 30:
 		arcade._modo._process(0.05)

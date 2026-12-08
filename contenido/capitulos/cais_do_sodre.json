@@ -401,6 +401,7 @@
 		},
 		"minijuego_nevera": {
 			"tipo": "disparar",
+			"transicion": "negro",
 			"personaje": "seu_raimundo",
 			"expresion": "orgullo",
 			"texto": "Seu Raimundo abre la nevera con orgullo.",

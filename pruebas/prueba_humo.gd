@@ -466,6 +466,8 @@ func _probar_escenario() -> void:
 	_comprobar(escenario.get_child_count() == 1 and escenario._composicion.visible and escenario.id_fondo == "tren_interior_dia",
 		"tras el fundido a negro queda solo la escena de día, visible")
 	_comprobar(not escenario.en_fundido_a_negro(), "al acabar el fundido se puede volver a jugar")
+	escenario.mostrar("tren_interior_dia", "en_la_via_dia", false, true)
+	_comprobar(escenario.en_fundido_a_negro(), "se puede pasar por negro sin cambiar de fondo")
 	escenario.mostrar("tren_interior", "en_la_via", false, true)
 	escenario.mostrar("menu_principal", "", true)
 	await get_tree().process_frame
@@ -506,6 +508,16 @@ func _probar_escenario() -> void:
 	pedidos.clear()
 	reproductor.iniciar("cais_do_sodre", EstadoPartida.nodo_actual)
 	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior_dia", "cais_do_sodre"], "al cargar se recupera el fondo y el paisaje guardados")
+	pedidos.clear()
+	a_negro.clear()
+	reproductor._ir_a("minijuego_nevera")
+	_comprobar(reproductor.minijuego_abierto() and a_negro == [true] and pedidos[0] == [EstadoPartida.fondo_actual, EstadoPartida.paisaje_actual],
+		"al entrar en el minijuego de la nevera hay fundido a negro sin cambiar de fondo")
+	a_negro.clear()
+	reproductor.iniciar("cais_do_sodre", "minijuego_nevera")
+	_comprobar(a_negro == [false], "al cargar en el minijuego de la nevera no se repite el fundido")
+	reproductor._ir_a("presentacion")
+	_comprobar(a_negro.back() == true, "al salir del minijuego de la nevera hay fundido a negro (a pleno día)")
 	EstadoPartida.completar_capitulo()
 	_comprobar(EstadoPartida.paisaje_actual == "", "al terminar el capítulo se olvida el paisaje")
 	reproductor.queue_free()

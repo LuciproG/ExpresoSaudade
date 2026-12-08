@@ -47,7 +47,9 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por
 		nuevo_fondo = Contenido.fondo_por_defecto
 	if nuevo_paisaje == "":
 		nuevo_paisaje = Contenido.paisaje_por_defecto
-	if _composicion and nuevo_fondo == id_fondo and nuevo_paisaje == id_paisaje:
+	# Con «por_negro» se hace el fundido aunque la escena no cambie (por ejemplo, al entrar
+	# en un minijuego): la pantalla entera pasa por negro y vuelve igual.
+	if _composicion and nuevo_fondo == id_fondo and nuevo_paisaje == id_paisaje and not (por_negro and not instantaneo):
 		return
 	# Si un fundido anterior no terminó, se completa al instante antes de empezar otro.
 	if _fundido and _fundido.is_valid():

@@ -22,6 +22,9 @@ var _nodo: Dictionary = {}
 var _id_nodo := ""
 var _tween_texto: Tween
 
+## Verdadero mientras se retoma un nodo al empezar o cargar (no se repiten fundidos sin cambio de escena).
+var _cargando := false
+
 @onready var _mensaje_vacio: Label = %MensajeVacio
 @onready var _retrato: Control = %Retrato
 @onready var _color_retrato: ColorRect = %ColorRetrato
@@ -86,7 +89,9 @@ func iniciar(id_capitulo: String, id_nodo := "") -> void:
 	if EstadoPartida.paisaje_actual == "":
 		EstadoPartida.paisaje_actual = Contenido.paisaje_inicial_de_capitulo(id_capitulo)
 	escena_cambiada.emit(EstadoPartida.fondo_actual, EstadoPartida.paisaje_actual, true, false)
+	_cargando = true
 	_ir_a(id_nodo)
+	_cargando = false
 
 
 func _ir_a(id_nodo: String) -> void:
@@ -112,15 +117,20 @@ func _ir_a(id_nodo: String) -> void:
 
 
 ## Si el nodo indica «fondo» o «paisaje», cambia la escena (con fundido) y lo recuerda la partida.
-## Con "transicion": "negro", el cambio pasa por negro (fade out / fade in).
+## Con "transicion": "negro", el cambio pasa por negro (fade out / fade in). Un nodo puede
+## pedir el fundido a negro sin cambiar de fondo (por ejemplo, al entrar en un minijuego);
+## al cargar una partida en ese nodo no se repite.
 func _aplicar_escena(nodo: Dictionary) -> void:
 	var fondo := str(nodo.get("fondo", EstadoPartida.fondo_actual))
 	var paisaje := str(nodo.get("paisaje", EstadoPartida.paisaje_actual))
+	var por_negro := str(nodo.get("transicion", "")) == "negro"
 	if fondo == EstadoPartida.fondo_actual and paisaje == EstadoPartida.paisaje_actual:
+		if por_negro and not _cargando:
+			escena_cambiada.emit(fondo, paisaje, false, true)
 		return
 	EstadoPartida.fondo_actual = fondo
 	EstadoPartida.paisaje_actual = paisaje
-	escena_cambiada.emit(fondo, paisaje, false, str(nodo.get("transicion", "")) == "negro")
+	escena_cambiada.emit(fondo, paisaje, false, por_negro)
 
 
 func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
