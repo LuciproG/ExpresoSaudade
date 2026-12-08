@@ -50,7 +50,8 @@ interruptor_apagado.png      52 x 28   -       Interruptor desactivado (Ajustes)
 Archivo                      Tamaño    Margen  Para qué sirve
 panel.png                    64 x 64   16      Ventanas de menú: pausa, ajustes, partidas, mapa,
                                                cuaderno, vínculos, historial, cómo jugar, créditos.
-marco.png                    48 x 48   12      Recuadros dentro de los paneles y el marco del retrato.
+marco.png                    48 x 48   12      Recuadros dentro de los paneles (cuaderno, vínculos,
+                                               cierre del capítulo, minijuegos).
 marco_translucido.png        48 x 48   12      Panel de opciones al elegir respuesta (se ve el fondo
                                                detrás: usa semitransparencia).
 caja_dialogo.png             64 x 64   16      Caja de diálogo de abajo. Semitransparente (unos
