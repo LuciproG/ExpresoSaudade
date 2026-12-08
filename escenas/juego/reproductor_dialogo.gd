@@ -7,8 +7,9 @@ extends Control
 ## para cambiar la historia solo hay que editar los archivos de res://contenido/capitulos/.
 
 signal capitulo_terminado(id_capitulo: String)
-## Pide mostrar otro fondo o paisaje (ver Escenario). «instantaneo» = sin fundido.
-signal escena_cambiada(id_fondo: String, id_paisaje: String, instantaneo: bool)
+## Pide mostrar otro fondo o paisaje (ver Escenario). «instantaneo» = sin fundido;
+## «por_negro» = fundido a negro y vuelta (el nodo lleva "transicion": "negro").
+signal escena_cambiada(id_fondo: String, id_paisaje: String, instantaneo: bool, por_negro: bool)
 
 ## Caracteres por segundo del efecto de escritura.
 const VELOCIDAD_TEXTO := 55.0
@@ -55,7 +56,7 @@ func mostrar_vacio() -> void:
 	_capitulo = {}
 	_id_capitulo = ""
 	_mensaje_vacio.show()
-	escena_cambiada.emit(Contenido.fondo_por_defecto, Contenido.paisaje_por_defecto, false)
+	escena_cambiada.emit(Contenido.fondo_por_defecto, Contenido.paisaje_por_defecto, false, false)
 	_retrato.hide()
 	_caja.hide()
 	_panel_opciones.hide()
@@ -84,7 +85,7 @@ func iniciar(id_capitulo: String, id_nodo := "") -> void:
 		EstadoPartida.fondo_actual = Contenido.fondo_inicial_de_capitulo(id_capitulo)
 	if EstadoPartida.paisaje_actual == "":
 		EstadoPartida.paisaje_actual = Contenido.paisaje_inicial_de_capitulo(id_capitulo)
-	escena_cambiada.emit(EstadoPartida.fondo_actual, EstadoPartida.paisaje_actual, true)
+	escena_cambiada.emit(EstadoPartida.fondo_actual, EstadoPartida.paisaje_actual, true, false)
 	_ir_a(id_nodo)
 
 
@@ -111,6 +112,7 @@ func _ir_a(id_nodo: String) -> void:
 
 
 ## Si el nodo indica «fondo» o «paisaje», cambia la escena (con fundido) y lo recuerda la partida.
+## Con "transicion": "negro", el cambio pasa por negro (fade out / fade in).
 func _aplicar_escena(nodo: Dictionary) -> void:
 	var fondo := str(nodo.get("fondo", EstadoPartida.fondo_actual))
 	var paisaje := str(nodo.get("paisaje", EstadoPartida.paisaje_actual))
@@ -118,7 +120,7 @@ func _aplicar_escena(nodo: Dictionary) -> void:
 		return
 	EstadoPartida.fondo_actual = fondo
 	EstadoPartida.paisaje_actual = paisaje
-	escena_cambiada.emit(fondo, paisaje, false)
+	escena_cambiada.emit(fondo, paisaje, false, str(nodo.get("transicion", "")) == "negro")
 
 
 func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:

@@ -58,6 +58,13 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	menu.get_node("%PanelComoJugar").cerrar()
 	menu.get_node("%PanelCreditos").abrir()
 	await _capturar("05_creditos")
+	menu.get_node("%PanelCreditos").cerrar()
+	EstadoPartida.nueva_partida()
+	Guardado.guardar(1)
+	menu._actualizar_continuar()
+	menu.get_node("%Cargar").pressed.emit()
+	await _capturar("05b_cargar_partida")
+	Guardado.borrar_todos_los_datos()
 	menu.queue_free()
 	await _esperar(2)
 
@@ -73,6 +80,12 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	reproductor._ir_a("interrupcion")
 	reproductor._completar_texto()
 	await _capturar("07_dialogo_narrador")
+	reproductor._ir_a("carlos_4")
+	reproductor._completar_texto()
+	await get_tree().create_timer(0.7).timeout
+	await _capturar("07b_fundido_a_negro")
+	await get_tree().create_timer(1.0).timeout
+	await _capturar("07c_dialogo_carlos_de_dia")
 	reproductor._ir_a("raimundo_1")
 	reproductor._completar_texto()
 	await _capturar("08_dialogo_raimundo")

@@ -7,10 +7,13 @@ extends Control
 ##      transparentes en el PNG). Si el fondo no tiene «vitrales», tapa todo y el paisaje no se usa.
 ## Los fondos y paisajes se describen en contenido/fondos.json. Si su PNG aún no existe,
 ## se dibuja un marcador provisional (fondo_provisional.gd) con la misma composición.
-## Al cambiar de fondo o de paisaje, la nueva composición aparece con un fundido.
+## Al cambiar de fondo o de paisaje, la nueva composición aparece con un fundido. Con «por_negro»,
+## la escena se funde a negro y luego la nueva aparece desde negro (fade out / fade in).
 
 const FondoProvisional := preload("res://escenas/comunes/fondo_provisional.gd")
 const DURACION_FUNDIDO := 0.6
+## Duración de cada mitad del fundido a negro (oscurecer y aclarar).
+const DURACION_MEDIO_NEGRO := 0.7
 const CARPETA_FONDOS := "res://art/fondos/"
 const CARPETA_PAISAJES := "res://art/fondos/paisajes/"
 
@@ -25,6 +28,7 @@ var es_provisional := false
 
 var _composicion: Control
 var _fundido: Tween
+var _cortina: ColorRect
 
 
 func _ready() -> void:
@@ -32,8 +36,9 @@ func _ready() -> void:
 	mostrar(fondo_inicial, paisaje_inicial, true)
 
 
-## Muestra un fondo y, si tiene vitrales, el paisaje tras ellos. Sin «instantaneo», hace un fundido.
-func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false) -> void:
+## Muestra un fondo y, si tiene vitrales, el paisaje tras ellos. Sin «instantaneo», hace un fundido
+## (cruzado, o pasando por negro si «por_negro»).
+func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por_negro := false) -> void:
 	if nuevo_fondo == "":
 		nuevo_fondo = Contenido.fondo_por_defecto
 	if nuevo_paisaje == "":
@@ -45,9 +50,12 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false) -> 
 		_fundido.kill()
 	for hijo in get_children():
 		if hijo != _composicion:
+			remove_child(hijo)
 			hijo.queue_free()
+	_cortina = null
 	if _composicion:
 		_composicion.modulate.a = 1.0
+		_composicion.show()
 
 	id_fondo = nuevo_fondo
 	id_paisaje = nuevo_paisaje
@@ -58,10 +66,37 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false) -> 
 		if anterior:
 			anterior.queue_free()
 		return
+	if por_negro:
+		_fundido_por_negro(anterior)
+		return
 	_composicion.modulate.a = 0.0
 	_fundido = create_tween()
 	_fundido.tween_property(_composicion, "modulate:a", 1.0, DURACION_FUNDIDO)
 	_fundido.tween_callback(anterior.queue_free)
+
+
+## Oscurece la escena anterior hasta negro, cambia a la nueva y la aclara desde negro.
+func _fundido_por_negro(anterior: Control) -> void:
+	_composicion.hide()
+	_cortina = ColorRect.new()
+	_cortina.name = "Cortina"
+	_cortina.color = Color.BLACK
+	_cortina.modulate.a = 0.0
+	_cortina.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cortina.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_cortina)
+	var nueva := _composicion
+	var cortina := _cortina
+	_fundido = create_tween()
+	_fundido.tween_property(cortina, "modulate:a", 1.0, DURACION_MEDIO_NEGRO)
+	_fundido.tween_callback(func() -> void:
+		anterior.queue_free()
+		nueva.show())
+	_fundido.tween_property(cortina, "modulate:a", 0.0, DURACION_MEDIO_NEGRO)
+	_fundido.tween_callback(func() -> void:
+		if cortina == _cortina:
+			_cortina = null
+		cortina.queue_free())
 
 
 ## Ruta del PNG de un fondo: la de «imagen» en fondos.json o, si falta, art/fondos/<id>.png.

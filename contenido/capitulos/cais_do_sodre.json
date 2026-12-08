@@ -56,6 +56,9 @@
 		},
 		"carlos_4": {
 			"tipo": "dialogo",
+			"fondo": "tren_interior_dia",
+			"paisaje": "en_la_via_dia",
+			"transicion": "negro",
 			"personaje": "carlos",
 			"expresion": "neutral",
 			"texto": "Primera parada: Cais do Sodré. Ahí sube un [b]pescador[/b] que vuelve de [b]madrugada[/b]. Cuida tus palabras.",

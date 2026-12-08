@@ -28,6 +28,7 @@ func _ready() -> void:
 	_probar_borrado()
 	await _probar_escenas()
 	await _probar_escenario()
+	await _probar_menu_cargar()
 	await _probar_arte()
 	await _probar_historial()
 	await _probar_minijuego()
@@ -85,6 +86,9 @@ func _probar_fondos() -> void:
 	_comprobar(Contenido.paisaje_inicial_de_capitulo("cais_do_sodre") == "en_la_via", "Cais do Sodré empieza en la vía")
 	var malo := {"inicio": "a", "fondo": "no_existe", "nodos": {"a": {"tipo": "fin", "paisaje": "tampoco"}}}
 	_comprobar(Contenido.validar_capitulo(malo).size() == 2, "se detectan fondos y paisajes desconocidos")
+	var transicion_mala := {"inicio": "a", "nodos": {"a": {"tipo": "fin", "transicion": "remolino"}}}
+	_comprobar(Contenido.validar_capitulo(transicion_mala).size() == 1, "se detectan transiciones desconocidas")
+	_comprobar(Contenido.fondos.has("tren_interior_dia") and Contenido.paisajes.has("en_la_via_dia"), "existen el tren y la vía de día")
 
 
 ## Simula decisiones aplicando los mismos efectos que el reproductor.
@@ -444,29 +448,89 @@ func _probar_escenario() -> void:
 	_comprobar(escenario.get_child_count() == 1, "los fundidos interrumpidos no dejan capas sobrantes")
 	escenario.mostrar("fondo_inexistente", "", true)
 	_comprobar(escenario.get_child_count() >= 1, "un fondo desconocido no rompe el escenario")
+	escenario.mostrar("tren_interior", "en_la_via", true)
+	escenario.mostrar("tren_interior_dia", "en_la_via_dia", false, true)
+	var cortina: Node = escenario.get_node_or_null("Cortina")
+	_comprobar(cortina != null and not escenario._composicion.visible,
+		"el fundido a negro tapa la escena antes de mostrar la nueva")
+	await get_tree().create_timer(escenario.DURACION_MEDIO_NEGRO * 2.0 + 0.3).timeout
+	_comprobar(escenario.get_child_count() == 1 and escenario._composicion.visible and escenario.id_fondo == "tren_interior_dia",
+		"tras el fundido a negro queda solo la escena de día, visible")
+	escenario.mostrar("tren_interior", "en_la_via", false, true)
+	escenario.mostrar("menu_principal", "", true)
+	await get_tree().process_frame
+	_comprobar(escenario.get_child_count() == 1 and escenario._composicion.visible,
+		"un fundido a negro interrumpido no deja la cortina ni la escena oculta")
 	escenario.queue_free()
 
 	var reproductor = (load("res://escenas/juego/reproductor_dialogo.tscn") as PackedScene).instantiate()
 	add_child(reproductor)
 	await get_tree().process_frame
 	var pedidos: Array = []
-	reproductor.escena_cambiada.connect(func(fondo, paisaje, _instantaneo): pedidos.append([fondo, paisaje]))
+	var a_negro: Array = []
+	reproductor.escena_cambiada.connect(func(fondo, paisaje, _instantaneo, por_negro):
+		pedidos.append([fondo, paisaje])
+		a_negro.append(por_negro))
 	EstadoPartida.nueva_partida()
 	reproductor.iniciar("cais_do_sodre")
 	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "en_la_via"], "al empezar se pide el tren en la vía")
+	for _paso in 10:
+		if reproductor._id_nodo == "carlos_4":
+			break
+		_dar_paso(reproductor, 0, true)
+	_comprobar(reproductor._id_nodo == "carlos_4" and pedidos.back() == ["tren_interior_dia", "en_la_via_dia"] and a_negro.back() == true,
+		"tras la línea de Carlos sobre el portugués de Brasil se hace de día con fundido a negro")
 	for _paso in 30:
 		if reproductor._id_nodo == "llegada":
 			break
 		_dar_paso(reproductor, 0, true)
-	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre" and pedidos.back() == ["tren_interior", "cais_do_sodre"], "al llegar a la parada cambia el paisaje de los vitrales")
+	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre" and pedidos.back() == ["tren_interior_dia", "cais_do_sodre"] and a_negro.back() == false, "al llegar a la parada cambia el paisaje de los vitrales")
 	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
 	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre", "el paisaje se conserva al guardar y cargar")
 	pedidos.clear()
 	reproductor.iniciar("cais_do_sodre", EstadoPartida.nodo_actual)
-	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "cais_do_sodre"], "al cargar se recupera el paisaje guardado")
+	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior_dia", "cais_do_sodre"], "al cargar se recupera el fondo y el paisaje guardados")
 	EstadoPartida.completar_capitulo()
 	_comprobar(EstadoPartida.paisaje_actual == "", "al terminar el capítulo se olvida el paisaje")
 	reproductor.queue_free()
+	await get_tree().process_frame
+
+
+## El menú principal tiene «Cargar partida», que abre las ranuras en modo cargar.
+func _probar_menu_cargar() -> void:
+	print("Menú principal · Cargar partida")
+	Guardado.borrar_todos_los_datos()
+	var menu := (load("res://escenas/menus/menu_principal.tscn") as PackedScene).instantiate()
+	add_child(menu)
+	await get_tree().process_frame
+	var boton := menu.get_node_or_null("%Cargar") as Button
+	_comprobar(boton != null and boton.text == "Cargar partida", "el menú principal tiene el botón «Cargar partida»")
+	_comprobar(boton != null and boton.disabled, "sin partidas guardadas, «Cargar partida» está desactivado")
+	menu.queue_free()
+	await get_tree().process_frame
+
+	EstadoPartida.nueva_partida()
+	Guardado.guardar(2)
+	menu = (load("res://escenas/menus/menu_principal.tscn") as PackedScene).instantiate()
+	add_child(menu)
+	await get_tree().process_frame
+	boton = menu.get_node("%Cargar") as Button
+	_comprobar(not boton.disabled, "con una partida guardada, «Cargar partida» se puede pulsar")
+	boton.pressed.emit()
+	await get_tree().process_frame
+	var panel = menu.get_node("%PanelRanuras")
+	_comprobar(panel.visible and panel.modo == panel.Modo.CARGAR, "«Cargar partida» abre las ranuras en modo cargar")
+	var botones_cargar := 0
+	for fila in panel.get_node("%Contenido").get_children():
+		var accion := fila.get_node_or_null("Accion") as Button
+		if accion and accion.text == "Cargar" and not accion.disabled:
+			botones_cargar += 1
+	_comprobar(botones_cargar == 1, "solo la ranura con partida se puede cargar")
+	panel.cerrar()
+	await get_tree().process_frame
+	_comprobar(not panel.visible, "el panel de ranuras se cierra y vuelve al menú")
+	menu.queue_free()
+	Guardado.borrar_todos_los_datos()
 	await get_tree().process_frame
 
 
@@ -489,7 +553,8 @@ const ARCHIVOS_ARTE := [
 	"minijuegos/cabecera_carril.png", "minijuegos/bandeja.png", "minijuegos/lanzador.png",
 	"minijuegos/anzuelo.png",
 	"retratos/carlos.png", "retratos/carlos_video.png", "retratos/seu_raimundo.png",
-	"fondos/tren_interior.png", "fondos/menu_principal.png",
+	"fondos/tren_interior.png", "fondos/tren_interior_dia.png", "fondos/menu_principal.png",
+	"fondos/paisajes/en_la_via_dia.png",
 ]
 
 

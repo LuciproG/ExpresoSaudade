@@ -203,7 +203,8 @@ func _validar_arcade(nodo: Dictionary) -> PackedStringArray:
 	return script.validar_nodo(nodo)
 
 
-## Comprueba que «fondo» y «paisaje» (si están) existan en contenido/fondos.json.
+## Comprueba que «fondo» y «paisaje» (si están) existan en contenido/fondos.json, y que
+## «transicion» (si está) sea una conocida: "negro" (fundido a negro y vuelta).
 func _validar_escena(donde: String, datos: Dictionary) -> PackedStringArray:
 	var problemas: PackedStringArray = []
 	var fondo := str(datos.get("fondo", ""))
@@ -212,6 +213,9 @@ func _validar_escena(donde: String, datos: Dictionary) -> PackedStringArray:
 	var paisaje := str(datos.get("paisaje", ""))
 	if paisaje != "" and not paisajes.has(paisaje):
 		problemas.append("%s: paisaje desconocido «%s»." % [donde, paisaje])
+	var transicion := str(datos.get("transicion", ""))
+	if transicion != "" and transicion != "negro":
+		problemas.append("%s: transición desconocida «%s» (usa \"negro\")." % [donde, transicion])
 	return problemas
 
 

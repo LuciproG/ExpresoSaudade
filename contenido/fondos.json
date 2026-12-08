@@ -19,6 +19,22 @@
 				{"desde": 0.63, "hasta": 0.645, "color": "#c9a14a"}
 			]
 		},
+		"tren_interior_dia": {
+			"nombre": "Interior del tren (de día)",
+			"imagen": "res://art/fondos/tren_interior_dia.png",
+			"vitrales": true,
+			"color": "#8c7560",
+			"color_marco": "#f2d27a",
+			"ventanas": [
+				[0.05, 0.1, 0.27, 0.5],
+				[0.365, 0.1, 0.27, 0.5],
+				[0.68, 0.1, 0.27, 0.5]
+			],
+			"franjas": [
+				{"desde": 0.63, "hasta": 1.0, "color": "#7d6a53"},
+				{"desde": 0.63, "hasta": 0.645, "color": "#f2d27a"}
+			]
+		},
 		"menu_principal": {
 			"nombre": "Menú principal",
 			"imagen": "res://art/fondos/menu_principal.png",
@@ -38,6 +54,15 @@
 			"suelo": "#1d2a22",
 			"altura_horizonte": 0.62,
 			"siluetas": "#141d2c"
+		},
+		"en_la_via_dia": {
+			"nombre": "En la vía (de día)",
+			"imagen": "res://art/fondos/paisajes/en_la_via_dia.png",
+			"cielo": "#6eaae1",
+			"horizonte": "#d6eaf5",
+			"suelo": "#4e7a54",
+			"altura_horizonte": 0.62,
+			"siluetas": "#96a5b4"
 		},
 		"cais_do_sodre": {
 			"nombre": "Cais do Sodré",

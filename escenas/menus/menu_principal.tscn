@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://escenas/menus/menu_principal.gd" id="1_menu_principal"]
 [ext_resource type="PackedScene" path="res://escenas/menus/ajustes.tscn" id="2_ajustes"]
 [ext_resource type="PackedScene" path="res://escenas/menus/como_jugar.tscn" id="3_como_jugar"]
 [ext_resource type="PackedScene" path="res://escenas/menus/creditos.tscn" id="4_creditos"]
 [ext_resource type="PackedScene" path="res://escenas/comunes/escenario.tscn" id="5_escenario"]
+[ext_resource type="PackedScene" path="res://escenas/menus/panel_ranuras.tscn" id="6_panel_ranuras"]
 
 [node name="MenuPrincipal" type="Control"]
 layout_mode = 3
@@ -67,6 +68,13 @@ layout_mode = 2
 theme_type_variation = &"Traduccion"
 text = ""
 horizontal_alignment = 1
+
+[node name="Cargar" type="Button" parent="Centro/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(360, 0)
+text = "Cargar partida"
 
 [node name="Ajustes" type="Button" parent="Centro/Columna"]
 unique_name_in_owner = true
@@ -136,5 +144,9 @@ unique_name_in_owner = true
 visible = false
 
 [node name="PanelCreditos" parent="." instance=ExtResource("4_creditos")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelRanuras" parent="." instance=ExtResource("6_panel_ranuras")]
 unique_name_in_owner = true
 visible = false

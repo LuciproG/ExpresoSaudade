@@ -121,8 +121,14 @@ Archivo                          Tamaño       Para qué sirve
 fondos/tren_interior.png         1920 x 1080  Interior del vagón. Los vitrales deben ser
                                               TRANSPARENTES (canal alfa) para que se vea el
                                               paisaje detrás. Vidrio tintado = semitransparencia.
+fondos/tren_interior_dia.png     1920 x 1080  El mismo vagón DE DÍA (más luz). Igual que el
+                                              anterior: vitrales transparentes. Se usa en el
+                                              capítulo 1 tras la línea de Carlos sobre el
+                                              portugués de Brasil (fundido a negro).
 fondos/menu_principal.png        1920 x 1080  Fondo del menú principal (opaco).
 fondos/paisajes/en_la_via.png    1920 x 1080  Lo que se ve por los vitrales entre paradas.
+fondos/paisajes/en_la_via_dia.png 1920 x 1080 Lo mismo, pero DE DÍA (cielo claro). Va con
+                                              tren_interior_dia.png.
 fondos/paisajes/cais_do_sodre.png 1920 x 1080 Paisaje de Cais do Sodré.
 fondos/paisajes/alfama.png       1920 x 1080  Paisaje de Alfama.
 fondos/paisajes/belem.png        1920 x 1080  Paisaje de Belém.
@@ -135,7 +141,8 @@ fondos/paisajes/cascais.png      1920 x 1080  Paisaje de Cascais.
 - La caja de diálogo ocupa más o menos el 38 % inferior y la barra superior unos 50 px.
 - De los paisajes solo se ve lo que queda detrás de los vitrales del tren.
 - Para añadir fondos o paisajes nuevos, regístralos en contenido/fondos.json con su
-  «imagen» y úsalos en los capítulos con "fondo": "<id>" o "paisaje": "<id>". Si el PNG
+  «imagen» y úsalos en los capítulos con "fondo": "<id>" o "paisaje": "<id>". Añade
+  "transicion": "negro" al nodo para que el cambio se funda a negro y vuelva. Si el PNG
   todavía no existe, el juego dibuja un marcador provisional con los colores del JSON
   (y, al probar desde el editor, una etiqueta abajo a la derecha que dice qué falta).
 
