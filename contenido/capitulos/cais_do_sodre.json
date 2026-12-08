@@ -481,17 +481,28 @@
 			},
 			"efectos": {"vocabulario": ["sardinha", "polvo", "camarao", "caranguejo", "peixe"]},
 			"efectos_primer_intento": {"vinculos": {"seu_raimundo": 1}},
-			"siguiente": "raimundo_pregunta"
+			"siguiente": "raimundo_siesta"
 		},
-		"raimundo_pregunta": {
+		"raimundo_siesta": {
 			"tipo": "dialogo",
 			"fondo": "tren_interior_pleno_dia",
 			"paisaje": "cais_do_sodre_pleno_dia",
 			"transicion": "negro",
 			"personaje": "seu_raimundo",
+			"expresion": "sonrisa",
+			"texto": "Bom, vou tirar um [b]cochilo[/b] agora. Me acorda antes da minha parada, tá?",
+			"traduccion": "Bueno, voy a echarme una siesta ahora. Despiértame antes de mi parada, ¿vale? («cochilo» = siesta corta)",
+			"vocabulario": ["cochilo"],
+			"siguiente": "raimundo_pregunta"
+		},
+		"raimundo_pregunta": {
+			"tipo": "dialogo",
+			"transicion": "negro",
+			"rotulo": ["Día 1", "{estacion}", {"texto": "Tarde", "luego": "À tarde"}],
+			"personaje": "seu_raimundo",
 			"expresion": "sorpresa",
-			"texto": "Ih, rapaz, tô falando tanto que esqueci de perguntar antes: [b]quem é você[/b], hein?",
-			"traduccion": "Uy, muchacho, hablo tanto que se me olvidó preguntarte antes: ¿quién eres tú, eh?",
+			"texto": "Ai, que cochilo bom! Ih, rapaz, esqueci de perguntar antes: [b]quem é você[/b], hein?",
+			"traduccion": "¡Ay, qué buena siesta! Uy, muchacho, se me olvidó preguntarte antes: ¿quién eres tú, eh?",
 			"siguiente": "presentacion"
 		},
 		"presentacion": {
@@ -571,24 +582,13 @@
 			"vocabulario": ["eu_sou", "novo"],
 			"efectos": {"vocabulario": ["muito_prazer"]},
 			"efectos_primer_intento": {"vinculos": {"seu_raimundo": 1}},
-			"siguiente": "raimundo_siesta"
-		},
-		"raimundo_siesta": {
-			"tipo": "dialogo",
-			"personaje": "seu_raimundo",
-			"expresion": "sonrisa",
-			"texto": "Bom, vou tirar um [b]cochilo[/b] agora. Me acorda antes da minha parada, tá?",
-			"traduccion": "Bueno, voy a echarme una siesta ahora. Despiértame antes de mi parada, ¿vale? («cochilo» = siesta corta)",
-			"vocabulario": ["cochilo"],
 			"siguiente": "carlos_repaso"
 		},
 		"carlos_repaso": {
-			"transicion": "negro",
-			"rotulo": ["Día 1", "{estacion}", {"texto": "Tarde", "luego": "À tarde"}],
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "sonrisa",
-			"texto": "Raimundo ronca a pierna suelta con el traqueteo. Aprovecha y repasa: ¿qué le dirías a un señor que no conoces y qué a un amigo?",
+			"texto": "Raimundo vuelve a cabecear con el traqueteo. Aprovecha y repasa: ¿qué le dirías a un señor que no conoces y qué a un amigo?",
 			"siguiente": "minijuego_registro"
 		},
 		"minijuego_registro": {

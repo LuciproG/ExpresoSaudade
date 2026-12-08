@@ -517,14 +517,18 @@ func _probar_escenario() -> void:
 		_dar_paso(reproductor, 0, true)
 	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre" and pedidos.back() == ["tren_interior_dia", "cais_do_sodre"] and a_negro.back() == false, "al llegar a la parada cambia el paisaje de los vitrales")
 	var nodos_cap: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
-	_comprobar(nodos_cap["minijuego_nevera"]["siguiente"] == "raimundo_pregunta"
-		and nodos_cap["raimundo_pregunta"].get("fondo") == "tren_interior_pleno_dia"
-		and nodos_cap["raimundo_pregunta"].get("paisaje") == "cais_do_sodre_pleno_dia"
-		and nodos_cap["raimundo_pregunta"].get("transicion") == "negro",
+	_comprobar(nodos_cap["minijuego_nevera"]["siguiente"] == "raimundo_siesta"
+		and nodos_cap["raimundo_siesta"].get("fondo") == "tren_interior_pleno_dia"
+		and nodos_cap["raimundo_siesta"].get("paisaje") == "cais_do_sodre_pleno_dia"
+		and nodos_cap["raimundo_siesta"].get("transicion") == "negro",
 		"tras la nevera de Raimundo se pasa a pleno día con fundido a negro")
+	_comprobar(nodos_cap["raimundo_siesta"]["personaje"] == "seu_raimundo"
+		and "cochilo" in str(nodos_cap["raimundo_siesta"]["texto"])
+		and nodos_cap["raimundo_siesta"]["siguiente"] == "raimundo_pregunta",
+		"tras la nevera, Seu Raimundo dice en portugués que va a echarse una siesta")
 	_comprobar(nodos_cap["raimundo_pregunta"]["personaje"] == "seu_raimundo"
 		and nodos_cap["raimundo_pregunta"]["siguiente"] == "presentacion",
-		"antes de presentarte, Seu Raimundo dice que olvidó preguntar quién eres")
+		"al despertar y antes de presentarte, Seu Raimundo dice que olvidó preguntar quién eres")
 	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
 	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre", "el paisaje se conserva al guardar y cargar")
 	pedidos.clear()
@@ -538,15 +542,9 @@ func _probar_escenario() -> void:
 	a_negro.clear()
 	reproductor.iniciar("cais_do_sodre", "minijuego_nevera")
 	_comprobar(a_negro == [false], "al cargar en el minijuego de la nevera no se repite el fundido")
-	reproductor._ir_a("raimundo_pregunta")
-	_comprobar(a_negro.back() == true, "al salir del minijuego de la nevera hay fundido a negro (a pleno día)")
-	var nodos_siesta: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
-	_comprobar(nodos_siesta["minijuego_presentacion"]["siguiente"] == "raimundo_siesta"
-		and nodos_siesta["raimundo_siesta"]["personaje"] == "seu_raimundo"
-		and "cochilo" in str(nodos_siesta["raimundo_siesta"]["texto"]),
-		"tras presentarte, Seu Raimundo dice en portugués que va a echarse una siesta")
 	reproductor._ir_a("raimundo_siesta")
-	reproductor._ir_a("carlos_repaso")
+	_comprobar(a_negro.back() == true, "al salir del minijuego de la nevera hay fundido a negro (a pleno día)")
+	reproductor._ir_a("raimundo_pregunta")
 	_comprobar(a_negro.back() == true and rotulos.back() == ["Día 1", "Cais do Sodré", {"texto": "Tarde", "luego": "À tarde"}],
 		"después de la siesta, fundido a negro con «Día 1 · Cais do Sodré · Tarde → À tarde»")
 	EstadoPartida.completar_capitulo()
