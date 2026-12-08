@@ -13,7 +13,9 @@ extends Control
 const FondoProvisional := preload("res://escenas/comunes/fondo_provisional.gd")
 const DURACION_FUNDIDO := 0.6
 ## Duración de cada mitad del fundido a negro (oscurecer y aclarar).
-const DURACION_MEDIO_NEGRO := 0.7
+const DURACION_MEDIO_NEGRO := 1.2
+## Tiempo que la pantalla se queda totalmente en negro entre oscurecer y aclarar.
+const DURACION_EN_NEGRO := 1.0
 ## Capa del fundido a negro: por encima de toda la interfaz (caja de diálogo, barra, paneles).
 const CAPA_CORTINA := 100
 const CARPETA_FONDOS := "res://art/fondos/"
@@ -107,6 +109,7 @@ func _fundido_por_negro(anterior: Control) -> void:
 		captura.queue_free()
 		anterior.queue_free()
 		nueva.show())
+	_fundido.tween_interval(DURACION_EN_NEGRO)
 	_fundido.tween_property(negro, "modulate:a", 0.0, DURACION_MEDIO_NEGRO)
 	_fundido.tween_callback(func() -> void:
 		if cortina == _cortina:
