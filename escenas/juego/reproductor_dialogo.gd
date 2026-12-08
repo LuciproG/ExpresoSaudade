@@ -24,11 +24,13 @@ var _nodo: Dictionary = {}
 var _id_nodo := ""
 var _tween_texto: Tween
 
-## Dónde se dibuja el retrato (anclas izquierda, arriba, derecha, abajo). Lo elige "retrato" en el nodo.
+## Dónde se dibuja el personaje (anclas izquierda, arriba, derecha, abajo). Lo elige "retrato" en el nodo.
+## Estilo novela visual: de pie, sin marco, sobre el fondo; la caja de diálogo le tapa la parte baja.
+## Los recuadros tienen proporción 3:4 (la de los PNG) en la pantalla de 1280 x 720.
 const POSICION_RETRATO_NORMAL := "izquierda"
 const POSICIONES_RETRATO := {
-	"izquierda": [0.04, 0.11, 0.3, 0.58],
-	"derecha": [0.64, 0.1, 0.96, 0.6],
+	"izquierda": [0.03, 0.09, 0.41, 1.0],
+	"derecha": [0.52, -0.03, 1.0, 1.12],
 }
 const POSICIONES_RETRATO_VALIDAS := ["izquierda", "derecha", "oculto"]
 

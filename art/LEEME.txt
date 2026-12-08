@@ -124,8 +124,10 @@ entintados, fondo transparente). El vídeo de Carlos usa carlos_video.png: no ha
 falta un carlos_video_en_video.png aparte, porque sin él se usa el retrato general.
 
 - El nombre del archivo es el id del personaje en contenido/personajes.json.
-- Proporción 3:4 (vertical). Se ajusta al recuadro sin deformarse. Fondo opaco o
-  transparente, como prefieras.
+- Proporción 3:4 (vertical), FONDO TRANSPARENTE. Estilo novela visual: el personaje
+  sale de pie, grande y sin marco, dibujado sobre el fondo; la caja de diálogo le tapa
+  la parte baja del cuerpo. Dibújalo de la cabeza a la cadera o más abajo, con la
+  cabeza en el tercio superior de la imagen.
 - EXPRESIONES (opcional): añade <personaje>_<expresión>.png, por ejemplo
   carlos_sonrisa.png o seu_raimundo_nostalgia.png. Si no existe, se usa el retrato
   general. Las expresiones posibles están en contenido/personajes.json.
