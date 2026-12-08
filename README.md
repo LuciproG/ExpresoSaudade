@@ -135,6 +135,7 @@ Cada nodo tiene un `tipo`:
 - `atrapar`: `objetivos` es la lista de palabras de la frase, en orden. `distractores` son `{"texto", "pista", "reaccion"}`.
 - `disparar`: `objetivos` son `{"texto", "traduccion"}` (al acertar se muestra la traducción). `distractores` son `{"texto", "pista", "reaccion"}`.
 - `clasificar`: `categorias` son `{"id", "titulo"}` (dos o más columnas). Cada pieza es `{"texto", "traduccion", "categorias": [ids], "pista", "nota"}`. Si una pieza vale en varias columnas, se acepta en cualquiera y se muestra su `nota` con el matiz.
+- `efectos_segun_resultado` (también en `ordenar`): efectos distintos según cómo fue el minijuego, con las claves `excelente` (sin errores, pistas ni ayuda), `bien` (con errores o pistas) y `con_ayuda` (Carlos lo terminó o se vio la solución). Lo habitual es poner una marca y usarla después en nodos `condicion`, como hace el anuncio de Cais do Sodré: Carlos y Raimundo reaccionan distinto y Carlos lo recuerda al cerrar el capítulo.
 - Nunca se pierde: un error da una reacción y una pista; tras 3 errores el juego va más despacio y aparece «Que Carlos me ayude», que termina el ejercicio sin bonificación. Sin errores, pistas ni ayuda se aplica `efectos_primer_intento`.
 - Se juegan con ← → (o A/D) y Espacio, o con el ratón. Se detienen con la pausa o al abrir el cuaderno, los vínculos o el mapa. Al guardar se conservan errores y pistas; al cargar, la ronda empieza de nuevo.
 

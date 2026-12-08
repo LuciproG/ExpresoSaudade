@@ -95,8 +95,8 @@
 			"reaccion_con_ayuda": {"personaje": "carlos", "expresion": "neutral", "texto": "Te lo dejo apuntado en el cuaderno. La próxima vez lo dices tú solo."},
 			"vocabulario": ["proxima_estacao"],
 			"efectos": {"vocabulario": ["senhores_passageiros"]},
-			"efectos_primer_intento": {"marcas": ["anuncio_perfecto"]},
-			"siguiente": "anuncio_hecho"
+			"siguiente": "anuncio_hecho",
+			"efectos_segun_resultado": {"excelente": {"marcas": ["anuncio_excelente"]}, "bien": {"marcas": ["anuncio_bien"]}, "con_ayuda": {"marcas": ["anuncio_con_ayuda"]}}
 		},
 		"anuncio_hecho": {
 			"tipo": "dialogo",
@@ -105,19 +105,27 @@
 			"traduccion": "«Señores pasajeros, próxima estación: Cais do Sodré.»",
 			"siguiente": "condicion_anuncio"
 		},
-		"condicion_anuncio": {"tipo": "condicion", "si": {"marcas": ["anuncio_perfecto"]}, "entonces": "carlos_anuncio_perfecto", "sino": "carlos_anuncio_normal"},
-		"carlos_anuncio_perfecto": {
+		"condicion_anuncio": {"tipo": "condicion", "si": {"marcas": ["anuncio_excelente"]}, "entonces": "carlos_anuncio_excelente", "sino": "condicion_anuncio_ayuda"},
+		"condicion_anuncio_ayuda": {"tipo": "condicion", "si": {"marcas": ["anuncio_con_ayuda"]}, "entonces": "carlos_anuncio_ayuda", "sino": "carlos_anuncio_bien"},
+		"carlos_anuncio_excelente": {
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "sorpresa",
-			"texto": "A la primera y sin tropezar. Quizá no seas tan desastre como pensaba.",
+			"texto": "A la primera y sin tropezar. Quizá no seas tan desastre como pensaba. Hasta te dejaría grabar el próximo vídeo de bienvenida.",
 			"siguiente": "llegada"
 		},
-		"carlos_anuncio_normal": {
+		"carlos_anuncio_bien": {
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "neutral",
 			"texto": "Se entendió, que es lo importante. Con práctica sonará natural.",
+			"siguiente": "llegada"
+		},
+		"carlos_anuncio_ayuda": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "Bueno, lo dijimos a medias entre los dos. No pasa nada: mañana lo practicamos antes de arrancar.",
 			"siguiente": "llegada"
 		},
 		"llegada": {
@@ -127,7 +135,30 @@
 			"texto": "El tren se detiene junto al río. Huele a sal y a gasoil. Un hombre con botas de goma y una nevera portátil sube despacio y se sienta cerca de la cabina.",
 			"siguiente": "conocer_raimundo"
 		},
-		"conocer_raimundo": {"tipo": "efecto", "efectos": {"conocer": ["seu_raimundo"], "marcas": ["conocio_seu_raimundo"]}, "siguiente": "raimundo_1"},
+		"conocer_raimundo": {"tipo": "efecto", "efectos": {"conocer": ["seu_raimundo"], "marcas": ["conocio_seu_raimundo"]}, "siguiente": "condicion_raimundo_anuncio"},
+		"condicion_raimundo_anuncio": {
+			"tipo": "condicion",
+			"si": {"marcas": ["anuncio_excelente"]},
+			"entonces": "raimundo_anuncio_excelente",
+			"sino": "condicion_raimundo_anuncio_ayuda"
+		},
+		"condicion_raimundo_anuncio_ayuda": {"tipo": "condicion", "si": {"marcas": ["anuncio_con_ayuda"]}, "entonces": "raimundo_anuncio_ayuda", "sino": "raimundo_1"},
+		"raimundo_anuncio_excelente": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "sonrisa",
+			"texto": "Que voz bonita no alto-falante, hein? Parecia locutor de rádio.",
+			"traduccion": "¡Qué voz tan bonita por el altavoz! Parecías locutor de radio.",
+			"siguiente": "raimundo_1"
+		},
+		"raimundo_anuncio_ayuda": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "risa_nerviosa",
+			"texto": "O alto-falante tá meio esquisito hoje, né? Ouvi «Cais do... alguma coisa».",
+			"traduccion": "El altavoz está un poco raro hoy, ¿no? Oí «Cais do... algo».",
+			"siguiente": "raimundo_1"
+		},
 		"raimundo_1": {
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
@@ -658,7 +689,7 @@
 			"personaje": "carlos",
 			"expresion": "sorpresa",
 			"texto": "¿Te regaló su anzuelo de la suerte? Eso no lo hace con cualquiera. Lo guardé con tus recuerdos.",
-			"siguiente": "fin"
+			"siguiente": "condicion_cierre_anuncio"
 		},
 		"cierre_cordial": {
 			"tipo": "dialogo",
@@ -674,7 +705,7 @@
 			"personaje": "carlos",
 			"expresion": "neutral",
 			"texto": "Cordial, nada más. Ya habrá otros viajes para ganarse su confianza.",
-			"siguiente": "fin"
+			"siguiente": "condicion_cierre_anuncio"
 		},
 		"cierre_frio": {
 			"tipo": "dialogo",
@@ -690,6 +721,27 @@
 			"personaje": "carlos",
 			"expresion": "severo",
 			"texto": "Se fue sin mirar atrás. Las palabras pesan en este tren, niño. Mañana será otro día.",
+			"siguiente": "condicion_cierre_anuncio"
+		},
+		"condicion_cierre_anuncio": {
+			"tipo": "condicion",
+			"si": {"marcas": ["anuncio_excelente"]},
+			"entonces": "carlos_cierre_anuncio_excelente",
+			"sino": "condicion_cierre_anuncio_ayuda"
+		},
+		"condicion_cierre_anuncio_ayuda": {"tipo": "condicion", "si": {"marcas": ["anuncio_con_ayuda"]}, "entonces": "carlos_cierre_anuncio_ayuda", "sino": "fin"},
+		"carlos_cierre_anuncio_excelente": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "Por cierto: más de un pasajero preguntó quién hizo el anuncio de Cais do Sodré. No te lo creas mucho.",
+			"siguiente": "fin"
+		},
+		"carlos_cierre_anuncio_ayuda": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Y no lo olvido: mañana, antes de arrancar, ensayamos ese anuncio. Un conductor tiene que poder decir el nombre de su parada.",
 			"siguiente": "fin"
 		},
 		"fin": {

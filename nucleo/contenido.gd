@@ -177,6 +177,11 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 				problemas.append("Nodo «%s»: el destino «%s» no existe." % [id_nodo, destino])
 		problemas.append_array(_validar_efectos(id_nodo, nodo.get("efectos", {})))
 		problemas.append_array(_validar_efectos(id_nodo, nodo.get("efectos_primer_intento", {})))
+		var segun_resultado: Dictionary = nodo.get("efectos_segun_resultado", {})
+		for nivel in segun_resultado:
+			if not nivel in ["excelente", "bien", "con_ayuda"]:
+				problemas.append("Nodo «%s»: nivel de resultado desconocido «%s»." % [id_nodo, nivel])
+			problemas.append_array(_validar_efectos(id_nodo, segun_resultado[nivel]))
 		problemas.append_array(_validar_vocabulario(id_nodo, nodo.get("vocabulario", [])))
 		if tipo == "ordenar":
 			var palabras: Array = nodo.get("palabras", [])

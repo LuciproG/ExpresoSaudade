@@ -259,7 +259,19 @@ func _al_terminar_minijuego(resultado: Dictionary) -> void:
 	EstadoPartida.aplicar_efectos(_nodo.get("efectos", {}))
 	if resultado.get("primer_intento", false):
 		EstadoPartida.aplicar_efectos(_nodo.get("efectos_primer_intento", {}))
+	var segun_resultado: Dictionary = _nodo.get("efectos_segun_resultado", {})
+	EstadoPartida.aplicar_efectos(segun_resultado.get(nivel_resultado(resultado), {}))
 	_ir_a(str(_nodo.get("siguiente", "")))
+
+
+## Nivel de un minijuego terminado: «excelente» (sin errores, pistas ni ayuda),
+## «con_ayuda» (Carlos lo terminó o se vio la solución) o «bien» (todo lo demás).
+static func nivel_resultado(resultado: Dictionary) -> String:
+	if resultado.get("ayuda_usada", false) or resultado.get("solucion_vista", false):
+		return "con_ayuda"
+	if resultado.get("primer_intento", false):
+		return "excelente"
+	return "bien"
 
 
 func _avanzar() -> void:

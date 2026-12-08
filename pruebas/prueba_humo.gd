@@ -288,7 +288,7 @@ func _probar_escenas() -> void:
 		if tipo in visitados.values():
 			minijuegos_vistos += 1
 	_comprobar(minijuegos_vistos == 4, "el capítulo tiene cuatro minijuegos distintos")
-	_comprobar(visitados.has("carlos_anuncio_perfecto"), "Carlos reconoce un anuncio perfecto")
+	_comprobar(visitados.has("carlos_anuncio_excelente") and visitados.has("raimundo_anuncio_excelente") and visitados.has("carlos_cierre_anuncio_excelente"), "un anuncio excelente lo comentan Carlos, Raimundo y el cierre")
 	_comprobar(visitados.has("recuerdo_saludo_formal") and visitados.has("recuerdo_pasaje"), "Raimundo recuerda el saludo y el pasaje al despedirse")
 	_comprobar(EstadoPartida.vocabulario.has("polvo") and EstadoPartida.vocabulario.has("valeu"), "los minijuegos añaden vocabulario al cuaderno")
 
@@ -298,8 +298,25 @@ func _probar_escenas() -> void:
 	reproductor.iniciar("cais_do_sodre")
 	visitados = _recorrer(reproductor, terminado, -1, false)
 	_comprobar(terminado[0], "el camino frío también llega al final")
-	_comprobar(visitados.has("carlos_anuncio_normal") and visitados.has("recuerdo_saludo_seco"), "el camino frío recuerda el saludo seco")
+	_comprobar(visitados.has("carlos_anuncio_bien") and not visitados.has("raimundo_anuncio_excelente") and visitados.has("recuerdo_saludo_seco"), "el camino frío recuerda el saludo seco")
+	_comprobar(EstadoPartida.tiene_marca("anuncio_bien"), "un anuncio con errores queda recordado como aceptable")
+
 	_comprobar(not visitados.has("recuerdo_pasaje") and visitados.has("cierre_frio"), "el camino frío no recuerda favores y termina frío")
+	# Anuncio terminado con ayuda de Carlos: reacciones propias, sin castigo, y se recuerda al final.
+	EstadoPartida.nueva_partida()
+	terminado[0] = false
+	reproductor.iniciar("cais_do_sodre", "minijuego_anuncio")
+	reproductor._arcade.hide()
+	reproductor._al_terminar_minijuego({"primer_intento": false, "ayuda_usada": true})
+	visitados = _recorrer(reproductor, terminado, 0, true)
+	_comprobar(EstadoPartida.tiene_marca("anuncio_con_ayuda") and not EstadoPartida.tiene_marca("anuncio_excelente"), "un anuncio con ayuda queda recordado")
+	_comprobar(visitados.has("carlos_anuncio_ayuda") and visitados.has("raimundo_anuncio_ayuda") and visitados.has("carlos_cierre_anuncio_ayuda"), "con ayuda reaccionan Carlos y Raimundo, y Carlos lo recuerda al final")
+	_comprobar(EstadoPartida.tiene_recuerdo("anzol_da_sorte"), "necesitar ayuda en el anuncio no impide la amistad con Raimundo")
+	var nivel := ["", "", ""]
+	nivel[0] = reproductor.nivel_resultado({"primer_intento": true})
+	nivel[1] = reproductor.nivel_resultado({"primer_intento": false, "errores": 2})
+	nivel[2] = reproductor.nivel_resultado({"primer_intento": false, "solucion_vista": true})
+	_comprobar(nivel == ["excelente", "bien", "con_ayuda"], "los tres niveles de resultado se calculan bien")
 
 	# Retomar el mismo diálogo tras cargar no vuelve a contar sus palabras.
 	EstadoPartida.nueva_partida()
