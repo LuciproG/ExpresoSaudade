@@ -1,6 +1,6 @@
 extends Control
 ## Pantalla de juego: fondo a pantalla completa (Escenario), barra superior, reproductor de capítulos, mapa, cuaderno,
-## vínculos, cierre de capítulo y menú de pausa. Coordina estas piezas, pero no contiene historia.
+## vínculos, historial de diálogos, cierre de capítulo y menú de pausa. Coordina estas piezas, pero no contiene historia.
 
 const DURACION_AVISO := 2.4
 ## Máximo de avisos esperando. Si hay más, se descartan los menos importantes y más antiguos.
@@ -23,6 +23,7 @@ var _temporizador_palabras: Timer
 @onready var _panel_mapa = %PanelMapa
 @onready var _panel_cuaderno: PanelSuperpuesto = %PanelCuaderno
 @onready var _panel_vinculos: PanelSuperpuesto = %PanelVinculos
+@onready var _panel_historial: PanelSuperpuesto = %PanelHistorial
 @onready var _panel_cierre = %PanelCierre
 @onready var _menu_pausa = %MenuPausa
 
@@ -31,6 +32,7 @@ func _ready() -> void:
 	%BotonMapa.pressed.connect(_panel_mapa.abrir)
 	%BotonCuaderno.pressed.connect(_panel_cuaderno.abrir)
 	%BotonVinculos.pressed.connect(_panel_vinculos.abrir)
+	%BotonHistorial.pressed.connect(_panel_historial.abrir)
 	%BotonPausa.pressed.connect(_menu_pausa.abrir)
 	_reproductor.capitulo_terminado.connect(_al_terminar_capitulo)
 	_reproductor.escena_cambiada.connect(_escenario.mostrar)
@@ -43,7 +45,7 @@ func _ready() -> void:
 	EstadoPartida.recuerdo_desbloqueado.connect(_al_desbloquear_recuerdo)
 	EstadoPartida.vinculo_cambiado.connect(_al_cambiar_vinculo)
 	# Los minijuegos arcade se detienen mientras hay un panel abierto encima.
-	for panel in [_panel_mapa, _panel_cuaderno, _panel_vinculos, _panel_cierre]:
+	for panel in _paneles():
 		panel.visibility_changed.connect(_al_cambiar_paneles)
 
 	_temporizador_palabras = Timer.new()
@@ -112,11 +114,28 @@ func _actualizar_estacion() -> void:
 		_estacion.text = "Expreso Saudade · Parada: %s%s" % [estacion.get("nombre", ""), practica]
 
 
+func _paneles() -> Array:
+	return [_panel_mapa, _panel_cuaderno, _panel_vinculos, _panel_historial, _panel_cierre]
+
+
+func _input(evento: InputEvent) -> void:
+	# Rueda del ratón hacia arriba = releer el historial, como en las novelas visuales.
+	# Se atiende antes que la interfaz para que funcione también sobre la caja de diálogo.
+	# En los minijuegos no, para no abrirlo sin querer (allí queda el botón o la tecla H).
+	if evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_WHEEL_UP:
+		if not _hay_panel_abierto() and not _reproductor.minijuego_abierto():
+			get_viewport().set_input_as_handled()
+			_panel_historial.abrir()
+
+
 func _unhandled_input(evento: InputEvent) -> void:
 	# Los paneles abiertos consumen Esc antes; si llega aquí, se abre la pausa.
 	if evento.is_action_pressed("ui_cancel") and not _menu_pausa.esta_abierto():
 		get_viewport().set_input_as_handled()
 		_menu_pausa.abrir()
+	elif evento.is_action_pressed("historial") and not _hay_panel_abierto():
+		get_viewport().set_input_as_handled()
+		_panel_historial.abrir()
 
 
 # --- Avisos breves ---------------------------------------------------------------------
@@ -172,13 +191,13 @@ func _avisar(texto: String, prioridad: Prioridad) -> void:
 
 func _al_cambiar_paneles() -> void:
 	var abierto := false
-	for panel in [_panel_mapa, _panel_cuaderno, _panel_vinculos, _panel_cierre]:
+	for panel in _paneles():
 		abierto = abierto or panel.visible
 	_reproductor.pausar_minijuego(abierto)
 
 
 func _hay_panel_abierto() -> bool:
-	for panel in [_panel_mapa, _panel_cuaderno, _panel_vinculos, _panel_cierre]:
+	for panel in _paneles():
 		if panel.visible:
 			return true
 	return _menu_pausa.esta_abierto()

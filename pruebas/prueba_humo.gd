@@ -28,6 +28,7 @@ func _ready() -> void:
 	_probar_borrado()
 	await _probar_escenas()
 	await _probar_escenario()
+	await _probar_historial()
 	await _probar_minijuego()
 	await _probar_minijuegos_arcade()
 
@@ -253,6 +254,7 @@ func _probar_escenas() -> void:
 		"res://escenas/juego/mapa.tscn",
 		"res://escenas/juego/cuaderno.tscn",
 		"res://escenas/juego/vinculos.tscn",
+		"res://escenas/juego/historial.tscn",
 		"res://escenas/juego/minijuego_ordenar.tscn",
 		"res://escenas/juego/reproductor_dialogo.tscn",
 		"res://escenas/juego/cierre_capitulo.tscn",
@@ -327,6 +329,103 @@ func _probar_escenas() -> void:
 	_comprobar(veces == 1 and int(EstadoPartida.vocabulario.get("bom_dia", 0)) == 1, "cargar no vuelve a contar el vocabulario del diálogo visible")
 	reproductor.queue_free()
 	await get_tree().process_frame
+
+
+## El historial guarda lo que se mostró (con quién lo dijo y lo que eligió el jugador),
+## sobrevive al guardado y se abre con botón, tecla H y rueda del ratón.
+func _probar_historial() -> void:
+	print("Historial de diálogos")
+	var reproductor = (load("res://escenas/juego/reproductor_dialogo.tscn") as PackedScene).instantiate()
+	add_child(reproductor)
+	await get_tree().process_frame
+	EstadoPartida.nueva_partida()
+	_comprobar(EstadoPartida.historial.size() == 1 and EstadoPartida.historial[0]["tipo"] == "parada" and "Cais do Sodré" in EstadoPartida.historial[0]["texto"], "al empezar el viaje se anota la parada")
+	reproductor.iniciar("cais_do_sodre")
+	var primera: Dictionary = EstadoPartida.historial.back()
+	_comprobar(primera["tipo"] == "linea" and primera["nombre"] == "" and "televisor" in primera["texto"], "la narración se anota sin nombre")
+	_dar_paso(reproductor, 0, true)
+	var video: Dictionary = EstadoPartida.historial.back()
+	_comprobar(video["nombre"] == "Carlos (vídeo en la TV)" and video["personaje"] == "carlos_video", "se anota quién habla, incluido Carlos en el vídeo de la TV")
+	_comprobar("Bem-vindo a bordo" in video["traduccion"], "se anota la traducción")
+	# Cargar en el mismo diálogo no lo repite en el historial.
+	var tamano := EstadoPartida.historial.size()
+	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
+	_comprobar(EstadoPartida.historial.size() == tamano and EstadoPartida.historial.back() == video, "el historial se conserva al guardar y cargar")
+	reproductor.iniciar("cais_do_sodre", EstadoPartida.nodo_actual)
+	_comprobar(EstadoPartida.historial.size() == tamano, "retomar el diálogo visible no lo duplica en el historial")
+
+	# Recorrer hasta la primera elección y elegir: se anota la respuesta del jugador.
+	for _paso in 60:
+		if str(reproductor._nodo.get("tipo", "")) == "eleccion":
+			break
+		_dar_paso(reproductor, 0, true)
+	var opcion: Dictionary = reproductor._nodo["opciones"][0]
+	_dar_paso(reproductor, 0, true)
+	var respuestas := EstadoPartida.historial.filter(func(e): return e["tipo"] == "opcion")
+	_comprobar(respuestas.size() == 1 and respuestas[0]["texto"] == opcion["texto"], "se anota la opción que eligió el jugador")
+	var terminado := [false]
+	reproductor.capitulo_terminado.connect(func(_id): terminado[0] = true)
+	_recorrer(reproductor, terminado, 0, true)
+	_comprobar(EstadoPartida.historial.back()["tipo"] == "fin", "el cierre del capítulo queda en el historial")
+	reproductor.queue_free()
+
+	# Datos dañados o enormes: se descartan las entradas malas y se respeta el máximo.
+	var datos := EstadoPartida.a_diccionario()
+	datos["historial"] = [{"tipo": "linea", "nombre": 5, "texto": "Olá"}, "basura", {"tipo": "raro"}]
+	_comprobar(EstadoPartida.desde_diccionario(datos) and EstadoPartida.historial.size() == 1 and EstadoPartida.historial[0]["nombre"] == "", "un historial dañado no impide cargar la partida")
+	datos["historial"] = "basura"
+	_comprobar(EstadoPartida.desde_diccionario(datos) and EstadoPartida.historial.is_empty(), "un historial que no es una lista se ignora")
+	datos.erase("historial")
+	_comprobar(EstadoPartida.desde_diccionario(datos), "las partidas antiguas sin historial se cargan")
+	for i in EstadoPartida.MAXIMO_HISTORIAL + 20:
+		EstadoPartida.registrar_en_historial("linea", "", "", "Línea %d" % i)
+	_comprobar(EstadoPartida.historial.size() == EstadoPartida.MAXIMO_HISTORIAL and EstadoPartida.historial[0]["texto"] == "Línea 20", "el historial olvida lo más antiguo al pasar del máximo")
+
+	# En la pantalla de juego: botón, tecla H y rueda del ratón.
+	EstadoPartida.nueva_partida()
+	var viaje = (load("res://escenas/juego/viaje.tscn") as PackedScene).instantiate()
+	add_child(viaje)
+	await get_tree().process_frame
+	var panel = viaje.get_node("%PanelHistorial")
+	viaje.get_node("%BotonHistorial").pressed.emit()
+	_comprobar(panel.visible, "el botón «Historial» abre el panel")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_comprobar(panel.get_node("%Contenido").get_child_count() == EstadoPartida.historial.size(), "el panel muestra una entrada por mensaje")
+	_comprobar(panel._esta_al_final(), "el historial se abre mostrando lo más reciente")
+	Input.parse_input_event(_tecla(KEY_H))
+	await get_tree().process_frame
+	_comprobar(not panel.visible, "la tecla H cierra el historial")
+	Input.parse_input_event(_tecla(KEY_H))
+	await get_tree().process_frame
+	_comprobar(panel.visible, "la tecla H abre el historial")
+	Input.parse_input_event(_rueda(MOUSE_BUTTON_WHEEL_DOWN))
+	await get_tree().process_frame
+	_comprobar(not panel.visible, "girar la rueda hacia abajo al final cierra el historial")
+	Input.parse_input_event(_rueda(MOUSE_BUTTON_WHEEL_UP))
+	await get_tree().process_frame
+	_comprobar(panel.visible, "girar la rueda hacia arriba abre el historial")
+	panel.cerrar()
+	viaje.queue_free()
+	await get_tree().process_frame
+
+
+func _tecla(codigo: Key) -> InputEventKey:
+	var evento := InputEventKey.new()
+	evento.physical_keycode = codigo
+	evento.keycode = codigo
+	evento.pressed = true
+	return evento
+
+
+func _rueda(boton: MouseButton) -> InputEventMouseButton:
+	var evento := InputEventMouseButton.new()
+	evento.button_index = boton
+	evento.pressed = true
+	evento.position = Vector2(400, 600)
+	evento.global_position = evento.position
+	return evento
 
 
 ## El fondo cambia con el guion, se guarda con la partida y se dibuja aunque falten los PNG.

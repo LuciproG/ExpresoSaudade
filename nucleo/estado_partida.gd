@@ -8,6 +8,8 @@ extends Node
 signal vinculo_cambiado(id_personaje: String, valor: int, diferencia: int)
 signal vocabulario_descubierto(id_vocablo: String)
 signal recuerdo_desbloqueado(id_recuerdo: String)
+## Se añadió una entrada al historial de diálogos.
+signal historial_ampliado(entrada: Dictionary)
 
 const VERSION_ESTADO := 1
 const ESTACION_INICIAL := "cais_do_sodre"
@@ -18,6 +20,11 @@ const VINCULO_INICIAL := 2
 
 ## Nombre de cada tramo del medidor de vínculo, de menor a mayor: [valor mínimo, nombre].
 const NIVELES_VINCULO := [[0, "Distante"], [3, "Cordial"], [6, "Cercano"], [9, "Amistad"]]
+## Entradas máximas del historial de diálogos. Al pasarse, se olvidan las más antiguas.
+const MAXIMO_HISTORIAL := 400
+## Tipos de entrada del historial: «linea» (alguien habla o narra), «opcion» (lo que eligió
+## el jugador), «parada» (empieza un capítulo) y «fin» (cierre de capítulo).
+const TIPOS_HISTORIAL := ["linea", "opcion", "parada", "fin"]
 
 ## Indica si hay una partida cargada o empezada.
 var en_partida := false
@@ -46,6 +53,9 @@ var estado_minijuego: Dictionary = {}
 var estados_previos: Dictionary = {}
 ## Foto del estado real mientras se repite un capítulo en modo práctica ({} si no se practica).
 var respaldo_practica: Dictionary = {}
+## Mensajes ya mostrados, del más antiguo al más reciente, para poder releerlos.
+## Cada entrada: {"tipo", "personaje", "nombre", "texto", "traduccion"} (ver registrar_en_historial).
+var historial: Array = []
 
 
 func nueva_partida() -> void:
@@ -69,6 +79,7 @@ func reiniciar() -> void:
 	estado_minijuego.clear()
 	estados_previos.clear()
 	respaldo_practica.clear()
+	historial.clear()
 
 
 # --- Historia -------------------------------------------------------------------------
@@ -92,6 +103,8 @@ func iniciar_capitulo(id_capitulo: String) -> void:
 	else:
 		respaldo_practica = {}
 		estados_previos[id_capitulo] = _foto()
+	var practica := " (práctica)" if en_practica() else ""
+	registrar_en_historial("parada", "", "", str(capitulo.get("titulo", id_capitulo)) + practica)
 
 
 func en_practica() -> bool:
@@ -136,6 +149,29 @@ func _foto_valida(foto: Variant) -> bool:
 
 func estacion_completada(id_estacion: String) -> bool:
 	return id_estacion in estaciones_completadas
+
+
+# --- Historial de diálogos -----------------------------------------------------------
+
+## Añade un mensaje al historial. «nombre» se guarda tal como se mostró (por ejemplo,
+## «Carlos (vídeo en la TV)»), así el historial no cambia si luego se renombra un personaje.
+func registrar_en_historial(tipo: String, id_personaje: String, nombre: String, texto: String, traduccion := "") -> void:
+	var entrada := {"tipo": tipo, "personaje": id_personaje, "nombre": nombre, "texto": texto, "traduccion": traduccion}
+	historial.append(entrada)
+	while historial.size() > MAXIMO_HISTORIAL:
+		historial.pop_front()
+	historial_ampliado.emit(entrada)
+
+
+## Convierte una entrada leída de un archivo en una válida, o devuelve {} si no sirve.
+static func _entrada_historial_valida(entrada: Variant) -> Dictionary:
+	if not entrada is Dictionary or not str(entrada.get("tipo", "")) in TIPOS_HISTORIAL:
+		return {}
+	var limpia := {}
+	for clave in ["tipo", "personaje", "nombre", "texto", "traduccion"]:
+		var valor = entrada.get(clave, "")
+		limpia[clave] = valor if valor is String else ""
+	return limpia
 
 
 # --- Vínculos, vocabulario, recuerdos y marcas ------------------------------------
@@ -257,6 +293,7 @@ func a_diccionario() -> Dictionary:
 		"estado_minijuego": estado_minijuego.duplicate(true),
 		"estados_previos": estados_previos.duplicate(true),
 		"respaldo_practica": respaldo_practica.duplicate(true),
+		"historial": historial.duplicate(true),
 	}
 
 
@@ -278,6 +315,9 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	var previos = datos.get("estados_previos", {})
 	var practica = datos.get("respaldo_practica", {})
 	var minijuego = datos.get("estado_minijuego", {})
+	var historial_guardado = datos.get("historial", [])
+	if not historial_guardado is Array:
+		historial_guardado = []
 	if not previos is Dictionary or not practica is Dictionary or not minijuego is Dictionary:
 		return false
 	for id_capitulo in previos:
@@ -308,5 +348,10 @@ func desde_diccionario(datos: Dictionary) -> bool:
 	estado_minijuego = minijuego.duplicate(true)
 	estados_previos = previos.duplicate(true)
 	respaldo_practica = practica.duplicate(true)
+	# Un historial dañado no impide cargar: solo se descartan las entradas que no sirven.
+	for entrada in historial_guardado.slice(-MAXIMO_HISTORIAL):
+		var limpia := _entrada_historial_valida(entrada)
+		if not limpia.is_empty():
+			historial.append(limpia)
 	en_partida = true
 	return true

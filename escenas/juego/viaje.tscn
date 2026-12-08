@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://escenas/juego/viaje.gd" id="1_viaje"]
 [ext_resource type="PackedScene" path="res://escenas/juego/reproductor_dialogo.tscn" id="2_reproductor_dialogo"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://escenas/menus/menu_pausa.tscn" id="6_menu_pausa"]
 [ext_resource type="PackedScene" path="res://escenas/juego/cierre_capitulo.tscn" id="7_cierre_capitulo"]
 [ext_resource type="PackedScene" path="res://escenas/comunes/escenario.tscn" id="8_escenario"]
+[ext_resource type="PackedScene" path="res://escenas/juego/historial.tscn" id="9_historial"]
 
 [node name="Viaje" type="Control"]
 layout_mode = 3
@@ -61,6 +62,12 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Vínculos"
 
+[node name="BotonHistorial" type="Button" parent="Barra/Fila"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Relee los diálogos anteriores (tecla H o rueda del ratón hacia arriba)"
+text = "Historial"
+
 [node name="BotonPausa" type="Button" parent="Barra/Fila"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -99,6 +106,10 @@ unique_name_in_owner = true
 visible = false
 
 [node name="PanelVinculos" parent="." instance=ExtResource("5_vinculos")]
+unique_name_in_owner = true
+visible = false
+
+[node name="PanelHistorial" parent="." instance=ExtResource("9_historial")]
 unique_name_in_owner = true
 visible = false
 

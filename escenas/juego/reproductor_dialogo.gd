@@ -125,11 +125,13 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 	_id_nodo = id_nodo
 	# Solo se guarda la posición en nodos visibles: al cargar, los efectos no se repiten.
 	EstadoPartida.nodo_actual = id_nodo
-	# Al volver a mostrar el mismo nodo tras cargar, su vocabulario no se cuenta otra vez.
+	# Al volver a mostrar el mismo nodo tras cargar, su vocabulario no se cuenta otra vez
+	# y tampoco se repite en el historial.
 	if EstadoPartida.nodo_registrado != id_nodo:
 		EstadoPartida.nodo_registrado = id_nodo
 		for id_vocablo in nodo.get("vocabulario", []):
 			EstadoPartida.registrar_vocablo(id_vocablo)
+		_registrar_en_historial(nodo)
 	if str(EstadoPartida.estado_minijuego.get("nodo", "")) != id_nodo:
 		EstadoPartida.estado_minijuego.clear()
 	_panel_opciones.hide()
@@ -163,6 +165,18 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 			Foco.enfocar_luego(_siguiente)
 		var desconocido:
 			_mostrar_error("Tipo de nodo desconocido: «%s»." % desconocido)
+
+
+## Copia en el historial lo que muestra un nodo: quién habla (o narración), texto y traducción.
+func _registrar_en_historial(nodo: Dictionary) -> void:
+	var texto := str(nodo.get("texto", ""))
+	if str(nodo.get("tipo", "dialogo")) == "fin":
+		EstadoPartida.registrar_en_historial("fin", "", str(nodo.get("titulo", "Fin del capítulo")), texto)
+		return
+	if texto == "":
+		return
+	var id_personaje := str(nodo.get("personaje", ""))
+	EstadoPartida.registrar_en_historial("linea", id_personaje, Contenido.nombre_personaje(id_personaje), texto, str(nodo.get("traduccion", "")))
 
 
 func _mostrar_personaje(id_personaje: String, id_expresion: String) -> void:
@@ -233,6 +247,7 @@ func _crear_opciones(opciones: Array) -> void:
 
 func _elegir(opcion: Dictionary) -> void:
 	_panel_opciones.hide()
+	EstadoPartida.registrar_en_historial("opcion", "", "", str(opcion.get("texto", "")), str(opcion.get("traduccion", "")))
 	for id_vocablo in opcion.get("vocabulario", []):
 		EstadoPartida.registrar_vocablo(id_vocablo)
 	EstadoPartida.aplicar_efectos(opcion.get("efectos", {}))
