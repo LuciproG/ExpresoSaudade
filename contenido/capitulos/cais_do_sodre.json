@@ -483,6 +483,9 @@
 		},
 		"presentacion": {
 			"tipo": "dialogo",
+			"fondo": "tren_interior_pleno_dia",
+			"paisaje": "cais_do_sodre_pleno_dia",
+			"transicion": "negro",
 			"personaje": "carlos",
 			"expresion": "neutral",
 			"texto": "Te está mirando y no sabe quién eres. Preséntate: dile que eres el nuevo conductor.",

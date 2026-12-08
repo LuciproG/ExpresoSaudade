@@ -485,6 +485,12 @@ func _probar_escenario() -> void:
 			break
 		_dar_paso(reproductor, 0, true)
 	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre" and pedidos.back() == ["tren_interior_dia", "cais_do_sodre"] and a_negro.back() == false, "al llegar a la parada cambia el paisaje de los vitrales")
+	var nodos_cap: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
+	_comprobar(nodos_cap["minijuego_nevera"]["siguiente"] == "presentacion"
+		and nodos_cap["presentacion"].get("fondo") == "tren_interior_pleno_dia"
+		and nodos_cap["presentacion"].get("paisaje") == "cais_do_sodre_pleno_dia"
+		and nodos_cap["presentacion"].get("transicion") == "negro",
+		"tras la nevera de Raimundo se pasa a pleno día con fundido a negro")
 	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
 	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre", "el paisaje se conserva al guardar y cargar")
 	pedidos.clear()
@@ -554,7 +560,8 @@ const ARCHIVOS_ARTE := [
 	"minijuegos/anzuelo.png",
 	"retratos/carlos.png", "retratos/carlos_video.png", "retratos/seu_raimundo.png",
 	"fondos/tren_interior.png", "fondos/tren_interior_dia.png", "fondos/menu_principal.png",
-	"fondos/paisajes/en_la_via_dia.png",
+	"fondos/paisajes/en_la_via_dia.png", "fondos/tren_interior_pleno_dia.png",
+	"fondos/paisajes/cais_do_sodre_pleno_dia.png",
 ]
 
 
