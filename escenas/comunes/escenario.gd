@@ -14,6 +14,8 @@ const FondoProvisional := preload("res://escenas/comunes/fondo_provisional.gd")
 const DURACION_FUNDIDO := 0.6
 ## Duración de cada mitad del fundido a negro (oscurecer y aclarar).
 const DURACION_MEDIO_NEGRO := 0.7
+## Capa del fundido a negro: por encima de toda la interfaz (caja de diálogo, barra, paneles).
+const CAPA_CORTINA := 100
 const CARPETA_FONDOS := "res://art/fondos/"
 const CARPETA_PAISAJES := "res://art/fondos/paisajes/"
 
@@ -28,7 +30,7 @@ var es_provisional := false
 
 var _composicion: Control
 var _fundido: Tween
-var _cortina: ColorRect
+var _cortina: CanvasLayer
 
 
 func _ready() -> void:
@@ -75,28 +77,62 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por
 	_fundido.tween_callback(anterior.queue_free)
 
 
-## Oscurece la escena anterior hasta negro, cambia a la nueva y la aclara desde negro.
+## Fundido a negro de TODA la pantalla (fondo e interfaz): se congela una captura de lo que
+## se veía, se oscurece hasta negro, se cambia a la nueva escena y se aclara desde negro,
+## ya con la caja de diálogo y los botones nuevos. Mientras dura, se ignora la entrada.
 func _fundido_por_negro(anterior: Control) -> void:
 	_composicion.hide()
-	_cortina = ColorRect.new()
+	_cortina = CanvasLayer.new()
 	_cortina.name = "Cortina"
-	_cortina.color = Color.BLACK
-	_cortina.modulate.a = 0.0
-	_cortina.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_cortina.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_cortina.layer = CAPA_CORTINA
+	var captura := TextureRect.new()
+	captura.name = "Captura"
+	captura.texture = _capturar_pantalla()
+	captura.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	captura.stretch_mode = TextureRect.STRETCH_SCALE
+	var negro := ColorRect.new()
+	negro.name = "Negro"
+	negro.color = Color.BLACK
+	negro.modulate.a = 0.0
+	for capa: Control in [captura, negro]:
+		capa.mouse_filter = Control.MOUSE_FILTER_STOP
+		capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_cortina.add_child(capa)
 	add_child(_cortina)
 	var nueva := _composicion
 	var cortina := _cortina
 	_fundido = create_tween()
-	_fundido.tween_property(cortina, "modulate:a", 1.0, DURACION_MEDIO_NEGRO)
+	_fundido.tween_property(negro, "modulate:a", 1.0, DURACION_MEDIO_NEGRO)
 	_fundido.tween_callback(func() -> void:
+		captura.queue_free()
 		anterior.queue_free()
 		nueva.show())
-	_fundido.tween_property(cortina, "modulate:a", 0.0, DURACION_MEDIO_NEGRO)
+	_fundido.tween_property(negro, "modulate:a", 0.0, DURACION_MEDIO_NEGRO)
 	_fundido.tween_callback(func() -> void:
 		if cortina == _cortina:
 			_cortina = null
 		cortina.queue_free())
+
+
+## Indica si hay un fundido a negro en curso (la pantalla entera está tapada o tapándose).
+func en_fundido_a_negro() -> bool:
+	return _cortina != null
+
+
+## Imagen del último fotograma dibujado (lo que el jugador ve ahora), o null si no se puede.
+func _capturar_pantalla() -> Texture2D:
+	if DisplayServer.get_name() == "headless":
+		return null
+	var imagen := get_viewport().get_texture().get_image()
+	if imagen == null or imagen.is_empty():
+		return null
+	return ImageTexture.create_from_image(imagen)
+
+
+func _input(evento: InputEvent) -> void:
+	# Durante el fundido a negro no se puede avanzar el diálogo ni pulsar nada.
+	if _cortina and not evento is InputEventMouseMotion:
+		get_viewport().set_input_as_handled()
 
 
 ## Ruta del PNG de un fondo: la de «imagen» en fondos.json o, si falta, art/fondos/<id>.png.

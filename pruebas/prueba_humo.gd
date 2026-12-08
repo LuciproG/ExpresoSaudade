@@ -453,9 +453,14 @@ func _probar_escenario() -> void:
 	var cortina: Node = escenario.get_node_or_null("Cortina")
 	_comprobar(cortina != null and not escenario._composicion.visible,
 		"el fundido a negro tapa la escena antes de mostrar la nueva")
+	_comprobar(cortina is CanvasLayer and cortina.layer > 10 and escenario.en_fundido_a_negro(),
+		"el fundido a negro tapa toda la pantalla, también la interfaz y la pausa")
+	_comprobar(cortina != null and cortina.get_node("Negro").mouse_filter == Control.MOUSE_FILTER_STOP,
+		"durante el fundido a negro no se puede pulsar la interfaz")
 	await get_tree().create_timer(escenario.DURACION_MEDIO_NEGRO * 2.0 + 0.3).timeout
 	_comprobar(escenario.get_child_count() == 1 and escenario._composicion.visible and escenario.id_fondo == "tren_interior_dia",
 		"tras el fundido a negro queda solo la escena de día, visible")
+	_comprobar(not escenario.en_fundido_a_negro(), "al acabar el fundido se puede volver a jugar")
 	escenario.mostrar("tren_interior", "en_la_via", false, true)
 	escenario.mostrar("menu_principal", "", true)
 	await get_tree().process_frame
