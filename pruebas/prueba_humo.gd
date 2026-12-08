@@ -624,6 +624,12 @@ const ARCHIVOS_ARTE := [
 	"minijuegos/cabecera_carril.png", "minijuegos/bandeja.png", "minijuegos/lanzador.png",
 	"minijuegos/anzuelo.png",
 	"retratos/carlos.png", "retratos/carlos_video.png", "retratos/seu_raimundo.png",
+	"retratos/carlos_severo.png", "retratos/carlos_sonrisa.png", "retratos/carlos_sorpresa.png",
+	"retratos/seu_raimundo_sonrisa.png", "retratos/seu_raimundo_risa.png",
+	"retratos/seu_raimundo_risa_nerviosa.png", "retratos/seu_raimundo_disgusto.png",
+	"retratos/seu_raimundo_sorpresa.png", "retratos/seu_raimundo_tristeza.png",
+	"retratos/seu_raimundo_orgullo.png", "retratos/seu_raimundo_pensativo.png",
+	"retratos/seu_raimundo_nostalgia.png",
 	"fondos/tren_interior.png", "fondos/tren_interior_dia.png", "fondos/menu_principal.png",
 	"fondos/negro.png", "fondos/tv_carlos.png", "fondos/tren_oscuro.png",
 	"fondos/paisajes/en_la_via_dia.png", "fondos/paisajes/luz_blanca.png", "fondos/tren_interior_pleno_dia.png",
@@ -692,7 +698,9 @@ func _probar_arte() -> void:
 	# Ayudante Arte.
 	_comprobar(Arte.textura("res://art/no_existe.png") == null, "una imagen que falta devuelve null sin romper nada")
 	_comprobar(Arte.caja(Arte.FICHA, 12) is StyleBoxTexture, "las fichas de los minijuegos usan art/minijuegos/ficha.png")
-	_comprobar(Arte.retrato("carlos", "sonrisa") == Arte.retrato("carlos"), "sin PNG de la expresión se usa el retrato general")
+	_comprobar(Arte.retrato("carlos", "risa") == Arte.retrato("carlos"), "sin PNG de la expresión se usa el retrato general")
+	_comprobar(Arte.retrato("carlos", "sonrisa") != null and Arte.retrato("carlos", "sonrisa") != Arte.retrato("carlos"),
+		"con PNG de la expresión se usa ese retrato")
 	_comprobar(Arte.retrato("narrador") == null, "el narrador no tiene retrato")
 
 	# Retratos en el diálogo.
@@ -701,7 +709,7 @@ func _probar_arte() -> void:
 	await get_tree().process_frame
 	var imagen: TextureRect = reproductor.get_node("%ImagenRetrato")
 	reproductor._mostrar_personaje("carlos", "sonrisa")
-	_comprobar(imagen.visible and imagen.texture == Arte.retrato("carlos") and not reproductor.get_node("%ColorRetrato").visible,
+	_comprobar(imagen.visible and imagen.texture == Arte.retrato("carlos", "sonrisa") and not reproductor.get_node("%ColorRetrato").visible,
 		"el diálogo muestra el retrato de art/retratos/")
 	Contenido.personajes["prueba_sin_retrato"] = {"nombre": "Prueba", "color": "#123456"}
 	reproductor._mostrar_personaje("prueba_sin_retrato", "")

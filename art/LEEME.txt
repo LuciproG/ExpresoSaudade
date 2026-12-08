@@ -102,10 +102,26 @@ anzuelo.png                  16 x 16   Anzuelo en la punta del sedal al disparar
 
 6. RETRATOS  (art/retratos/)
 ----------------------------
-Archivo                      Tamaño    Para qué sirve
-carlos.png                   600 x 800 Carlos, el azafato.
-carlos_video.png             600 x 800 Carlos en el vídeo del televisor del vagón.
-seu_raimundo.png             600 x 800 Seu Raimundo, el pescador.
+Archivo                        Tamaño      Para qué sirve
+carlos.png                     1086 x 1448 Carlos, el azafato (neutral).
+carlos_severo.png              1086 x 1448 Carlos, serio.
+carlos_sonrisa.png             1086 x 1448 Carlos sonríe.
+carlos_sorpresa.png            1086 x 1448 Carlos se sorprende.
+carlos_video.png               1086 x 1448 Carlos, más joven, en el vídeo del televisor del vagón.
+seu_raimundo.png               1086 x 1448 Seu Raimundo, el pescador (neutral).
+seu_raimundo_sonrisa.png       1086 x 1448 Raimundo sonríe.
+seu_raimundo_risa.png          1086 x 1448 Raimundo se ríe a carcajadas.
+seu_raimundo_risa_nerviosa.png 1086 x 1448 Raimundo, risa nerviosa.
+seu_raimundo_disgusto.png      1086 x 1448 Raimundo frunce el ceño.
+seu_raimundo_sorpresa.png      1086 x 1448 Raimundo se sorprende.
+seu_raimundo_tristeza.png      1086 x 1448 Raimundo baja la mirada.
+seu_raimundo_orgullo.png       1086 x 1448 Raimundo, orgulloso.
+seu_raimundo_pensativo.png     1086 x 1448 Raimundo, pensativo.
+seu_raimundo_nostalgia.png     1086 x 1448 Raimundo mira lejos, con saudade.
+
+Los retratos actuales son del conjunto «estilo narrativa» (cómic con contornos
+entintados, fondo transparente). El vídeo de Carlos usa carlos_video.png: no hace
+falta un carlos_video_en_video.png aparte, porque sin él se usa el retrato general.
 
 - El nombre del archivo es el id del personaje en contenido/personajes.json.
 - Proporción 3:4 (vertical). Se ajusta al recuadro sin deformarse. Fondo opaco o
