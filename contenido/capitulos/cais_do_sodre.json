@@ -6,13 +6,19 @@
 	"pasajeros": ["seu_raimundo"],
 	"fondo": "tren_interior",
 	"paisaje": "en_la_via",
-	"inicio": "grabacion",
+	"inicio": "television",
 	"nodos": {
+		"television": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "Abres los ojos en un vagón vacío. En el televisor que cuelga del techo empieza a reproducirse un vídeo con la imagen gastada.",
+			"siguiente": "grabacion"
+		},
 		"grabacion": {
 			"tipo": "dialogo",
-			"personaje": "carlos",
-			"expresion": "sonrisa",
-			"texto": "Bienvenido al Expreso Saudade, donde cada viaje es una maravilla. Soy Carlos, su azafato de preferencia. [i]Bem-vindo a bordo![/i]",
+			"personaje": "carlos_video",
+			"expresion": "en_video",
+			"texto": "[i]Bienvenido al Expreso Saudade, donde cada viaje es una maravilla. Soy Carlos, su azafato de preferencia. Bem-vindo a bordo![/i]",
 			"traduccion": "«Bem-vindo a bordo» = «Bienvenido a bordo».",
 			"vocabulario": ["bem_vindo"],
 			"siguiente": "interrupcion"
@@ -20,7 +26,7 @@
 		"interrupcion": {
 			"tipo": "dialogo",
 			"personaje": "narrador",
-			"texto": "[i]*Interrupción de grabación*[/i]\nUn chasquido metálico recorre el vagón. La voz grabada se apaga y alguien carraspea a tu lado.",
+			"texto": "[i]*Interrupción de la grabación*[/i]\nLa imagen del televisor se congela, parpadea y se apaga con un chasquido. Alguien carraspea a tu lado: es el mismo hombre del vídeo, con unos cuantos años más encima.",
 			"siguiente": "carlos_1"
 		},
 		"carlos_1": {

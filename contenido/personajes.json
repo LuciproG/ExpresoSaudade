@@ -11,18 +11,21 @@
 		"orgullo": "sonríe con orgullo",
 		"pensativo": "se queda pensativo",
 		"nostalgia": "mira lejos, con saudade",
-		"severo": "te mira con severidad"
+		"severo": "te mira con severidad",
+		"en_video": "aparece en un vídeo granulado de la TV del vagón"
 	},
 	"personajes": {
-		"narrador": {
-			"nombre": "",
-			"sin_retrato": true,
-			"es_pasajero": false
-		},
+		"narrador": {"nombre": "", "sin_retrato": true, "es_pasajero": false},
 		"carlos": {
 			"nombre": "Carlos",
 			"color": "#b03a2e",
 			"descripcion": "Azafato del Expreso Saudade. Lleva en el tren más tiempo del que admite.",
+			"es_pasajero": false
+		},
+		"carlos_video": {
+			"nombre": "Carlos (vídeo en la TV)",
+			"color": "#56687a",
+			"descripcion": "El vídeo de bienvenida del Expreso Saudade, grabado hace tiempo, que se reproduce en el televisor del vagón.",
 			"es_pasajero": false
 		},
 		"seu_raimundo": {
