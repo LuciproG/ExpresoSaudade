@@ -82,8 +82,16 @@ func _probar_fondos() -> void:
 		if not Contenido.paisajes.has(str(estacion.get("paisaje", ""))):
 			sin_paisaje.append(str(estacion.get("id", "")))
 	_comprobar(sin_paisaje.is_empty(), "cada estación tiene un paisaje definido %s" % str(sin_paisaje))
-	_comprobar(Contenido.fondo_inicial_de_capitulo("cais_do_sodre") == "tren_interior", "Cais do Sodré empieza en el tren")
+	_comprobar(Contenido.fondo_inicial_de_capitulo("cais_do_sodre") == "negro", "la partida nueva empieza con la pantalla en negro")
+	var inicio: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
+	_comprobar(inicio["grabacion"].get("fondo") == "tv_carlos" and inicio["grabacion"].get("retrato") == "oculto",
+		"luego aparece el televisor con el vídeo de Carlos, centrado")
+	_comprobar(inicio["interrupcion"].get("fondo") == "tren_oscuro" and bool(Contenido.obtener_fondo("tren_oscuro").get("vitrales", false)),
+		"al cortarse el vídeo, cambio de plano al vagón a oscuras")
+	_comprobar(inicio["carlos_1"].get("retrato") == "derecha", "Carlos aparece a tu derecha")
 	_comprobar(Contenido.paisaje_inicial_de_capitulo("cais_do_sodre") == "luz_blanca", "Cais do Sodré empieza con luz blanca tras las ventanas")
+	var retrato_malo := {"inicio": "a", "nodos": {"a": {"tipo": "fin", "retrato": "arriba"}}}
+	_comprobar(Contenido.validar_capitulo(retrato_malo).size() == 1, "se detectan posiciones de retrato desconocidas")
 	var malo := {"inicio": "a", "fondo": "no_existe", "nodos": {"a": {"tipo": "fin", "paisaje": "tampoco"}}}
 	_comprobar(Contenido.validar_capitulo(malo).size() == 2, "se detectan fondos y paisajes desconocidos")
 	var transicion_mala := {"inicio": "a", "nodos": {"a": {"tipo": "fin", "transicion": "remolino"}}}
@@ -502,7 +510,7 @@ func _probar_escenario() -> void:
 		rotulos.append(rotulo))
 	EstadoPartida.nueva_partida()
 	reproductor.iniciar("cais_do_sodre")
-	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "luz_blanca"], "al empezar se pide el tren con luz blanca en las ventanas")
+	_comprobar(pedidos.size() == 1 and pedidos[0] == ["negro", "luz_blanca"], "al empezar se pide la pantalla en negro")
 	for _paso in 10:
 		if reproductor._id_nodo == "carlos_4":
 			break
@@ -511,6 +519,12 @@ func _probar_escenario() -> void:
 		"tras la línea de Carlos sobre el portugués de Brasil se hace de día con fundido a negro")
 	_comprobar(rotulos.back() == ["Día 1", "Cais do Sodré", "Mañana"],
 		"en ese negro aparece el rótulo «Día 1 · Cais do Sodré · Mañana»")
+	reproductor._ir_a("grabacion")
+	_comprobar(not reproductor._retrato.visible, "con el vídeo de Carlos en la TV no sale su retrato")
+	reproductor._ir_a("carlos_1")
+	_comprobar(reproductor._retrato.visible and reproductor._retrato.anchor_left > 0.5, "Carlos, de pie, sale a la derecha")
+	reproductor._ir_a("carlos_4")
+	_comprobar(reproductor._retrato.anchor_left < 0.5, "los demás retratos vuelven a la izquierda")
 	for _paso in 30:
 		if reproductor._id_nodo == "llegada":
 			break
@@ -611,6 +625,7 @@ const ARCHIVOS_ARTE := [
 	"minijuegos/anzuelo.png",
 	"retratos/carlos.png", "retratos/carlos_video.png", "retratos/seu_raimundo.png",
 	"fondos/tren_interior.png", "fondos/tren_interior_dia.png", "fondos/menu_principal.png",
+	"fondos/negro.png", "fondos/tv_carlos.png", "fondos/tren_oscuro.png",
 	"fondos/paisajes/en_la_via_dia.png", "fondos/paisajes/luz_blanca.png", "fondos/tren_interior_pleno_dia.png",
 	"fondos/paisajes/cais_do_sodre_pleno_dia.png",
 ]

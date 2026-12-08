@@ -24,6 +24,14 @@ var _nodo: Dictionary = {}
 var _id_nodo := ""
 var _tween_texto: Tween
 
+## Dónde se dibuja el retrato (anclas izquierda, arriba, derecha, abajo). Lo elige "retrato" en el nodo.
+const POSICION_RETRATO_NORMAL := "izquierda"
+const POSICIONES_RETRATO := {
+	"izquierda": [0.04, 0.11, 0.3, 0.58],
+	"derecha": [0.64, 0.1, 0.96, 0.6],
+}
+const POSICIONES_RETRATO_VALIDAS := ["izquierda", "derecha", "oculto"]
+
 ## Verdadero mientras se retoma un nodo al empezar o cargar (no se repiten fundidos sin cambio de escena).
 var _cargando := false
 
@@ -168,6 +176,7 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 	_panel_opciones.hide()
 	_caja.show()
 	_mostrar_personaje(str(nodo.get("personaje", "")), str(nodo.get("expresion", "")))
+	_colocar_retrato(str(nodo.get("retrato", POSICION_RETRATO_NORMAL)))
 	match str(nodo.get("tipo", "dialogo")):
 		"dialogo":
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
@@ -229,6 +238,23 @@ func _mostrar_personaje(id_personaje: String, id_expresion: String) -> void:
 	_inicial.text = nombre.substr(0, 1) if nombre != "" else "?"
 	_nombre_retrato.text = nombre
 	_expresion.text = Contenido.describir_expresion(id_expresion)
+
+
+## Coloca el retrato según el "retrato" del nodo: "izquierda" (normal), "derecha" (más grande,
+## como alguien de pie que te mira desde arriba) u "oculto" (p. ej. si sale en el fondo, en la TV).
+func _colocar_retrato(posicion: String) -> void:
+	if posicion == "oculto":
+		_retrato.hide()
+		return
+	var anclas: Array = POSICIONES_RETRATO.get(posicion, POSICIONES_RETRATO[POSICION_RETRATO_NORMAL])
+	_retrato.anchor_left = anclas[0]
+	_retrato.anchor_top = anclas[1]
+	_retrato.anchor_right = anclas[2]
+	_retrato.anchor_bottom = anclas[3]
+	_retrato.offset_left = 0
+	_retrato.offset_top = 0
+	_retrato.offset_right = 0
+	_retrato.offset_bottom = 0
 
 
 func _escribir(texto: String, traduccion: String) -> void:

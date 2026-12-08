@@ -51,6 +51,28 @@
 				{"desde": 0.63, "hasta": 0.645, "color": "#fff2a0"}
 			]
 		},
+		"negro": {
+			"nombre": "Negro total",
+			"imagen": "res://art/fondos/negro.png",
+			"color": "#000000"
+		},
+		"tv_carlos": {
+			"nombre": "Televisor con el vídeo de Carlos",
+			"imagen": "res://art/fondos/tv_carlos.png",
+			"color": "#000000"
+		},
+		"tren_oscuro": {
+			"nombre": "Vagón a oscuras (primera persona, sentado en el centro)",
+			"imagen": "res://art/fondos/tren_oscuro.png",
+			"vitrales": true,
+			"color": "#1a1410",
+			"color_marco": "#5a4a2a",
+			"ventanas": [
+				[0.05, 0.1, 0.27, 0.5],
+				[0.365, 0.1, 0.27, 0.5],
+				[0.68, 0.1, 0.27, 0.5]
+			]
+		},
 		"menu_principal": {
 			"nombre": "Menú principal",
 			"imagen": "res://art/fondos/menu_principal.png",

@@ -4,18 +4,20 @@
 	"titulo": "Cais do Sodré",
 	"provisional": true,
 	"pasajeros": ["seu_raimundo"],
-	"fondo": "tren_interior",
+	"fondo": "negro",
 	"paisaje": "luz_blanca",
 	"inicio": "television",
 	"nodos": {
 		"television": {
 			"tipo": "dialogo",
 			"personaje": "narrador",
-			"texto": "Abres los ojos en un vagón vacío. En el televisor que cuelga del techo empieza a reproducirse un vídeo con la imagen gastada.",
+			"texto": "Abres los ojos. Todo está negro. Delante de ti, un televisor que cuelga del techo se enciende y empieza a reproducir un vídeo con la imagen gastada.",
 			"siguiente": "grabacion"
 		},
 		"grabacion": {
 			"tipo": "dialogo",
+			"fondo": "tv_carlos",
+			"retrato": "oculto",
 			"personaje": "carlos_video",
 			"expresion": "en_video",
 			"texto": "[i]Bienvenido al Expreso Saudade, donde cada viaje es una maravilla. Soy Carlos, su azafato de preferencia. Bem-vindo a bordo![/i]",
@@ -25,12 +27,14 @@
 		},
 		"interrupcion": {
 			"tipo": "dialogo",
+			"fondo": "tren_oscuro",
 			"personaje": "narrador",
-			"texto": "[i]*Interrupción de la grabación*[/i]\nLa imagen del televisor se congela, parpadea y se apaga con un chasquido. Alguien carraspea a tu lado: es el mismo hombre del vídeo, con unos cuantos años más encima.",
+			"texto": "[i]*Interrupción de la grabación*[/i]\nLa imagen del televisor se congela, parpadea y se apaga con un chasquido. Estás sentado en medio de un vagón a oscuras. A tu derecha, de pie, alguien carraspea y te mira desde arriba: es el mismo hombre del vídeo, con unos cuantos años más encima.",
 			"siguiente": "carlos_1"
 		},
 		"carlos_1": {
 			"tipo": "dialogo",
+			"retrato": "derecha",
 			"personaje": "carlos",
 			"expresion": "severo",
 			"texto": "Ya era hora, niño. Seguro te duele la cabeza, pero no hay tiempo para presentaciones: eres el nuevo [b]condutor[/b] de esta línea histórica de Lisboa. Más te vale estar a la altura.",
@@ -40,6 +44,7 @@
 		},
 		"carlos_2": {
 			"tipo": "dialogo",
+			"retrato": "derecha",
 			"personaje": "carlos",
 			"expresion": "neutral",
 			"texto": "Tu trabajo es manejar este pedazo de chatarra y cuidar a los [b]passageiros[/b]. Algunos te contarán sus problemas... a su debido tiempo. No aceleres a nadie.",
@@ -49,6 +54,7 @@
 		},
 		"carlos_3": {
 			"tipo": "dialogo",
+			"retrato": "derecha",
 			"personaje": "carlos",
 			"expresion": "sonrisa",
 			"texto": "Un detalle: en esta línea casi todos hablan portugués de Brasil. No me preguntes por qué; el tren tiene sus manías. Si te trabas, las traducciones de apoyo te echarán una mano.",

@@ -76,10 +76,16 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	var reproductor = viaje.get_node("%Reproductor")
 	reproductor._ir_a("grabacion")
 	reproductor._completar_texto()
+	await get_tree().create_timer(0.8).timeout
 	await _capturar("06_dialogo_carlos_video")
 	reproductor._ir_a("interrupcion")
 	reproductor._completar_texto()
+	await get_tree().create_timer(0.8).timeout
 	await _capturar("07_dialogo_narrador")
+	reproductor._ir_a("carlos_1")
+	reproductor._completar_texto()
+	await get_tree().create_timer(0.8).timeout
+	await _capturar("07a_carlos_derecha")
 	reproductor._ir_a("carlos_4")
 	reproductor._completar_texto()
 	await get_tree().create_timer(0.6).timeout

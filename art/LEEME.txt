@@ -134,6 +134,17 @@ fondos/tren_interior_pleno_dia.png 1920 x 1080 El vagón a PLENO DÍA (aún más
                                               tren_interior.png aún más aclarado. Vitrales
                                               transparentes. Capítulo 1, tras el minijuego de
                                               la nevera de Raimundo (fundido a negro).
+fondos/negro.png                 1920 x 1080  Negro total: al despertar en una partida nueva.
+fondos/tv_carlos.png             1920 x 1080  El televisor que cuelga del techo, CENTRADO, con
+                                              Carlos en la pantalla (el vídeo de bienvenida).
+                                              Opaco. Deja libre el 38 % de abajo (caja de diálogo).
+                                              Mientras se ve, no sale el retrato de Carlos.
+fondos/tren_oscuro.png           1920 x 1080  El vagón A OSCURAS en primera persona: estás
+                                              sentado en el centro. Vitrales transparentes (se ve
+                                              la luz blanca). Carlos sale a tu DERECHA, de pie:
+                                              su retrato (art/retratos/carlos*.png) se coloca a
+                                              la derecha y más grande; dibújalo en contrapicado,
+                                              mirando hacia abajo.
 fondos/menu_principal.png        1920 x 1080  Fondo del menú principal (opaco).
 fondos/paisajes/en_la_via.png    1920 x 1080  Lo que se ve por los vitrales entre paradas.
 fondos/paisajes/luz_blanca.png   1920 x 1080  Blanco brillante, como sobreexpuesto: lo que se ve
@@ -160,7 +171,8 @@ fondos/paisajes/cascais.png      1920 x 1080  Paisaje de Cascais.
   "transicion": "negro" al nodo para que el cambio se funda a negro y vuelva (también
   sirve sin cambiar de fondo, por ejemplo al entrar en un minijuego). Con
   "rotulo": ["Día 1", "{estacion}", "Mañana"] se muestra un título centrado en el negro
-  ({estacion} = nombre de la parada actual). Una línea puede cambiar tras un rato:
+  ({estacion} = nombre de la parada actual). "retrato": "derecha" / "izquierda" /
+  "oculto" elige dónde sale el retrato del personaje en ese nodo. Una línea puede cambiar tras un rato:
   {"texto": "Tarde", "luego": "À tarde"}. Si el PNG
   todavía no existe, el juego dibuja un marcador provisional con los colores del JSON
   (y, al probar desde el editor, una etiqueta abajo a la derecha que dice qué falta).
