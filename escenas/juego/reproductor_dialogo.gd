@@ -10,7 +10,8 @@ signal capitulo_terminado(id_capitulo: String)
 ## Pide mostrar otro fondo o paisaje (ver Escenario). «instantaneo» = sin fundido;
 ## «por_negro» = fundido a negro y vuelta (el nodo lleva "transicion": "negro").
 ## «rotulo» = líneas que se muestran centradas durante el negro ("rotulo" en el nodo).
-signal escena_cambiada(id_fondo: String, id_paisaje: String, instantaneo: bool, por_negro: bool, rotulo: PackedStringArray)
+## Cada línea es un texto o {"texto": ..., "luego": ...} (la línea cambia tras un rato).
+signal escena_cambiada(id_fondo: String, id_paisaje: String, instantaneo: bool, por_negro: bool, rotulo: Array)
 
 ## Caracteres por segundo del efecto de escritura.
 const VELOCIDAD_TEXTO := 55.0
@@ -60,7 +61,7 @@ func mostrar_vacio() -> void:
 	_capitulo = {}
 	_id_capitulo = ""
 	_mensaje_vacio.show()
-	escena_cambiada.emit(Contenido.fondo_por_defecto, Contenido.paisaje_por_defecto, false, false, PackedStringArray())
+	escena_cambiada.emit(Contenido.fondo_por_defecto, Contenido.paisaje_por_defecto, false, false, [])
 	_retrato.hide()
 	_caja.hide()
 	_panel_opciones.hide()
@@ -89,7 +90,7 @@ func iniciar(id_capitulo: String, id_nodo := "") -> void:
 		EstadoPartida.fondo_actual = Contenido.fondo_inicial_de_capitulo(id_capitulo)
 	if EstadoPartida.paisaje_actual == "":
 		EstadoPartida.paisaje_actual = Contenido.paisaje_inicial_de_capitulo(id_capitulo)
-	escena_cambiada.emit(EstadoPartida.fondo_actual, EstadoPartida.paisaje_actual, true, false, PackedStringArray())
+	escena_cambiada.emit(EstadoPartida.fondo_actual, EstadoPartida.paisaje_actual, true, false, [])
 	_cargando = true
 	_ir_a(id_nodo)
 	_cargando = false
@@ -125,7 +126,7 @@ func _aplicar_escena(nodo: Dictionary) -> void:
 	var fondo := str(nodo.get("fondo", EstadoPartida.fondo_actual))
 	var paisaje := str(nodo.get("paisaje", EstadoPartida.paisaje_actual))
 	var por_negro := str(nodo.get("transicion", "")) == "negro"
-	var rotulo := _rotulo_de(nodo) if por_negro else PackedStringArray()
+	var rotulo: Array = _rotulo_de(nodo) if por_negro else []
 	if fondo == EstadoPartida.fondo_actual and paisaje == EstadoPartida.paisaje_actual:
 		if por_negro and not _cargando:
 			escena_cambiada.emit(fondo, paisaje, false, true, rotulo)
@@ -136,11 +137,17 @@ func _aplicar_escena(nodo: Dictionary) -> void:
 
 
 ## Líneas del "rotulo" del nodo (se ven en el negro). «{estacion}» = nombre de la parada actual.
-func _rotulo_de(nodo: Dictionary) -> PackedStringArray:
-	var lineas := PackedStringArray()
+func _rotulo_de(nodo: Dictionary) -> Array:
+	var lineas: Array = []
 	var estacion := str(Contenido.estacion_de_capitulo(_id_capitulo).get("nombre", _capitulo.get("titulo", "")))
 	for linea in nodo.get("rotulo", []):
-		lineas.append(str(linea).replace("{estacion}", estacion))
+		if linea is Dictionary:
+			var copia := {"texto": str(linea.get("texto", "")).replace("{estacion}", estacion)}
+			if linea.has("luego"):
+				copia["luego"] = str(linea["luego"]).replace("{estacion}", estacion)
+			lineas.append(copia)
+		else:
+			lineas.append(str(linea).replace("{estacion}", estacion))
 	return lineas
 
 

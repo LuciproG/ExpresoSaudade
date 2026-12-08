@@ -20,6 +20,8 @@ const DURACION_EN_NEGRO := 1.0
 ## aparece, se queda y desaparece antes de aclarar.
 const DURACION_ROTULO_APARECER := 0.8
 const DURACION_ROTULO_VISIBLE := 2.0
+## Si una línea del rótulo cambia (p. ej. «Tarde» pasa a portugués), cuánto tarda en cambiar.
+const DURACION_ROTULO_CAMBIO := 0.5
 ## Capa del fundido a negro: por encima de toda la interfaz (caja de diálogo, barra, paneles).
 const CAPA_CORTINA := 100
 const CARPETA_FONDOS := "res://art/fondos/"
@@ -46,9 +48,10 @@ func _ready() -> void:
 
 ## Muestra un fondo y, si tiene vitrales, el paisaje tras ellos. Sin «instantaneo», hace un fundido
 ## (cruzado, o pasando por negro si «por_negro»).
-## «rotulo»: líneas de texto que aparecen centradas mientras la pantalla está en negro.
+## «rotulo»: líneas que aparecen centradas mientras la pantalla está en negro. Cada línea es
+## un texto o {"texto": ..., "luego": ...}: tras un rato, «texto» se transforma en «luego».
 func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por_negro := false,
-		rotulo := PackedStringArray()) -> void:
+		rotulo: Array = []) -> void:
 	if nuevo_fondo == "":
 		nuevo_fondo = Contenido.fondo_por_defecto
 	if nuevo_paisaje == "":
@@ -90,7 +93,7 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por
 ## Fundido a negro de TODA la pantalla (fondo e interfaz): se congela una captura de lo que
 ## se veía, se oscurece hasta negro, se cambia a la nueva escena y se aclara desde negro,
 ## ya con la caja de diálogo y los botones nuevos. Mientras dura, se ignora la entrada.
-func _fundido_por_negro(anterior: Control, rotulo := PackedStringArray()) -> void:
+func _fundido_por_negro(anterior: Control, rotulo: Array = []) -> void:
 	_composicion.hide()
 	_cortina = CanvasLayer.new()
 	_cortina.name = "Cortina"
@@ -123,6 +126,14 @@ func _fundido_por_negro(anterior: Control, rotulo := PackedStringArray()) -> voi
 	if textos:
 		_fundido.tween_property(textos, "modulate:a", 1.0, DURACION_ROTULO_APARECER)
 		_fundido.tween_interval(DURACION_ROTULO_VISIBLE)
+		var cambiantes := _lineas_que_cambian(textos)
+		if not cambiantes.is_empty():
+			_fundir_lineas(cambiantes, 0.0)
+			_fundido.tween_callback(func() -> void:
+				for etiqueta in cambiantes:
+					etiqueta.text = str(etiqueta.get_meta("luego")))
+			_fundir_lineas(cambiantes, 1.0)
+			_fundido.tween_interval(DURACION_ROTULO_VISIBLE)
 		_fundido.tween_property(textos, "modulate:a", 0.0, DURACION_ROTULO_APARECER)
 		_fundido.tween_interval(DURACION_EN_NEGRO * 0.5)
 	else:
@@ -134,15 +145,35 @@ func _fundido_por_negro(anterior: Control, rotulo := PackedStringArray()) -> voi
 		cortina.queue_free())
 
 
-## Tiempo total que la pantalla se queda en negro (más largo si hay rótulo).
-static func duracion_en_negro(con_rotulo: bool) -> float:
-	if con_rotulo:
-		return DURACION_ROTULO_APARECER * 2.0 + DURACION_ROTULO_VISIBLE + DURACION_EN_NEGRO * 0.5
-	return DURACION_EN_NEGRO
+## Tiempo total que la pantalla se queda en negro (más largo si hay rótulo, y más aún si
+## alguna línea cambia).
+static func duracion_en_negro(rotulo: Array = []) -> float:
+	if rotulo.is_empty():
+		return DURACION_EN_NEGRO
+	var total := DURACION_ROTULO_APARECER * 2.0 + DURACION_ROTULO_VISIBLE + DURACION_EN_NEGRO * 0.5
+	for linea in rotulo:
+		if linea is Dictionary and linea.has("luego"):
+			return total + DURACION_ROTULO_CAMBIO * 2.0 + DURACION_ROTULO_VISIBLE
+	return total
+
+
+## Funde a la vez (en el fundido en curso) la opacidad de varias líneas del rótulo.
+func _fundir_lineas(etiquetas: Array[Label], opacidad: float) -> void:
+	for i in etiquetas.size():
+		var paso := _fundido.parallel() if i > 0 else _fundido
+		paso.tween_property(etiquetas[i], "modulate:a", opacidad, DURACION_ROTULO_CAMBIO)
+
+
+func _lineas_que_cambian(textos: Control) -> Array[Label]:
+	var cambiantes: Array[Label] = []
+	for etiqueta in textos.get_child(0).get_children():
+		if etiqueta.has_meta("luego"):
+			cambiantes.append(etiqueta)
+	return cambiantes
 
 
 ## Rótulo centrado sobre el negro: la primera línea grande (p. ej. «Día 1»), el resto debajo.
-func _crear_rotulo(lineas: PackedStringArray) -> Control:
+func _crear_rotulo(lineas: Array) -> Control:
 	if lineas.is_empty():
 		return null
 	var centro := CenterContainer.new()
@@ -155,7 +186,13 @@ func _crear_rotulo(lineas: PackedStringArray) -> Control:
 	centro.add_child(columna)
 	for i in lineas.size():
 		var etiqueta := Label.new()
-		etiqueta.text = lineas[i]
+		var linea = lineas[i]
+		if linea is Dictionary:
+			etiqueta.text = str(linea.get("texto", ""))
+			if linea.has("luego"):
+				etiqueta.set_meta("luego", str(linea["luego"]))
+		else:
+			etiqueta.text = str(linea)
 		etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if i == 0:
 			etiqueta.theme_type_variation = &"Titulo"

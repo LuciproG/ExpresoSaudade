@@ -151,7 +151,8 @@ fondos/paisajes/cascais.png      1920 x 1080  Paisaje de Cascais.
   "transicion": "negro" al nodo para que el cambio se funda a negro y vuelva (también
   sirve sin cambiar de fondo, por ejemplo al entrar en un minijuego). Con
   "rotulo": ["Día 1", "{estacion}", "Mañana"] se muestra un título centrado en el negro
-  ({estacion} = nombre de la parada actual). Si el PNG
+  ({estacion} = nombre de la parada actual). Una línea puede cambiar tras un rato:
+  {"texto": "Tarde", "luego": "À tarde"}. Si el PNG
   todavía no existe, el juego dibuja un marcador provisional con los colores del JSON
   (y, al probar desde el editor, una etiqueta abajo a la derecha que dice qué falta).
 

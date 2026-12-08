@@ -470,12 +470,19 @@ func _probar_escenario() -> void:
 	_comprobar(not escenario.en_fundido_a_negro(), "al acabar el fundido se puede volver a jugar")
 	escenario.mostrar("tren_interior_dia", "en_la_via_dia", false, true)
 	_comprobar(escenario.en_fundido_a_negro(), "se puede pasar por negro sin cambiar de fondo")
-	escenario.mostrar("tren_interior", "en_la_via", false, true, PackedStringArray(["Día 1", "Cais do Sodré", "Mañana"]))
+	var rotulo_tarde := ["Día 1", "Cais do Sodré", {"texto": "Tarde", "luego": "À tarde"}]
+	escenario.mostrar("tren_interior", "en_la_via", false, true, rotulo_tarde)
 	var rotulo: Node = escenario.get_node("Cortina").get_node_or_null("Rotulo")
 	_comprobar(rotulo != null and rotulo.get_child(0).get_child_count() == 3 and rotulo.get_child(0).get_child(0).text == "Día 1",
 		"el rótulo del fundido muestra sus tres líneas centradas")
-	_comprobar(escenario.duracion_en_negro(true) > escenario.duracion_en_negro(false),
-		"con rótulo, la pantalla se queda más tiempo en negro")
+	_comprobar(escenario.duracion_en_negro(rotulo_tarde) > escenario.duracion_en_negro(["Día 1"])
+		and escenario.duracion_en_negro(["Día 1"]) > escenario.duracion_en_negro(),
+		"con rótulo el negro dura más, y más aún si una línea cambia")
+	var linea_tarde: Label = rotulo.get_child(0).get_child(2)
+	_comprobar(linea_tarde.text == "Tarde", "el rótulo empieza diciendo «Tarde»")
+	await get_tree().create_timer(escenario.DURACION_MEDIO_NEGRO + escenario.DURACION_ROTULO_APARECER
+		+ escenario.DURACION_ROTULO_VISIBLE + escenario.DURACION_ROTULO_CAMBIO * 2.0 + 0.3).timeout
+	_comprobar(linea_tarde.text == "À tarde", "tras un rato, «Tarde» pasa a portugués: «À tarde»")
 	escenario.mostrar("tren_interior", "en_la_via", false, true)
 	escenario.mostrar("menu_principal", "", true)
 	await get_tree().process_frame
@@ -502,7 +509,7 @@ func _probar_escenario() -> void:
 		_dar_paso(reproductor, 0, true)
 	_comprobar(reproductor._id_nodo == "carlos_4" and pedidos.back() == ["tren_interior_dia", "en_la_via_dia"] and a_negro.back() == true,
 		"tras la línea de Carlos sobre el portugués de Brasil se hace de día con fundido a negro")
-	_comprobar(rotulos.back() == PackedStringArray(["Día 1", "Cais do Sodré", "Mañana"]),
+	_comprobar(rotulos.back() == ["Día 1", "Cais do Sodré", "Mañana"],
 		"en ese negro aparece el rótulo «Día 1 · Cais do Sodré · Mañana»")
 	for _paso in 30:
 		if reproductor._id_nodo == "llegada":
@@ -530,6 +537,15 @@ func _probar_escenario() -> void:
 	_comprobar(a_negro == [false], "al cargar en el minijuego de la nevera no se repite el fundido")
 	reproductor._ir_a("presentacion")
 	_comprobar(a_negro.back() == true, "al salir del minijuego de la nevera hay fundido a negro (a pleno día)")
+	var nodos_siesta: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
+	_comprobar(nodos_siesta["minijuego_presentacion"]["siguiente"] == "raimundo_siesta"
+		and nodos_siesta["raimundo_siesta"]["personaje"] == "seu_raimundo"
+		and "cochilo" in str(nodos_siesta["raimundo_siesta"]["texto"]),
+		"tras presentarte, Seu Raimundo dice en portugués que va a echarse una siesta")
+	reproductor._ir_a("raimundo_siesta")
+	reproductor._ir_a("carlos_repaso")
+	_comprobar(a_negro.back() == true and rotulos.back() == ["Día 1", "Cais do Sodré", {"texto": "Tarde", "luego": "À tarde"}],
+		"después de la siesta, fundido a negro con «Día 1 · Cais do Sodré · Tarde → À tarde»")
 	EstadoPartida.completar_capitulo()
 	_comprobar(EstadoPartida.paisaje_actual == "", "al terminar el capítulo se olvida el paisaje")
 	reproductor.queue_free()

@@ -92,6 +92,12 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	reproductor._completar_texto()
 	await get_tree().create_timer(3.7).timeout
 	await _capturar("07d_dialogo_pleno_dia")
+	reproductor._ir_a("carlos_repaso")
+	await get_tree().create_timer(2.5).timeout
+	await _capturar("07e_rotulo_tarde")
+	await get_tree().create_timer(3.0).timeout
+	await _capturar("07f_rotulo_a_tarde")
+	await get_tree().create_timer(4.0).timeout
 	reproductor._ir_a("raimundo_1")
 	reproductor._completar_texto()
 	await _capturar("08_dialogo_raimundo")

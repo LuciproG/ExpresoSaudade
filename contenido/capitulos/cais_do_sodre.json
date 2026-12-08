@@ -563,13 +563,24 @@
 			"vocabulario": ["eu_sou", "novo"],
 			"efectos": {"vocabulario": ["muito_prazer"]},
 			"efectos_primer_intento": {"vinculos": {"seu_raimundo": 1}},
+			"siguiente": "raimundo_siesta"
+		},
+		"raimundo_siesta": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "sonrisa",
+			"texto": "Bom, vou tirar um [b]cochilo[/b] agora. Me acorda antes da minha parada, tá?",
+			"traduccion": "Bueno, voy a echarme una siesta ahora. Despiértame antes de mi parada, ¿vale? («cochilo» = siesta corta)",
+			"vocabulario": ["cochilo"],
 			"siguiente": "carlos_repaso"
 		},
 		"carlos_repaso": {
+			"transicion": "negro",
+			"rotulo": ["Día 1", "{estacion}", {"texto": "Tarde", "luego": "À tarde"}],
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "sonrisa",
-			"texto": "Raimundo se ha quedado medio dormido con el traqueteo. Aprovecha y repasa: ¿qué le dirías a un señor que no conoces y qué a un amigo?",
+			"texto": "Raimundo ronca a pierna suelta con el traqueteo. Aprovecha y repasa: ¿qué le dirías a un señor que no conoces y qué a un amigo?",
 			"siguiente": "minijuego_registro"
 		},
 		"minijuego_registro": {

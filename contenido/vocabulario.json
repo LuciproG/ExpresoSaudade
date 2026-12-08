@@ -29,6 +29,7 @@
 		"rapaz": {"pt": "rapaz", "es": "muchacho, chico"},
 		"rio": {"pt": "rio", "es": "río"},
 		"peixe": {"pt": "peixe", "es": "pez / pescado"},
+		"cochilo": {"pt": "cochilo", "es": "siesta corta", "nota": "«Tirar um cochilo» = echarse una siesta. Muy usado en Brasil."},
 		"que_pena": {"pt": "que pena!", "es": "¡qué pena!"},
 		"amanha": {"pt": "amanhã", "es": "mañana (el día siguiente)"},
 		"de_onde": {"pt": "de onde o senhor é?", "es": "¿de dónde es usted?", "nota": "Con «você»: «de onde você é?»."},
