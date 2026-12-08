@@ -80,6 +80,15 @@
 			"altura_horizonte": 0.62,
 			"siluetas": "#96a5b4"
 		},
+		"luz_blanca": {
+			"nombre": "Luz blanca",
+			"imagen": "res://art/fondos/paisajes/luz_blanca.png",
+			"cielo": "#ffffff",
+			"horizonte": "#fffaf0",
+			"suelo": "#f6f3ec",
+			"altura_horizonte": 0.62,
+			"siluetas": "#f2efe8"
+		},
 		"cais_do_sodre": {
 			"nombre": "Cais do Sodré",
 			"imagen": "res://art/fondos/paisajes/cais_do_sodre.png",

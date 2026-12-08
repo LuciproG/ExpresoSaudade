@@ -5,7 +5,7 @@
 	"provisional": true,
 	"pasajeros": ["seu_raimundo"],
 	"fondo": "tren_interior",
-	"paisaje": "en_la_via",
+	"paisaje": "luz_blanca",
 	"inicio": "television",
 	"nodos": {
 		"television": {

@@ -136,6 +136,9 @@ fondos/tren_interior_pleno_dia.png 1920 x 1080 El vagón a PLENO DÍA (aún más
                                               la nevera de Raimundo (fundido a negro).
 fondos/menu_principal.png        1920 x 1080  Fondo del menú principal (opaco).
 fondos/paisajes/en_la_via.png    1920 x 1080  Lo que se ve por los vitrales entre paradas.
+fondos/paisajes/luz_blanca.png   1920 x 1080  Blanco brillante, como sobreexpuesto: lo que se ve
+                                              por las ventanas al despertar (capítulo 1, hasta
+                                              el rótulo «Día 1»).
 fondos/paisajes/en_la_via_dia.png 1920 x 1080 Lo mismo, pero DE DÍA (cielo claro). Va con
                                               tren_interior_dia.png.
 fondos/paisajes/cais_do_sodre.png 1920 x 1080 Paisaje de Cais do Sodré (amanecer).

@@ -83,7 +83,7 @@ func _probar_fondos() -> void:
 			sin_paisaje.append(str(estacion.get("id", "")))
 	_comprobar(sin_paisaje.is_empty(), "cada estación tiene un paisaje definido %s" % str(sin_paisaje))
 	_comprobar(Contenido.fondo_inicial_de_capitulo("cais_do_sodre") == "tren_interior", "Cais do Sodré empieza en el tren")
-	_comprobar(Contenido.paisaje_inicial_de_capitulo("cais_do_sodre") == "en_la_via", "Cais do Sodré empieza en la vía")
+	_comprobar(Contenido.paisaje_inicial_de_capitulo("cais_do_sodre") == "luz_blanca", "Cais do Sodré empieza con luz blanca tras las ventanas")
 	var malo := {"inicio": "a", "fondo": "no_existe", "nodos": {"a": {"tipo": "fin", "paisaje": "tampoco"}}}
 	_comprobar(Contenido.validar_capitulo(malo).size() == 2, "se detectan fondos y paisajes desconocidos")
 	var transicion_mala := {"inicio": "a", "nodos": {"a": {"tipo": "fin", "transicion": "remolino"}}}
@@ -502,7 +502,7 @@ func _probar_escenario() -> void:
 		rotulos.append(rotulo))
 	EstadoPartida.nueva_partida()
 	reproductor.iniciar("cais_do_sodre")
-	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "en_la_via"], "al empezar se pide el tren en la vía")
+	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "luz_blanca"], "al empezar se pide el tren con luz blanca en las ventanas")
 	for _paso in 10:
 		if reproductor._id_nodo == "carlos_4":
 			break
@@ -611,7 +611,7 @@ const ARCHIVOS_ARTE := [
 	"minijuegos/anzuelo.png",
 	"retratos/carlos.png", "retratos/carlos_video.png", "retratos/seu_raimundo.png",
 	"fondos/tren_interior.png", "fondos/tren_interior_dia.png", "fondos/menu_principal.png",
-	"fondos/paisajes/en_la_via_dia.png", "fondos/tren_interior_pleno_dia.png",
+	"fondos/paisajes/en_la_via_dia.png", "fondos/paisajes/luz_blanca.png", "fondos/tren_interior_pleno_dia.png",
 	"fondos/paisajes/cais_do_sodre_pleno_dia.png",
 ]
 
