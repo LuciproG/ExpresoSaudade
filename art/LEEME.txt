@@ -121,11 +121,17 @@ Archivo                          Tamaño       Para qué sirve
 fondos/tren_interior.png         1920 x 1080  Interior del vagón. Los vitrales deben ser
                                               TRANSPARENTES (canal alfa) para que se vea el
                                               paisaje detrás. Vidrio tintado = semitransparencia.
-fondos/tren_interior_dia.png     1920 x 1080  El mismo vagón DE DÍA (más luz). Igual que el
+                                              YA ES ARTE DEFINITIVO (vagón de Luciano): recorte
+                                              16:9 del centro de su panorámica, con los vitrales
+                                              vaciados. OJO: un damero gris pintado NO es
+                                              transparencia; exporta el PNG con alfa real.
+fondos/tren_interior_dia.png     1920 x 1080  El mismo vagón DE DÍA (más luz). Provisional:
+                                              ahora es tren_interior.png aclarado. Igual que el
                                               anterior: vitrales transparentes. Se usa en el
                                               capítulo 1 tras la línea de Carlos sobre el
                                               portugués de Brasil (fundido a negro).
-fondos/tren_interior_pleno_dia.png 1920 x 1080 El vagón a PLENO DÍA (aún más luz). Vitrales
+fondos/tren_interior_pleno_dia.png 1920 x 1080 El vagón a PLENO DÍA (aún más luz). Provisional:
+                                              tren_interior.png aún más aclarado. Vitrales
                                               transparentes. Capítulo 1, tras el minijuego de
                                               la nevera de Raimundo (fundido a negro).
 fondos/menu_principal.png        1920 x 1080  Fondo del menú principal (opaco).
