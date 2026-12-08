@@ -481,16 +481,24 @@
 			},
 			"efectos": {"vocabulario": ["sardinha", "polvo", "camarao", "caranguejo", "peixe"]},
 			"efectos_primer_intento": {"vinculos": {"seu_raimundo": 1}},
-			"siguiente": "presentacion"
+			"siguiente": "raimundo_pregunta"
 		},
-		"presentacion": {
+		"raimundo_pregunta": {
 			"tipo": "dialogo",
 			"fondo": "tren_interior_pleno_dia",
 			"paisaje": "cais_do_sodre_pleno_dia",
 			"transicion": "negro",
+			"personaje": "seu_raimundo",
+			"expresion": "sorpresa",
+			"texto": "Ih, rapaz, tô falando tanto que esqueci de perguntar antes: [b]quem é você[/b], hein?",
+			"traduccion": "Uy, muchacho, hablo tanto que se me olvidó preguntarte antes: ¿quién eres tú, eh?",
+			"siguiente": "presentacion"
+		},
+		"presentacion": {
+			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "neutral",
-			"texto": "Te está mirando y no sabe quién eres. Preséntate: dile que eres el nuevo conductor.",
+			"texto": "Te ha preguntado quién eres. Preséntate: dile que eres el nuevo conductor.",
 			"siguiente": "minijuego_presentacion"
 		},
 		"minijuego_presentacion": {
