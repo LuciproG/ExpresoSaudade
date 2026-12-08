@@ -16,6 +16,10 @@ const DURACION_FUNDIDO := 0.6
 const DURACION_MEDIO_NEGRO := 1.2
 ## Tiempo que la pantalla se queda totalmente en negro entre oscurecer y aclarar.
 const DURACION_EN_NEGRO := 1.0
+## Con rótulo (por ejemplo «Día 1 · Cais do Sodré · Mañana»), el negro dura más: el rótulo
+## aparece, se queda y desaparece antes de aclarar.
+const DURACION_ROTULO_APARECER := 0.8
+const DURACION_ROTULO_VISIBLE := 2.0
 ## Capa del fundido a negro: por encima de toda la interfaz (caja de diálogo, barra, paneles).
 const CAPA_CORTINA := 100
 const CARPETA_FONDOS := "res://art/fondos/"
@@ -42,7 +46,9 @@ func _ready() -> void:
 
 ## Muestra un fondo y, si tiene vitrales, el paisaje tras ellos. Sin «instantaneo», hace un fundido
 ## (cruzado, o pasando por negro si «por_negro»).
-func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por_negro := false) -> void:
+## «rotulo»: líneas de texto que aparecen centradas mientras la pantalla está en negro.
+func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por_negro := false,
+		rotulo := PackedStringArray()) -> void:
 	if nuevo_fondo == "":
 		nuevo_fondo = Contenido.fondo_por_defecto
 	if nuevo_paisaje == "":
@@ -73,7 +79,7 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por
 			anterior.queue_free()
 		return
 	if por_negro:
-		_fundido_por_negro(anterior)
+		_fundido_por_negro(anterior, rotulo)
 		return
 	_composicion.modulate.a = 0.0
 	_fundido = create_tween()
@@ -84,7 +90,7 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false, por
 ## Fundido a negro de TODA la pantalla (fondo e interfaz): se congela una captura de lo que
 ## se veía, se oscurece hasta negro, se cambia a la nueva escena y se aclara desde negro,
 ## ya con la caja de diálogo y los botones nuevos. Mientras dura, se ignora la entrada.
-func _fundido_por_negro(anterior: Control) -> void:
+func _fundido_por_negro(anterior: Control, rotulo := PackedStringArray()) -> void:
 	_composicion.hide()
 	_cortina = CanvasLayer.new()
 	_cortina.name = "Cortina"
@@ -102,6 +108,9 @@ func _fundido_por_negro(anterior: Control) -> void:
 		capa.mouse_filter = Control.MOUSE_FILTER_STOP
 		capa.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_cortina.add_child(capa)
+	var textos := _crear_rotulo(rotulo)
+	if textos:
+		_cortina.add_child(textos)
 	add_child(_cortina)
 	var nueva := _composicion
 	var cortina := _cortina
@@ -111,12 +120,51 @@ func _fundido_por_negro(anterior: Control) -> void:
 		captura.queue_free()
 		anterior.queue_free()
 		nueva.show())
-	_fundido.tween_interval(DURACION_EN_NEGRO)
+	if textos:
+		_fundido.tween_property(textos, "modulate:a", 1.0, DURACION_ROTULO_APARECER)
+		_fundido.tween_interval(DURACION_ROTULO_VISIBLE)
+		_fundido.tween_property(textos, "modulate:a", 0.0, DURACION_ROTULO_APARECER)
+		_fundido.tween_interval(DURACION_EN_NEGRO * 0.5)
+	else:
+		_fundido.tween_interval(DURACION_EN_NEGRO)
 	_fundido.tween_property(negro, "modulate:a", 0.0, DURACION_MEDIO_NEGRO)
 	_fundido.tween_callback(func() -> void:
 		if cortina == _cortina:
 			_cortina = null
 		cortina.queue_free())
+
+
+## Tiempo total que la pantalla se queda en negro (más largo si hay rótulo).
+static func duracion_en_negro(con_rotulo: bool) -> float:
+	if con_rotulo:
+		return DURACION_ROTULO_APARECER * 2.0 + DURACION_ROTULO_VISIBLE + DURACION_EN_NEGRO * 0.5
+	return DURACION_EN_NEGRO
+
+
+## Rótulo centrado sobre el negro: la primera línea grande (p. ej. «Día 1»), el resto debajo.
+func _crear_rotulo(lineas: PackedStringArray) -> Control:
+	if lineas.is_empty():
+		return null
+	var centro := CenterContainer.new()
+	centro.name = "Rotulo"
+	centro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	centro.modulate.a = 0.0
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 12)
+	centro.add_child(columna)
+	for i in lineas.size():
+		var etiqueta := Label.new()
+		etiqueta.text = lineas[i]
+		etiqueta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if i == 0:
+			etiqueta.theme_type_variation = &"Titulo"
+			etiqueta.add_theme_font_size_override("font_size", 64)
+		else:
+			etiqueta.theme_type_variation = &"Subtitulo"
+			etiqueta.add_theme_font_size_override("font_size", 32)
+		columna.add_child(etiqueta)
+	return centro
 
 
 ## Indica si hay un fundido a negro en curso (la pantalla entera está tapada o tapándose).

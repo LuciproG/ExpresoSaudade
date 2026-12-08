@@ -216,6 +216,8 @@ func _validar_escena(donde: String, datos: Dictionary) -> PackedStringArray:
 	var transicion := str(datos.get("transicion", ""))
 	if transicion != "" and transicion != "negro":
 		problemas.append("%s: transición desconocida «%s» (usa \"negro\")." % [donde, transicion])
+	if datos.has("rotulo") and (not datos["rotulo"] is Array or transicion != "negro"):
+		problemas.append("%s: «rotulo» debe ser una lista de líneas y va con \"transicion\": \"negro\"." % donde)
 	return problemas
 
 

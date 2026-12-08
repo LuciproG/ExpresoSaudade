@@ -88,6 +88,8 @@ func _probar_fondos() -> void:
 	_comprobar(Contenido.validar_capitulo(malo).size() == 2, "se detectan fondos y paisajes desconocidos")
 	var transicion_mala := {"inicio": "a", "nodos": {"a": {"tipo": "fin", "transicion": "remolino"}}}
 	_comprobar(Contenido.validar_capitulo(transicion_mala).size() == 1, "se detectan transiciones desconocidas")
+	var rotulo_suelto := {"inicio": "a", "nodos": {"a": {"tipo": "fin", "rotulo": ["Día 1"]}}}
+	_comprobar(Contenido.validar_capitulo(rotulo_suelto).size() == 1, "un rótulo sin fundido a negro se detecta")
 	_comprobar(Contenido.fondos.has("tren_interior_dia") and Contenido.paisajes.has("en_la_via_dia"), "existen el tren y la vía de día")
 
 
@@ -468,6 +470,12 @@ func _probar_escenario() -> void:
 	_comprobar(not escenario.en_fundido_a_negro(), "al acabar el fundido se puede volver a jugar")
 	escenario.mostrar("tren_interior_dia", "en_la_via_dia", false, true)
 	_comprobar(escenario.en_fundido_a_negro(), "se puede pasar por negro sin cambiar de fondo")
+	escenario.mostrar("tren_interior", "en_la_via", false, true, PackedStringArray(["Día 1", "Cais do Sodré", "Mañana"]))
+	var rotulo: Node = escenario.get_node("Cortina").get_node_or_null("Rotulo")
+	_comprobar(rotulo != null and rotulo.get_child(0).get_child_count() == 3 and rotulo.get_child(0).get_child(0).text == "Día 1",
+		"el rótulo del fundido muestra sus tres líneas centradas")
+	_comprobar(escenario.duracion_en_negro(true) > escenario.duracion_en_negro(false),
+		"con rótulo, la pantalla se queda más tiempo en negro")
 	escenario.mostrar("tren_interior", "en_la_via", false, true)
 	escenario.mostrar("menu_principal", "", true)
 	await get_tree().process_frame
@@ -480,9 +488,11 @@ func _probar_escenario() -> void:
 	await get_tree().process_frame
 	var pedidos: Array = []
 	var a_negro: Array = []
-	reproductor.escena_cambiada.connect(func(fondo, paisaje, _instantaneo, por_negro):
+	var rotulos: Array = []
+	reproductor.escena_cambiada.connect(func(fondo, paisaje, _instantaneo, por_negro, rotulo):
 		pedidos.append([fondo, paisaje])
-		a_negro.append(por_negro))
+		a_negro.append(por_negro)
+		rotulos.append(rotulo))
 	EstadoPartida.nueva_partida()
 	reproductor.iniciar("cais_do_sodre")
 	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "en_la_via"], "al empezar se pide el tren en la vía")
@@ -492,6 +502,8 @@ func _probar_escenario() -> void:
 		_dar_paso(reproductor, 0, true)
 	_comprobar(reproductor._id_nodo == "carlos_4" and pedidos.back() == ["tren_interior_dia", "en_la_via_dia"] and a_negro.back() == true,
 		"tras la línea de Carlos sobre el portugués de Brasil se hace de día con fundido a negro")
+	_comprobar(rotulos.back() == PackedStringArray(["Día 1", "Cais do Sodré", "Mañana"]),
+		"en ese negro aparece el rótulo «Día 1 · Cais do Sodré · Mañana»")
 	for _paso in 30:
 		if reproductor._id_nodo == "llegada":
 			break

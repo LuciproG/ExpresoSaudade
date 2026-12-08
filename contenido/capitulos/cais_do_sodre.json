@@ -59,6 +59,7 @@
 			"fondo": "tren_interior_dia",
 			"paisaje": "en_la_via_dia",
 			"transicion": "negro",
+			"rotulo": ["Día 1", "{estacion}", "Mañana"],
 			"personaje": "carlos",
 			"expresion": "neutral",
 			"texto": "Primera parada: Cais do Sodré. Ahí sube un [b]pescador[/b] que vuelve de [b]madrugada[/b]. Cuida tus palabras.",
