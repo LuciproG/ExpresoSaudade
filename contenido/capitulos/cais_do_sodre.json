@@ -1,5 +1,5 @@
 {
-	"_nota": "CONTENIDO PROVISIONAL. Guion breve escrito solo para demostrar las mecánicas (introducción, elecciones con registro, vínculo, minijuego y cierre con consecuencias). Debe reemplazarse por el guion definitivo.",
+	"_nota": "CONTENIDO PROVISIONAL. Guion breve para demostrar las mecánicas: introducción, anuncio de la estación (atrapar), elecciones con registro, pasaje mojado, nevera de Raimundo (disparar), presentación (ordenar), repaso de registro (clasificar), recuerdos de tus decisiones y cierre con consecuencias. Debe reemplazarse por el guion definitivo.",
 	"id": "cais_do_sodre",
 	"titulo": "Cais do Sodré",
 	"provisional": true,
@@ -55,6 +55,63 @@
 			"texto": "Primera parada: Cais do Sodré. Ahí sube un [b]pescador[/b] que vuelve de [b]madrugada[/b]. Cuida tus palabras.",
 			"traduccion": "«pescador» = pescador · «madrugada» = madrugada.",
 			"vocabulario": ["pescador", "madrugada"],
+			"siguiente": "carlos_anuncio"
+		},
+		"carlos_anuncio": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Antes de cada parada, el conductor la anuncia por megafonía. Agarra las palabras del anuncio al vuelo, en orden. Si se te escapa una, volverá a pasar: aquí nadie tiene prisa.",
+			"siguiente": "minijuego_anuncio"
+		},
+		"minijuego_anuncio": {
+			"tipo": "atrapar",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Carlos te pasa el micrófono.",
+			"titulo": "Anuncia la estación",
+			"consigna": "Mueve la bandeja y atrapa las palabras del anuncio en el orden correcto.",
+			"traduccion": "Señores pasajeros, próxima estación: Cais do Sodré.",
+			"objetivos": ["Senhores", "passageiros,", "próxima", "estação:", "Cais do Sodré."],
+			"distractores": [
+				{"texto": "próximo", "pista": "«Estação» es femenina, así que va con «próxima», no con «próximo»."},
+				{"texto": "estações", "pista": "«Estações» es el plural. Aquí anuncias una sola: «estação»."},
+				{"texto": "bilhete", "pista": "«Bilhete» (billete) no va en este anuncio. Además, en Brasil se dice más «passagem»."},
+				{"texto": "obrigado", "pista": "Un «obrigado» queda bien al final de un aviso, pero no forma parte de esta frase."}
+			],
+			"reacciones_error": [
+				{"personaje": "carlos", "expresion": "severo", "texto": "¿Eso piensas decir por los altavoces?"},
+				{"personaje": "carlos", "expresion": "sonrisa", "texto": "Tranquilo, el micrófono aún no está encendido."},
+				{"personaje": "carlos", "expresion": "neutral", "texto": "Respira. Una palabra cada vez."}
+			],
+			"pistas": ["Empieza saludando a los «senhores passageiros».", "Después va «próxima estação:» y el nombre de la parada."],
+			"reaccion_exito": {"personaje": "carlos", "expresion": "sonrisa", "texto": "Bien dicho. Ni yo lo habría grabado mejor."},
+			"reaccion_con_ayuda": {"personaje": "carlos", "expresion": "neutral", "texto": "Te lo dejo apuntado en el cuaderno. La próxima vez lo dices tú solo."},
+			"vocabulario": ["proxima_estacao"],
+			"efectos": {"vocabulario": ["senhores_passageiros"]},
+			"efectos_primer_intento": {"marcas": ["anuncio_perfecto"]},
+			"siguiente": "anuncio_hecho"
+		},
+		"anuncio_hecho": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "Tu voz suena por los altavoces del vagón, un poco temblorosa:\n[i]«Senhores passageiros, próxima estação: Cais do Sodré.»[/i]",
+			"traduccion": "«Señores pasajeros, próxima estación: Cais do Sodré.»",
+			"siguiente": "condicion_anuncio"
+		},
+		"condicion_anuncio": {"tipo": "condicion", "si": {"marcas": ["anuncio_perfecto"]}, "entonces": "carlos_anuncio_perfecto", "sino": "carlos_anuncio_normal"},
+		"carlos_anuncio_perfecto": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sorpresa",
+			"texto": "A la primera y sin tropezar. Quizá no seas tan desastre como pensaba.",
+			"siguiente": "llegada"
+		},
+		"carlos_anuncio_normal": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Se entendió, que es lo importante. Con práctica sonará natural.",
 			"siguiente": "llegada"
 		},
 		"llegada": {
@@ -64,11 +121,7 @@
 			"texto": "El tren se detiene junto al río. Huele a sal y a gasoil. Un hombre con botas de goma y una nevera portátil sube despacio y se sienta cerca de la cabina.",
 			"siguiente": "conocer_raimundo"
 		},
-		"conocer_raimundo": {
-			"tipo": "efecto",
-			"efectos": {"conocer": ["seu_raimundo"], "marcas": ["conocio_seu_raimundo"]},
-			"siguiente": "raimundo_1"
-		},
+		"conocer_raimundo": {"tipo": "efecto", "efectos": {"conocer": ["seu_raimundo"], "marcas": ["conocio_seu_raimundo"]}, "siguiente": "raimundo_1"},
 		"raimundo_1": {
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
@@ -117,7 +170,7 @@
 			"texto": "Tudo bem, graças a Deus. Que educação, rapaz! Faz tempo que ninguém me chama de senhor neste trem.",
 			"traduccion": "Todo bien, gracias a Dios. ¡Qué educación, muchacho! Hace tiempo que nadie me trata de usted en este tren.",
 			"vocabulario": ["rapaz"],
-			"siguiente": "raimundo_2"
+			"siguiente": "pasaje_mojado"
 		},
 		"reaccion_informal": {
 			"tipo": "dialogo",
@@ -133,7 +186,7 @@
 			"personaje": "carlos",
 			"expresion": "sonrisa",
 			"texto": "No está mal: «e aí, beleza?» es portugués de Brasil bien vivo y correcto. Solo que, con un señor mayor que no conoces, «o senhor» suele caer mejor. Igual le hiciste gracia.",
-			"siguiente": "raimundo_2"
+			"siguiente": "pasaje_mojado"
 		},
 		"reaccion_seca": {
 			"tipo": "dialogo",
@@ -148,6 +201,85 @@
 			"personaje": "carlos",
 			"expresion": "severo",
 			"texto": "Uf. Correcto, pero frío como el Tajo en enero. Un «bom dia» delante no cuesta nada.",
+			"siguiente": "pasaje_mojado"
+		},
+		"pasaje_mojado": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "risa_nerviosa",
+			"texto": "Ih, rapaz, olha só: a passagem tá toda molhada. Caiu no rio.",
+			"traduccion": "Uy, muchacho, mira: el pasaje está todo mojado. Se cayó al río.",
+			"vocabulario": ["passagem", "molhado"],
+			"siguiente": "eleccion_pasaje"
+		},
+		"eleccion_pasaje": {
+			"tipo": "eleccion",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "(Carlos, en voz baja) El reglamento dice que un pasaje ilegible no vale... pero el conductor eres tú. ¿Qué le dices?",
+			"opciones": [
+				{
+					"texto": "Não tem problema, pode passar.",
+					"traduccion": "No hay problema, puede pasar. (comprensivo)",
+					"registro": "comprensivo",
+					"vocabulario": ["pode_passar"],
+					"efectos": {"vinculos": {"seu_raimundo": 1}, "marcas": ["pasaje_perdonado"]},
+					"siguiente": "reaccion_pasaje_perdonado"
+				},
+				{
+					"texto": "Desculpe, mas o senhor precisa comprar outra.",
+					"traduccion": "Disculpe, pero usted tiene que comprar otro. (firme y educado)",
+					"registro": "firme",
+					"vocabulario": ["desculpe", "o_senhor"],
+					"efectos": {"marcas": ["pasaje_nuevo"]},
+					"siguiente": "reaccion_pasaje_nuevo"
+				},
+				{
+					"texto": "Isso não é problema meu.",
+					"traduccion": "Eso no es problema mío. (brusco)",
+					"registro": "brusco",
+					"efectos": {"vinculos": {"seu_raimundo": -1}, "marcas": ["pasaje_brusco"]},
+					"siguiente": "reaccion_pasaje_brusco"
+				}
+			]
+		},
+		"reaccion_pasaje_perdonado": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "sonrisa",
+			"texto": "Obrigado, rapaz! Você tem bom coração.",
+			"traduccion": "¡Gracias, muchacho! Tienes buen corazón.",
+			"vocabulario": ["obrigado"],
+			"siguiente": "raimundo_2"
+		},
+		"reaccion_pasaje_nuevo": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "pensativo",
+			"texto": "Tá certo, tá certo... Regra é regra. Toma aqui o dinheiro.",
+			"traduccion": "Está bien, está bien... Las normas son las normas. Aquí tiene el dinero.",
+			"siguiente": "carlos_pasaje_nuevo"
+		},
+		"carlos_pasaje_nuevo": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Firme, pero con un «desculpe» delante. El reglamento te lo agradece; Raimundo, no tanto.",
+			"siguiente": "raimundo_2"
+		},
+		"reaccion_pasaje_brusco": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "disgusto",
+			"texto": "Nossa... Tá bom, eu pago outra.",
+			"traduccion": "Vaya... Está bien, pago otro.",
+			"siguiente": "carlos_pasaje_brusco"
+		},
+		"carlos_pasaje_brusco": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "Lo que dijiste se entiende perfectamente. Ese es el problema.",
 			"siguiente": "raimundo_2"
 		},
 		"raimundo_2": {
@@ -181,13 +313,7 @@
 					"efectos": {"vinculos": {"seu_raimundo": 1}},
 					"siguiente": "reaccion_origen"
 				},
-				{
-					"texto": "Hum.",
-					"traduccion": "Mm. (indiferente)",
-					"registro": "seco",
-					"efectos": {},
-					"siguiente": "reaccion_silencio"
-				}
+				{"texto": "Hum.", "traduccion": "Mm. (indiferente)", "registro": "seco", "efectos": {}, "siguiente": "reaccion_silencio"}
 			]
 		},
 		"reaccion_animo": {
@@ -196,7 +322,7 @@
 			"expresion": "sonrisa",
 			"texto": "Deus te ouça, rapaz. Deus te ouça.",
 			"traduccion": "Dios te oiga, muchacho. Dios te oiga.",
-			"siguiente": "presentacion"
+			"siguiente": "raimundo_nevera"
 		},
 		"reaccion_origen": {
 			"tipo": "dialogo",
@@ -215,17 +341,104 @@
 			"vocabulario": ["saudade"],
 			"siguiente": "efecto_foto"
 		},
-		"efecto_foto": {
-			"tipo": "efecto",
-			"efectos": {"recuerdos": ["foto_itapua"], "marcas": ["conto_origem"]},
-			"siguiente": "presentacion"
-		},
+		"efecto_foto": {"tipo": "efecto", "efectos": {"recuerdos": ["foto_itapua"], "marcas": ["conto_origem"]}, "siguiente": "raimundo_nevera"},
 		"reaccion_silencio": {
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
 			"expresion": "pensativo",
 			"texto": "Hum... Pois é.",
 			"traduccion": "Mm... Así es.",
+			"siguiente": "raimundo_nevera"
+		},
+		"raimundo_nevera": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "orgullo",
+			"texto": "Mas olha: peguei pouco, mas peguei coisa boa. Quer ver o que tem na minha geladeira?",
+			"traduccion": "Pero mira: pesqué poco, pero pesqué cosas buenas. ¿Quieres ver lo que hay en mi nevera?",
+			"vocabulario": ["geladeira"],
+			"siguiente": "minijuego_nevera"
+		},
+		"minijuego_nevera": {
+			"tipo": "disparar",
+			"personaje": "seu_raimundo",
+			"expresion": "orgullo",
+			"texto": "Seu Raimundo abre la nevera con orgullo.",
+			"titulo": "La nevera de Seu Raimundo",
+			"consigna": "Lanza el anzuelo solo a lo que pudo pescar Raimundo: animales del mar o del río. Lo demás no está en su nevera.",
+			"objetivos": [
+				{"texto": "peixe", "traduccion": "pez, pescado"},
+				{"texto": "sardinha", "traduccion": "sardina"},
+				{"texto": "polvo", "traduccion": "pulpo (¡no es el polvo del suelo!)"},
+				{"texto": "camarão", "traduccion": "camarón, gamba"},
+				{"texto": "caranguejo", "traduccion": "cangrejo"}
+			],
+			"distractores": [
+				{
+					"texto": "passagem",
+					"pista": "«Passagem» es el pasaje del tren.",
+					"reaccion": {
+						"personaje": "seu_raimundo",
+						"expresion": "risa",
+						"texto": "Uma passagem? Na geladeira? Hahaha!",
+						"traduccion": "¿Un pasaje? ¿En la nevera? ¡Jajaja!"
+					}
+				},
+				{
+					"texto": "poeira",
+					"pista": "«Poeira» es el polvo del suelo. El pulpo es «polvo»: ¡falso amigo!",
+					"reaccion": {
+						"personaje": "seu_raimundo",
+						"expresion": "sorpresa",
+						"texto": "Poeira? Eu limpo minha geladeira, viu?",
+						"traduccion": "¿Polvo? Yo limpio mi nevera, ¿eh?"
+					}
+				},
+				{
+					"texto": "cadeira",
+					"pista": "«Cadeira» es una silla.",
+					"reaccion": {
+						"personaje": "seu_raimundo",
+						"expresion": "risa_nerviosa",
+						"texto": "Uma cadeira? Não cabe, rapaz!",
+						"traduccion": "¿Una silla? ¡No cabe, muchacho!"
+					}
+				},
+				{
+					"texto": "trem",
+					"pista": "«Trem» es el tren. ¡Ese no cabe en ninguna nevera!",
+					"reaccion": {
+						"personaje": "seu_raimundo",
+						"expresion": "risa",
+						"texto": "O trem? Esse eu não pesquei, não!",
+						"traduccion": "¿El tren? ¡Ese no lo pesqué, no!"
+					}
+				},
+				{"texto": "relógio", "pista": "«Relógio» es un reloj."}
+			],
+			"reacciones_error": [
+				{
+					"personaje": "seu_raimundo",
+					"expresion": "pensativo",
+					"texto": "Hum... isso não é do mar, não.",
+					"traduccion": "Mm... eso no es del mar, no."
+				}
+			],
+			"pistas": ["Piensa en lo que vive en el agua."],
+			"reaccion_exito": {
+				"personaje": "seu_raimundo",
+				"expresion": "sonrisa",
+				"texto": "Isso aí! Você entende de peixe, hein?",
+				"traduccion": "¡Eso es! Sabes de pescado, ¿eh?"
+			},
+			"reaccion_con_ayuda": {
+				"personaje": "seu_raimundo",
+				"expresion": "sonrisa",
+				"texto": "Olha aí: sardinha, polvo, camarão... Um dia te levo pra pescar.",
+				"traduccion": "Mira: sardina, pulpo, camarón... Un día te llevo a pescar."
+			},
+			"efectos": {"vocabulario": ["sardinha", "polvo", "camarao", "caranguejo", "peixe"]},
+			"efectos_primer_intento": {"vinculos": {"seu_raimundo": 1}},
 			"siguiente": "presentacion"
 		},
 		"presentacion": {
@@ -249,36 +462,132 @@
 				{
 					"frase": ["Eu", "sou", "o", "condutor", "novo"],
 					"valida": true,
-					"reaccion": {"personaje": "seu_raimundo", "expresion": "sonrisa", "texto": "Ah, o condutor novo! Muito prazer, eu sou o Raimundo.", "traduccion": "¡Ah, el conductor nuevo! Mucho gusto, yo soy Raimundo."},
+					"reaccion": {
+						"personaje": "seu_raimundo",
+						"expresion": "sonrisa",
+						"texto": "Ah, o condutor novo! Muito prazer, eu sou o Raimundo.",
+						"traduccion": "¡Ah, el conductor nuevo! Mucho gusto, yo soy Raimundo."
+					},
 					"nota": "También es correcto. «O novo condutor» es lo más habitual al presentarse; «o condutor novo» pone el acento en que eres nuevo."
 				},
 				{
 					"frase": ["Sou", "eu", "o", "novo", "condutor"],
 					"valida": false,
-					"reaccion": {"personaje": "seu_raimundo", "expresion": "sorpresa", "texto": "Sou eu? Ué... quem perguntou quem era?", "traduccion": "¿Soy yo? Eh... ¿quién preguntó quién era?"},
+					"reaccion": {
+						"personaje": "seu_raimundo",
+						"expresion": "sorpresa",
+						"texto": "Sou eu? Ué... quem perguntou quem era?",
+						"traduccion": "¿Soy yo? Eh... ¿quién preguntó quién era?"
+					},
 					"pista": "«Sou eu» significa «soy yo», como al responder «¿quién es?». Para presentarte, empieza por «Eu sou…»."
 				},
 				{
 					"frase": ["O", "novo", "condutor", "sou", "eu"],
 					"valida": false,
-					"reaccion": {"personaje": "seu_raimundo", "expresion": "risa_nerviosa", "texto": "Hehe... falou que nem poeta, rapaz.", "traduccion": "Jeje... hablaste como un poeta, muchacho."},
+					"reaccion": {
+						"personaje": "seu_raimundo",
+						"expresion": "risa_nerviosa",
+						"texto": "Hehe... falou que nem poeta, rapaz.",
+						"traduccion": "Jeje... hablaste como un poeta, muchacho."
+					},
 					"pista": "Se entiende, pero suena a poesía o a respuesta a «¿quién es el nuevo conductor?». Prueba con el orden habitual: sujeto, verbo y lo demás."
 				}
 			],
 			"reacciones_error": [
 				{"personaje": "seu_raimundo", "expresion": "pensativo", "texto": "Hã? Como é que é?", "traduccion": "¿Eh? ¿Cómo dices?"},
-				{"personaje": "seu_raimundo", "expresion": "risa_nerviosa", "texto": "Calma, rapaz, fala devagar que eu te entendo.", "traduccion": "Tranquilo, muchacho, habla despacio que te entiendo."}
+				{
+					"personaje": "seu_raimundo",
+					"expresion": "risa_nerviosa",
+					"texto": "Calma, rapaz, fala devagar que eu te entendo.",
+					"traduccion": "Tranquilo, muchacho, habla despacio que te entiendo."
+				}
 			],
-			"pistas": [
-				"Empieza por quién habla: «Eu».",
-				"Después va el verbo «ser» conjugado: «sou».",
-				"El artículo va delante: «o novo condutor»."
-			],
-			"reaccion_exito": {"personaje": "seu_raimundo", "expresion": "sonrisa", "texto": "Ah, o novo condutor! Muito prazer, eu sou o Raimundo.", "traduccion": "¡Ah, el nuevo conductor! Mucho gusto, yo soy Raimundo."},
-			"reaccion_con_ayuda": {"personaje": "seu_raimundo", "expresion": "sonrisa", "texto": "Ah, entendi! O novo condutor. Muito prazer, eu sou o Raimundo.", "traduccion": "¡Ah, entendí! El nuevo conductor. Mucho gusto, yo soy Raimundo."},
+			"pistas": ["Empieza por quién habla: «Eu».", "Después va el verbo «ser» conjugado: «sou».", "El artículo va delante: «o novo condutor»."],
+			"reaccion_exito": {
+				"personaje": "seu_raimundo",
+				"expresion": "sonrisa",
+				"texto": "Ah, o novo condutor! Muito prazer, eu sou o Raimundo.",
+				"traduccion": "¡Ah, el nuevo conductor! Mucho gusto, yo soy Raimundo."
+			},
+			"reaccion_con_ayuda": {
+				"personaje": "seu_raimundo",
+				"expresion": "sonrisa",
+				"texto": "Ah, entendi! O novo condutor. Muito prazer, eu sou o Raimundo.",
+				"traduccion": "¡Ah, entendí! El nuevo conductor. Mucho gusto, yo soy Raimundo."
+			},
 			"vocabulario": ["eu_sou", "novo"],
 			"efectos": {"vocabulario": ["muito_prazer"]},
 			"efectos_primer_intento": {"vinculos": {"seu_raimundo": 1}},
+			"siguiente": "carlos_repaso"
+		},
+		"carlos_repaso": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "Raimundo se ha quedado medio dormido con el traqueteo. Aprovecha y repasa: ¿qué le dirías a un señor que no conoces y qué a un amigo?",
+			"siguiente": "minijuego_registro"
+		},
+		"minijuego_registro": {
+			"tipo": "clasificar",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Carlos saca una vieja máquina recreativa del armario de la cabina.",
+			"titulo": "¿Con quién lo dirías?",
+			"consigna": "Guía cada frase hasta su columna. Algunas sirven para las dos.",
+			"categorias": [{"id": "senhor", "titulo": "Con un señor que no conoces"}, {"id": "amigo", "titulo": "Con un amigo"}],
+			"piezas": [
+				{
+					"texto": "Bom dia, senhor!",
+					"traduccion": "¡Buenos días, señor!",
+					"categorias": ["senhor"],
+					"pista": "«Senhor» es trato de respeto: a un amigo no lo llamarías así."
+				},
+				{
+					"texto": "O senhor é de onde?",
+					"traduccion": "¿De dónde es usted?",
+					"categorias": ["senhor"],
+					"pista": "«O senhor» = usted. Con un amigo dirías «você»."
+				},
+				{
+					"texto": "E aí, beleza?",
+					"traduccion": "¿Qué tal, todo bien?",
+					"categorias": ["amigo"],
+					"pista": "Es correcto y muy vivo, pero suena de confianza: mejor con un amigo."
+				},
+				{
+					"texto": "Fala, cara!",
+					"traduccion": "¡Hola, tío!",
+					"categorias": ["amigo"],
+					"pista": "«Cara» es muy coloquial: a un señor que no conoces le sonaría raro."
+				},
+				{
+					"texto": "Valeu!",
+					"traduccion": "¡Gracias! (informal)",
+					"categorias": ["amigo"],
+					"pista": "«Valeu» es un «gracias» de confianza. Con un señor: «muito obrigado»."
+				},
+				{
+					"texto": "Muito obrigado.",
+					"traduccion": "Muchas gracias.",
+					"categorias": ["senhor", "amigo"],
+					"nota": "«Muito obrigado» sirve con cualquiera: nunca queda mal."
+				},
+				{
+					"texto": "Com licença.",
+					"traduccion": "Con permiso.",
+					"categorias": ["senhor", "amigo"],
+					"nota": "«Com licença» es educado con todo el mundo, conocidos o no."
+				}
+			],
+			"reacciones_error": [
+				{"personaje": "carlos", "expresion": "sonrisa", "texto": "Imagínate diciéndoselo a Raimundo... o a tu mejor amigo."},
+				{"personaje": "carlos", "expresion": "neutral", "texto": "Casi. Piensa en cuánta confianza hay."}
+			],
+			"reaccion_exito": {"personaje": "carlos", "expresion": "sonrisa", "texto": "Ni una pieza fuera de sitio. Ya distingues el «senhor» del «cara»."},
+			"reaccion_con_ayuda": {"personaje": "carlos", "expresion": "neutral", "texto": "Bueno, la máquina es vieja y yo también. Lo importante es que ya lo has visto."},
+			"nota_final": "Recuerda: «você» y las expresiones informales no son errores. Solo cambian la cercanía.",
+			"efectos": {"vocabulario": ["fala_cara", "valeu", "com_licenca"]},
+			"efectos_primer_intento": {"marcas": ["registro_dominado"]},
 			"siguiente": "raimundo_despedida"
 		},
 		"raimundo_despedida": {
@@ -288,20 +597,46 @@
 			"texto": "Bom, a próxima é a minha. Obrigado pela viagem, condutor.",
 			"traduccion": "Bueno, la próxima es la mía. Gracias por el viaje, conductor.",
 			"vocabulario": ["obrigado"],
+			"siguiente": "condicion_recuerdo_saludo"
+		},
+		"condicion_recuerdo_saludo": {"tipo": "condicion", "si": {"marcas": ["saludo_formal"]}, "entonces": "recuerdo_saludo_formal", "sino": "condicion_recuerdo_informal"},
+		"condicion_recuerdo_informal": {"tipo": "condicion", "si": {"marcas": ["saludo_informal"]}, "entonces": "recuerdo_saludo_informal", "sino": "recuerdo_saludo_seco"},
+		"recuerdo_saludo_formal": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "sonrisa",
+			"texto": "E obrigado por me chamar de senhor. Faz bem pro coração de um velho.",
+			"traduccion": "Y gracias por tratarme de usted. Le hace bien al corazón de un viejo.",
+			"siguiente": "condicion_recuerdo_pasaje"
+		},
+		"recuerdo_saludo_informal": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "risa",
+			"texto": "E aí, beleza? Hehe, gostei. Vou falar assim com o meu neto.",
+			"traduccion": "¿Qué tal, todo bien? Jeje, me gustó. Voy a hablarle así a mi nieto.",
+			"siguiente": "condicion_recuerdo_pasaje"
+		},
+		"recuerdo_saludo_seco": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "pensativo",
+			"texto": "E da próxima vez, um bom dia não faz mal a ninguém, viu?",
+			"traduccion": "Y la próxima vez, un buenos días no le hace daño a nadie, ¿eh?",
+			"vocabulario": ["bom_dia"],
+			"siguiente": "condicion_recuerdo_pasaje"
+		},
+		"condicion_recuerdo_pasaje": {"tipo": "condicion", "si": {"marcas": ["pasaje_perdonado"]}, "entonces": "recuerdo_pasaje", "sino": "condicion_amistad"},
+		"recuerdo_pasaje": {
+			"tipo": "dialogo",
+			"personaje": "seu_raimundo",
+			"expresion": "sonrisa",
+			"texto": "E não esqueço da passagem molhada, hein? Fico te devendo uma.",
+			"traduccion": "Y no me olvido del pasaje mojado, ¿eh? Te debo una.",
 			"siguiente": "condicion_amistad"
 		},
-		"condicion_amistad": {
-			"tipo": "condicion",
-			"si": {"vinculo_minimo": {"seu_raimundo": 6}},
-			"entonces": "cierre_amistoso",
-			"sino": "condicion_cordial"
-		},
-		"condicion_cordial": {
-			"tipo": "condicion",
-			"si": {"vinculo_minimo": {"seu_raimundo": 4}},
-			"entonces": "cierre_cordial",
-			"sino": "cierre_frio"
-		},
+		"condicion_amistad": {"tipo": "condicion", "si": {"vinculo_minimo": {"seu_raimundo": 7}}, "entonces": "cierre_amistoso", "sino": "condicion_cordial"},
+		"condicion_cordial": {"tipo": "condicion", "si": {"vinculo_minimo": {"seu_raimundo": 4}}, "entonces": "cierre_cordial", "sino": "cierre_frio"},
 		"cierre_amistoso": {
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
@@ -311,11 +646,7 @@
 			"vocabulario": ["ate_amanha"],
 			"siguiente": "efecto_anzol"
 		},
-		"efecto_anzol": {
-			"tipo": "efecto",
-			"efectos": {"recuerdos": ["anzol_da_sorte"], "marcas": ["raimundo_amigo"]},
-			"siguiente": "carlos_cierre_amistoso"
-		},
+		"efecto_anzol": {"tipo": "efecto", "efectos": {"recuerdos": ["anzol_da_sorte"], "marcas": ["raimundo_amigo"]}, "siguiente": "carlos_cierre_amistoso"},
 		"carlos_cierre_amistoso": {
 			"tipo": "dialogo",
 			"personaje": "carlos",
@@ -358,7 +689,7 @@
 		"fin": {
 			"tipo": "fin",
 			"titulo": "Fin de Cais do Sodré (provisional)",
-			"texto": "Aquí termina el guion de demostración. Tus decisiones de hoy se recordarán en los próximos viajes."
+			"texto": "Aquí termina el guion de demostración. Raimundo recordará tu saludo y lo que hiciste con su pasaje en los próximos viajes."
 		}
 	}
 }

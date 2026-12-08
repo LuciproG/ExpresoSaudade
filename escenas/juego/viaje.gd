@@ -42,6 +42,9 @@ func _ready() -> void:
 	EstadoPartida.vocabulario_descubierto.connect(_al_descubrir_vocablo)
 	EstadoPartida.recuerdo_desbloqueado.connect(_al_desbloquear_recuerdo)
 	EstadoPartida.vinculo_cambiado.connect(_al_cambiar_vinculo)
+	# Los minijuegos arcade se detienen mientras hay un panel abierto encima.
+	for panel in [_panel_mapa, _panel_cuaderno, _panel_vinculos, _panel_cierre]:
+		panel.visibility_changed.connect(_al_cambiar_paneles)
 
 	_temporizador_palabras = Timer.new()
 	_temporizador_palabras.one_shot = true
@@ -165,6 +168,13 @@ func _avisar(texto: String, prioridad: Prioridad) -> void:
 		_cola_avisos.remove_at(indice_menor)
 	if not _mostrando_aviso:
 		_mostrar_siguiente_aviso()
+
+
+func _al_cambiar_paneles() -> void:
+	var abierto := false
+	for panel in [_panel_mapa, _panel_cuaderno, _panel_vinculos, _panel_cierre]:
+		abierto = abierto or panel.visible
+	_reproductor.pausar_minijuego(abierto)
 
 
 func _hay_panel_abierto() -> bool:

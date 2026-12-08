@@ -1,8 +1,8 @@
 extends Control
 ## Reproductor de capítulos de novela visual.
 ##
-## Recorre los nodos de un capítulo en JSON: diálogos, elecciones, minijuegos de ordenar,
-## efectos, condiciones y fin. Cualquier nodo puede cambiar el «fondo» o el «paisaje» (la vista
+## Recorre los nodos de un capítulo en JSON: diálogos, elecciones, minijuegos (ordenar y los
+## de estilo arcade: atrapar, disparar, clasificar), efectos, condiciones y fin. Cualquier nodo puede cambiar el «fondo» o el «paisaje» (la vista
 ## tras los vitrales); el cambio se queda hasta que otro nodo lo cambie. La lógica es genérica:
 ## para cambiar la historia solo hay que editar los archivos de res://contenido/capitulos/.
 
@@ -35,6 +35,7 @@ var _tween_texto: Tween
 @onready var _traduccion: Label = %Traduccion
 @onready var _siguiente: Button = %Siguiente
 @onready var _minijuego = %Minijuego
+@onready var _arcade = %Arcade
 
 
 func _ready() -> void:
@@ -42,6 +43,8 @@ func _ready() -> void:
 	_caja.gui_input.connect(_al_pulsar_caja)
 	_minijuego.terminado.connect(_al_terminar_minijuego)
 	_minijuego.estado_cambiado.connect(_al_cambiar_minijuego)
+	_arcade.terminado.connect(_al_terminar_minijuego)
+	_arcade.estado_cambiado.connect(_al_cambiar_minijuego)
 	Preferencias.preferencias_cambiadas.connect(_actualizar_traducciones)
 	mostrar_vacio()
 
@@ -56,6 +59,7 @@ func mostrar_vacio() -> void:
 	_caja.hide()
 	_panel_opciones.hide()
 	_minijuego.hide()
+	_arcade.hide()
 
 
 func hay_capitulo() -> bool:
@@ -145,6 +149,10 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
 			_siguiente.hide()
 			_minijuego.iniciar(nodo, EstadoPartida.estado_minijuego)
+		"atrapar", "disparar", "clasificar":
+			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
+			_siguiente.hide()
+			_arcade.iniciar(nodo, EstadoPartida.estado_minijuego)
 		"fin":
 			_mostrar_personaje("", "")
 			_nombre.text = str(nodo.get("titulo", "Fin del capítulo"))
@@ -229,6 +237,16 @@ func _elegir(opcion: Dictionary) -> void:
 		EstadoPartida.registrar_vocablo(id_vocablo)
 	EstadoPartida.aplicar_efectos(opcion.get("efectos", {}))
 	_ir_a(str(opcion.get("siguiente", "")))
+
+
+## Detiene el minijuego arcade mientras hay un panel abierto encima (cuaderno, vínculos...).
+func pausar_minijuego(pausa: bool) -> void:
+	_arcade.pausar(pausa)
+
+
+## Indica si hay un minijuego abierto (sirve para la prueba de humo y las capturas).
+func minijuego_abierto() -> bool:
+	return _minijuego.visible or _arcade.visible
 
 
 func _al_cambiar_minijuego(estado: Dictionary) -> void:

@@ -10,9 +10,21 @@
 		"pescador": {"pt": "pescador", "es": "pescador"},
 		"bom_dia": {"pt": "bom dia", "es": "buenos días", "nota": "Se usa hasta el mediodía. Luego: «boa tarde» y «boa noite»."},
 		"tudo_bem": {"pt": "tudo bem?", "es": "¿todo bien? / ¿cómo estás?", "nota": "La respuesta habitual también es «tudo bem»."},
-		"o_senhor": {"pt": "o senhor / a senhora", "es": "usted (trato respetuoso)", "nota": "En Brasil se usa con personas mayores o desconocidas para mostrar respeto."},
-		"voce": {"pt": "você", "es": "tú / usted (trato cotidiano)", "nota": "Es la forma más común en Brasil. No es descortés, aunque con mayores muchos prefieren «o senhor»."},
-		"e_ai_beleza": {"pt": "e aí, beleza?", "es": "¿qué tal, todo bien?", "nota": "Saludo muy informal y totalmente correcto. Habitual entre amigos y gente joven."},
+		"o_senhor": {
+			"pt": "o senhor / a senhora",
+			"es": "usted (trato respetuoso)",
+			"nota": "En Brasil se usa con personas mayores o desconocidas para mostrar respeto."
+		},
+		"voce": {
+			"pt": "você",
+			"es": "tú / usted (trato cotidiano)",
+			"nota": "Es la forma más común en Brasil. No es descortés, aunque con mayores muchos prefieren «o senhor»."
+		},
+		"e_ai_beleza": {
+			"pt": "e aí, beleza?",
+			"es": "¿qué tal, todo bien?",
+			"nota": "Saludo muy informal y totalmente correcto. Habitual entre amigos y gente joven."
+		},
 		"passagem": {"pt": "passagem", "es": "pasaje, billete", "nota": "En Portugal se diría «bilhete»."},
 		"rapaz": {"pt": "rapaz", "es": "muchacho, chico"},
 		"rio": {"pt": "rio", "es": "río"},
@@ -25,6 +37,19 @@
 		"obrigado": {"pt": "obrigado / obrigada", "es": "gracias", "nota": "Concuerda con quien habla: un hombre dice «obrigado», una mujer «obrigada»."},
 		"tchau": {"pt": "tchau", "es": "chau, adiós"},
 		"ate_logo": {"pt": "até logo", "es": "hasta luego"},
-		"ate_amanha": {"pt": "até amanhã", "es": "hasta mañana"}
+		"ate_amanha": {"pt": "até amanhã", "es": "hasta mañana"},
+		"senhores_passageiros": {"pt": "senhores passageiros", "es": "señores pasajeros", "nota": "Así empiezan los avisos por megafonía."},
+		"proxima_estacao": {"pt": "próxima estação", "es": "próxima estación", "nota": "«Estação» es femenina: por eso «próxima», no «próximo». Plural: «estações»."},
+		"molhado": {"pt": "molhado / molhada", "es": "mojado / mojada"},
+		"pode_passar": {"pt": "pode passar", "es": "puede pasar"},
+		"desculpe": {"pt": "desculpe", "es": "disculpe, perdone", "nota": "Más informal: «desculpa»."},
+		"geladeira": {"pt": "geladeira", "es": "nevera, frigorífico", "nota": "En Portugal se dice «frigorífico»."},
+		"sardinha": {"pt": "sardinha", "es": "sardina"},
+		"polvo": {"pt": "polvo", "es": "pulpo", "nota": "¡Falso amigo! El polvo del suelo es «poeira»."},
+		"camarao": {"pt": "camarão", "es": "camarón, gamba", "nota": "Plural: «camarões»."},
+		"caranguejo": {"pt": "caranguejo", "es": "cangrejo"},
+		"fala_cara": {"pt": "fala, cara!", "es": "¡hola, tío! / ¿qué hay?", "nota": "Saludo muy informal entre amigos. «Cara» = tío, tipo."},
+		"valeu": {"pt": "valeu!", "es": "¡gracias! / ¡vale!", "nota": "Agradecimiento informal muy común en Brasil."},
+		"com_licenca": {"pt": "com licença", "es": "con permiso, disculpe", "nota": "Para pasar entre la gente o interrumpir. Educado con cualquiera."}
 	}
 }

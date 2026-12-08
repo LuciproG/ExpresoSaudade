@@ -93,6 +93,43 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	reproductor._al_terminar_minijuego({"primer_intento": true})
 	reproductor._completar_texto()
 
+	# --- Minijuegos arcade: pantalla inicial y en plena partida (con una reacción) ---
+	var arcade = reproductor.get_node("%Arcade")
+	var nodos: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
+	reproductor._ir_a("minijuego_anuncio")
+	await _capturar("11a_atrapar_inicio")
+	arcade._empezar()
+	for _i in 70:
+		arcade._modo._process(0.05)
+	arcade._modo._atrapar({"texto": "próximo", "indice": -1, "distractor": nodos["minijuego_anuncio"]["distractores"][0]})
+	await _capturar("11b_atrapar_jugando")
+	reproductor._ir_a("minijuego_nevera")
+	arcade._empezar()
+	for _i in 30:
+		arcade._modo._process(0.05)
+	for palabra in arcade._modo._palabras:
+		if palabra["texto"] == "passagem":
+			arcade._modo._alcanzar(palabra, arcade._modo._rect_palabra(palabra))
+			break
+	arcade._modo.accion()
+	arcade._modo._process(0.2)
+	await _capturar("11c_disparar_jugando")
+	reproductor._ir_a("minijuego_registro")
+	arcade._empezar()
+	for _i in 3:
+		arcade._modo._carril = 0 if "senhor" in arcade._modo._pieza_actual()["categorias"] else 1
+		arcade._modo.accion()
+		for _j in 20:
+			arcade._modo._process(0.05)
+	arcade._modo._process(0.8)
+	arcade._pedir_pista()
+	await _capturar("11d_clasificar_jugando")
+	arcade._ayudar()
+	await _capturar("11e_arcade_terminado")
+	arcade.hide()
+	reproductor._al_terminar_minijuego({"primer_intento": true})
+	reproductor._completar_texto()
+
 	viaje.get_node("%PanelCuaderno").abrir()
 	await _capturar("12_cuaderno")
 	viaje.get_node("%PanelCuaderno").cerrar()

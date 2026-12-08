@@ -29,6 +29,7 @@ func _ready() -> void:
 	await _probar_escenas()
 	await _probar_escenario()
 	await _probar_minijuego()
+	await _probar_minijuegos_arcade()
 
 	Guardado.borrar_todos_los_datos()
 	DirAccess.remove_absolute(CARPETA_PRUEBA)
@@ -94,12 +95,25 @@ func _probar_recorrido_capitulo() -> void:
 	EstadoPartida.aplicar_efectos(nodos["conocer_raimundo"]["efectos"])
 	_comprobar(EstadoPartida.obtener_vinculo("seu_raimundo") == EstadoPartida.VINCULO_INICIAL, "conocer a Raimundo da el vínculo inicial")
 	EstadoPartida.aplicar_efectos(nodos["eleccion_saludo"]["opciones"][0]["efectos"])
+	EstadoPartida.aplicar_efectos(nodos["eleccion_pasaje"]["opciones"][0]["efectos"])
 	EstadoPartida.aplicar_efectos(nodos["eleccion_pesca"]["opciones"][0]["efectos"])
 	_comprobar(EstadoPartida.cumple_condicion(nodos["condicion_amistad"]["si"]), "el camino amable llega al cierre amistoso")
+	_comprobar(EstadoPartida.tiene_marca("pasaje_perdonado"), "perdonar el pasaje mojado queda registrado")
+	# Saludo informal sin bonificaciones de minijuegos: se queda en cordial; con ellas, llega a amistad.
+	EstadoPartida.nueva_partida()
+	EstadoPartida.aplicar_efectos(nodos["conocer_raimundo"]["efectos"])
+	EstadoPartida.aplicar_efectos(nodos["eleccion_saludo"]["opciones"][1]["efectos"])
+	EstadoPartida.aplicar_efectos(nodos["eleccion_pasaje"]["opciones"][0]["efectos"])
+	EstadoPartida.aplicar_efectos(nodos["eleccion_pesca"]["opciones"][0]["efectos"])
+	_comprobar(not EstadoPartida.cumple_condicion(nodos["condicion_amistad"]["si"]) and EstadoPartida.cumple_condicion(nodos["condicion_cordial"]["si"]), "el camino informal sin bonificaciones queda en cordial")
+	EstadoPartida.aplicar_efectos(nodos["minijuego_nevera"]["efectos_primer_intento"])
+	EstadoPartida.aplicar_efectos(nodos["minijuego_presentacion"]["efectos_primer_intento"])
+	_comprobar(EstadoPartida.cumple_condicion(nodos["condicion_amistad"]["si"]), "los minijuegos bien hechos pueden llevar a la amistad")
 	# Camino frío: saludo seco e indiferencia.
 	EstadoPartida.nueva_partida()
 	EstadoPartida.aplicar_efectos(nodos["conocer_raimundo"]["efectos"])
 	EstadoPartida.aplicar_efectos(nodos["eleccion_saludo"]["opciones"][2]["efectos"])
+	EstadoPartida.aplicar_efectos(nodos["eleccion_pasaje"]["opciones"][2]["efectos"])
 	EstadoPartida.aplicar_efectos(nodos["eleccion_pesca"]["opciones"][2]["efectos"])
 	_comprobar(not EstadoPartida.cumple_condicion(nodos["condicion_amistad"]["si"]), "el camino frío no llega al cierre amistoso")
 	_comprobar(not EstadoPartida.cumple_condicion(nodos["condicion_cordial"]["si"]), "el camino frío llega al cierre frío")
@@ -215,7 +229,7 @@ func _probar_borrado() -> void:
 	EstadoPartida.nueva_partida()
 	Guardado.guardar(1)
 	Preferencias.establecer_volumen(0.1)
-	var ajeno := Guardado.carpeta + "/../archivo_ajeno.txt"
+	var ajeno := (Guardado.carpeta + "/../archivo_ajeno.txt").simplify_path()
 	_escribir(ajeno, "no tocar")
 	Guardado.borrar_todos_los_datos()
 	Preferencias.restablecer()
@@ -265,21 +279,27 @@ func _probar_escenas() -> void:
 	var terminado := [false]
 	reproductor.capitulo_terminado.connect(func(_id): terminado[0] = true)
 	reproductor.iniciar("cais_do_sodre")
-	for _paso in 200:
-		if terminado[0]:
-			break
-		var tipo := str(reproductor._nodo.get("tipo", ""))
-		if tipo == "eleccion":
-			reproductor._elegir(reproductor._nodo["opciones"][0])
-		elif tipo == "ordenar":
-			reproductor._minijuego.hide()
-			reproductor._al_terminar_minijuego({"primer_intento": true})
-		else:
-			reproductor._completar_texto()
-			reproductor._avanzar()
+	var visitados := _recorrer(reproductor, terminado, 0, true)
 	_comprobar(terminado[0], "el capítulo se puede recorrer de principio a fin")
 	_comprobar(EstadoPartida.tiene_recuerdo("anzol_da_sorte"), "el camino amable desbloquea el anzuelo")
-	_comprobar(EstadoPartida.vocabulario.size() >= 10, "el cuaderno registra el vocabulario escuchado")
+	_comprobar(EstadoPartida.vocabulario.size() >= 20, "el cuaderno registra el vocabulario escuchado")
+	var minijuegos_vistos := 0
+	for tipo in ["atrapar", "disparar", "ordenar", "clasificar"]:
+		if tipo in visitados.values():
+			minijuegos_vistos += 1
+	_comprobar(minijuegos_vistos == 4, "el capítulo tiene cuatro minijuegos distintos")
+	_comprobar(visitados.has("carlos_anuncio_perfecto"), "Carlos reconoce un anuncio perfecto")
+	_comprobar(visitados.has("recuerdo_saludo_formal") and visitados.has("recuerdo_pasaje"), "Raimundo recuerda el saludo y el pasaje al despedirse")
+	_comprobar(EstadoPartida.vocabulario.has("polvo") and EstadoPartida.vocabulario.has("valeu"), "los minijuegos añaden vocabulario al cuaderno")
+
+	# Camino frío: última opción siempre y minijuegos con ayuda.
+	EstadoPartida.nueva_partida()
+	terminado[0] = false
+	reproductor.iniciar("cais_do_sodre")
+	visitados = _recorrer(reproductor, terminado, -1, false)
+	_comprobar(terminado[0], "el camino frío también llega al final")
+	_comprobar(visitados.has("carlos_anuncio_normal") and visitados.has("recuerdo_saludo_seco"), "el camino frío recuerda el saludo seco")
+	_comprobar(not visitados.has("recuerdo_pasaje") and visitados.has("cierre_frio"), "el camino frío no recuerda favores y termina frío")
 
 	# Retomar el mismo diálogo tras cargar no vuelve a contar sus palabras.
 	EstadoPartida.nueva_partida()
@@ -317,11 +337,10 @@ func _probar_escenario() -> void:
 	EstadoPartida.nueva_partida()
 	reproductor.iniciar("cais_do_sodre")
 	_comprobar(pedidos.size() == 1 and pedidos[0] == ["tren_interior", "en_la_via"], "al empezar se pide el tren en la vía")
-	for _paso in 20:
+	for _paso in 30:
 		if reproductor._id_nodo == "llegada":
 			break
-		reproductor._completar_texto()
-		reproductor._avanzar()
+		_dar_paso(reproductor, 0, true)
 	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre" and pedidos.back() == ["tren_interior", "cais_do_sodre"], "al llegar a la parada cambia el paisaje de los vitrales")
 	EstadoPartida.desde_diccionario(JSON.parse_string(JSON.stringify(EstadoPartida.a_diccionario())))
 	_comprobar(EstadoPartida.paisaje_actual == "cais_do_sodre", "el paisaje se conserva al guardar y cargar")
@@ -389,6 +408,32 @@ func _probar_minijuego() -> void:
 	await get_tree().process_frame
 
 
+## Recorre el capítulo con el reproductor eligiendo siempre la opción indicada (-1 = la última).
+## Devuelve los nodos visitados (id -> tipo).
+func _recorrer(reproductor, terminado: Array, opcion: int, primer_intento: bool) -> Dictionary:
+	var visitados := {}
+	for _paso in 300:
+		if terminado[0]:
+			break
+		visitados[reproductor._id_nodo] = str(reproductor._nodo.get("tipo", ""))
+		_dar_paso(reproductor, opcion, primer_intento)
+	return visitados
+
+
+func _dar_paso(reproductor, opcion: int, primer_intento: bool) -> void:
+	var tipo := str(reproductor._nodo.get("tipo", ""))
+	if tipo == "eleccion":
+		var opciones: Array = reproductor._nodo["opciones"]
+		reproductor._elegir(opciones[opcion if opcion >= 0 else opciones.size() + opcion])
+	elif reproductor.minijuego_abierto():
+		reproductor._minijuego.hide()
+		reproductor._arcade.hide()
+		reproductor._al_terminar_minijuego({"primer_intento": primer_intento})
+	else:
+		reproductor._completar_texto()
+		reproductor._avanzar()
+
+
 func _colocar(minijuego, orden: Array) -> void:
 	minijuego._devolver_palabras()
 	for palabra in orden:
@@ -403,3 +448,172 @@ func _escribir(ruta: String, texto: String) -> void:
 	if archivo:
 		archivo.store_string(texto)
 		archivo.close()
+
+
+## Los tres minijuegos arcade: se pueden jugar de verdad (con un «jugador» automático),
+## los errores no castigan, la ayuda aparece tras varios errores y el estado se guarda.
+func _probar_minijuegos_arcade() -> void:
+	print("Minijuegos arcade")
+	var nodos: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]
+	var minijuego = (load("res://escenas/juego/minijuegos/minijuego_arcade.tscn") as PackedScene).instantiate()
+	add_child(minijuego)
+	var resultado := [{}]
+	minijuego.terminado.connect(func(r): resultado[0] = r)
+
+	# --- Atrapar: anuncio de la estación ---
+	await _empezar_arcade(minijuego, nodos["minijuego_anuncio"])
+	var modo: ModoArcade = minijuego._modo
+	_comprobar(modo is ModoAtrapar and modo.activo, "el anuncio usa el modo atrapar y empieza al pulsar «Empezar»")
+	modo._atrapar({"texto": "próximo", "indice": -1, "distractor": nodos["minijuego_anuncio"]["distractores"][0]})
+	_comprobar(minijuego._errores == 1 and not minijuego._resuelto and "femenina" in minijuego._pista.text, "atrapar una palabra equivocada da una pista y no termina")
+	_comprobar(minijuego._reaccion.text != "", "atrapar una palabra equivocada produce una reacción")
+	modo._atrapar({"texto": "estação:", "indice": 3, "distractor": {}})
+	_comprobar(minijuego._errores == 2 and "más adelante" in minijuego._pista.text, "atrapar una palabra fuera de orden avisa de que va más adelante")
+	await _jugar_atrapar(modo)
+	_comprobar(minijuego._resuelto and minijuego._boton_continuar.visible, "se puede completar el anuncio moviendo la bandeja")
+	_comprobar("Cais do Sodré." in minijuego._progreso.text, "la frase atrapada se muestra completa")
+	minijuego._continuar()
+	_comprobar(resultado[0].get("primer_intento") == false and resultado[0].get("errores", 0) >= 2, "con errores no hay bonificación")
+
+	await _empezar_arcade(minijuego, nodos["minijuego_anuncio"])
+	await _jugar_atrapar(minijuego._modo)
+	minijuego._continuar()
+	_comprobar(resultado[0].get("primer_intento") == true, "un anuncio sin errores cuenta como primer intento %s" % str(resultado[0]))
+
+	# --- Disparar: la nevera de Raimundo ---
+	await _empezar_arcade(minijuego, nodos["minijuego_nevera"])
+	modo = minijuego._modo
+	_comprobar(modo is ModoDisparar and modo._palabras.size() == 10, "la nevera usa el modo disparar con diez palabras")
+	var poeira: Dictionary = {}
+	for palabra in modo._palabras:
+		if palabra["texto"] == "poeira":
+			poeira = palabra
+	modo._alcanzar(poeira, Rect2())
+	_comprobar(minijuego._errores == 1 and "Poeira?" in minijuego._reaccion.text, "acertar a un distractor da la reacción propia de Raimundo")
+	_comprobar(modo._palabras.size() == 9, "el distractor alcanzado se esfuma para no tapar a los demás")
+	modo._desplazamiento.y = minijuego._arena.size.y
+	modo._mover_formacion(0.01)
+	_comprobar(modo._desplazamiento.y < 20.0, "si la formación llega abajo vuelve a subir, sin perder")
+	await _jugar_disparar(modo)
+	_comprobar(minijuego._resuelto, "se puede vaciar la nevera disparando (quedan %d)" % modo._objetivos_restantes())
+	minijuego._continuar()
+
+	# --- Clasificar: registro formal e informal ---
+	await _empezar_arcade(minijuego, nodos["minijuego_registro"])
+	modo = minijuego._modo
+	_comprobar(modo is ModoClasificar and modo._orden.size() == 7, "el repaso usa el modo clasificar con siete piezas")
+	# Se pone primero una pieza que solo vale en una columna y se suelta en la otra.
+	for i in modo._orden.size():
+		if modo._orden[i]["categorias"].size() == 1:
+			var primera = modo._orden[0]
+			modo._orden[0] = modo._orden[i]
+			modo._orden[i] = primera
+			break
+	var pieza: Dictionary = modo._pieza_actual()
+	modo._carril = 1 if str(modo._categorias()[0]["id"]) in pieza["categorias"] else 0
+	modo.accion()
+	for _i in 60:
+		if minijuego._errores > 0:
+			break
+		modo._process(0.05)
+	_comprobar(minijuego._errores == 1 and modo._pieza_actual() == pieza and modo._y < 60.0, "una pieza en la columna equivocada vuelve a subir")
+	await _jugar_clasificar(modo)
+	_comprobar(minijuego._resuelto, "se pueden colocar todas las piezas")
+	_comprobar(modo._lineas >= 1, "las filas completas desaparecen como en los juegos de bloques")
+	minijuego._continuar()
+
+	# --- Ayuda sin castigo, pausa y guardado ---
+	await _empezar_arcade(minijuego, nodos["minijuego_registro"])
+	modo = minijuego._modo
+	for _i in minijuego.ERRORES_PARA_AYUDA:
+		modo.fallo.emit({"pista": "prueba"})
+	_comprobar(minijuego._boton_ayuda.visible and modo.velocidad < 1.0, "tras varios errores el juego va más despacio y aparece la ayuda de Carlos")
+	minijuego.pausar(true)
+	_comprobar(not modo.activo, "el minijuego se detiene con un panel encima")
+	minijuego.pausar(false)
+	_comprobar(modo.activo, "el minijuego sigue al cerrar el panel")
+	var estado: Dictionary = JSON.parse_string(JSON.stringify(minijuego.obtener_estado()))
+	minijuego.iniciar(nodos["minijuego_registro"], estado)
+	_comprobar(minijuego._errores == minijuego.ERRORES_PARA_AYUDA and minijuego._modo.velocidad < 1.0, "al retomar se conservan los errores y la calma")
+	await _empezar_arcade(minijuego, nodos["minijuego_registro"], estado)
+	minijuego._ayudar()
+	_comprobar(minijuego._resuelto and "máquina es vieja" in minijuego._reaccion.text, "Carlos puede terminar el ejercicio por ti")
+	minijuego._continuar()
+	_comprobar(resultado[0].get("ayuda_usada") == true and resultado[0].get("primer_intento") == false, "con ayuda no hay bonificación")
+
+	# --- Validación del contenido ---
+	var malo := {"inicio": "a", "nodos": {
+		"a": {"tipo": "atrapar", "siguiente": "b"},
+		"b": {"tipo": "clasificar", "categorias": [{"id": "x"}, {"id": "y"}], "piezas": [{"texto": "z", "categorias": ["w"]}], "siguiente": "c"},
+		"c": {"tipo": "fin"}}}
+	_comprobar(Contenido.validar_capitulo(malo).size() == 2, "se detectan minijuegos arcade mal escritos")
+	minijuego.queue_free()
+	await get_tree().process_frame
+
+
+func _empezar_arcade(minijuego, datos: Dictionary, estado: Dictionary = {}) -> void:
+	minijuego.iniciar(datos, estado)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	minijuego._empezar()
+
+
+## Coloca la bandeja bajo la palabra que toca y evita las demás.
+func _jugar_atrapar(modo: ModoAtrapar) -> void:
+	for _i in 3000:
+		if modo.terminado:
+			return
+		var destino := -1.0
+		for palabra in modo._cayendo:
+			if palabra["indice"] == modo._siguiente:
+				destino = palabra["pos"].x + palabra["ancho"] / 2.0
+				# Si otra palabra más baja caería antes en la bandeja, primero se esquiva.
+				for otra in modo._cayendo:
+					if otra != palabra and otra["pos"].y > palabra["pos"].y and absf(otra["pos"].x + otra["ancho"] / 2.0 - destino) < modo.ANCHO_BANDEJA / 2.0 + otra["ancho"] / 2.0 + 10.0:
+						destino = -1.0
+		if destino < 0.0:
+			# Sin la palabra buscada, la bandeja se coloca donde no cae ninguna otra.
+			var mejor_distancia := -1.0
+			for paso in 21:
+				var x: float = lerpf(modo.ANCHO_BANDEJA / 2.0, modo.size.x - modo.ANCHO_BANDEJA / 2.0, paso / 20.0)
+				var distancia := INF
+				for palabra in modo._cayendo:
+					distancia = minf(distancia, absf(palabra["pos"].x + palabra["ancho"] / 2.0 - x) - palabra["ancho"] / 2.0)
+				if distancia > mejor_distancia:
+					mejor_distancia = distancia
+					destino = x
+		modo.mover_a(destino)
+		modo._process(0.05)
+
+
+## Apunta a la palabra objetivo más baja y dispara.
+func _jugar_disparar(modo: ModoDisparar) -> void:
+	for _i in 4000:
+		if modo.terminado:
+			return
+		var mejor: Rect2 = Rect2()
+		for palabra in modo._palabras:
+			if palabra["objetivo"]:
+				var rect: Rect2 = modo._rect_palabra(palabra)
+				if mejor.size == Vector2.ZERO or rect.end.y > mejor.end.y:
+					mejor = rect
+		if mejor.size != Vector2.ZERO:
+			# Se apunta un poco por delante, como haría una persona.
+			var vuelo: float = (modo.size.y - 40.0 - mejor.get_center().y) / modo.VELOCIDAD_DISPARO
+			modo.mover_a(mejor.get_center().x + modo._sentido * modo.VELOCIDAD_FORMACION * modo.velocidad * vuelo)
+			modo.accion()
+		modo._process(0.02)
+
+
+## Lleva cada pieza a una columna válida y la deja caer.
+func _jugar_clasificar(modo: ModoClasificar) -> void:
+	for _i in 2000:
+		if modo.terminado:
+			return
+		var pieza := modo._pieza_actual()
+		for i in modo._categorias().size():
+			if str(modo._categorias()[i]["id"]) in pieza.get("categorias", []):
+				modo._carril = i
+				break
+		modo.accion()
+		modo._process(0.05)

@@ -9,7 +9,9 @@ const CARPETA_CONTENIDO := "res://contenido/"
 const CARPETA_CAPITULOS := "res://contenido/capitulos/"
 
 ## Tipos de nodo que entiende el reproductor de capítulos.
-const TIPOS_NODO := ["dialogo", "eleccion", "ordenar", "efecto", "condicion", "fin"]
+const TIPOS_NODO := ["dialogo", "eleccion", "ordenar", "atrapar", "disparar", "clasificar", "efecto", "condicion", "fin"]
+## Tipos de minijuego de estilo arcade (ver escenas/juego/minijuegos/).
+const TIPOS_ARCADE := ["atrapar", "disparar", "clasificar"]
 
 var estaciones: Array = []
 var personajes: Dictionary = {}
@@ -157,7 +159,7 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 		problemas.append_array(_validar_escena("Nodo «%s»" % id_nodo, nodo))
 		var destinos: Array = []
 		match tipo:
-			"dialogo", "efecto", "ordenar":
+			"dialogo", "efecto", "ordenar", "atrapar", "disparar", "clasificar":
 				destinos.append(nodo.get("siguiente", ""))
 			"condicion":
 				destinos.append(nodo.get("entonces", ""))
@@ -184,7 +186,16 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 			for respuesta in respuestas:
 				if respuesta.size() != palabras.size():
 					problemas.append("Nodo «%s»: una respuesta válida no usa todas las palabras." % id_nodo)
+		if tipo in TIPOS_ARCADE:
+			for problema in _validar_arcade(nodo):
+				problemas.append("Nodo «%s»: %s." % [id_nodo, problema])
 	return problemas
+
+
+## Cada modo arcade revisa sus propios campos (ver su función estática «validar»).
+func _validar_arcade(nodo: Dictionary) -> PackedStringArray:
+	var script := load("res://escenas/juego/minijuegos/minijuego_arcade.gd") as GDScript
+	return script.validar_nodo(nodo)
 
 
 ## Comprueba que «fondo» y «paisaje» (si están) existan en contenido/fondos.json.

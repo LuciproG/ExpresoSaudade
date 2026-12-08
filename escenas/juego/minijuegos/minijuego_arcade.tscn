@@ -1,0 +1,141 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://escenas/juego/minijuegos/minijuego_arcade.gd" id="1_minijuego_arcade"]
+
+[node name="MinijuegoArcade" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_minijuego_arcade")
+
+[node name="Fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.85)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.06
+anchor_right = 0.94
+anchor_bottom = 1.0
+offset_top = 62.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Columna" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Titulo" type="Label" parent="Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Subtitulo"
+text = "Minijuego"
+
+[node name="Consigna" type="Label" parent="Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+
+[node name="Significado" type="Label" parent="Panel/Columna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+autowrap_mode = 3
+
+[node name="MarcoArena" type="PanelContainer" parent="Panel/Columna"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"Marco"
+
+[node name="Arena" type="Control" parent="Panel/Columna/MarcoArena"]
+unique_name_in_owner = true
+clip_contents = true
+custom_minimum_size = Vector2(0, 190)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Estado" type="HBoxContainer" parent="Panel/Columna"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Progreso" type="Label" parent="Panel/Columna/Estado"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = ""
+text_overrun_behavior = 3
+
+[node name="Controles" type="Label" parent="Panel/Columna/Estado"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+horizontal_alignment = 2
+
+[node name="Mensajes" type="VBoxContainer" parent="Panel/Columna"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Reaccion" type="Label" parent="Panel/Columna/Mensajes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = ""
+autowrap_mode = 3
+
+[node name="ReaccionTraduccion" type="Label" parent="Panel/Columna/Mensajes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Traduccion"
+text = ""
+autowrap_mode = 3
+
+[node name="Pista" type="Label" parent="Panel/Columna/Mensajes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Pista"
+text = ""
+autowrap_mode = 3
+
+[node name="Botones" type="HBoxContainer" parent="Panel/Columna"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Empezar" type="Button" parent="Panel/Columna/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Empezar"
+
+[node name="PedirPista" type="Button" parent="Panel/Columna/Botones"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 1
+text = "Pedir pista"
+
+[node name="Ayuda" type="Button" parent="Panel/Columna/Botones"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 1
+text = "Que Carlos me ayude"
+
+[node name="Continuar" type="Button" parent="Panel/Columna/Botones"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(180, 0)
+text = "Continuar"

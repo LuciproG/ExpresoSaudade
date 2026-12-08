@@ -18,7 +18,7 @@ Para probar solo la partida, abre `escenas/juego/viaje.tscn` y pulsa **F6**: si 
 
 ### Prueba automática
 
-Hay una prueba de humo que revisa el contenido, recorre el capítulo, guarda y carga, simula archivos dañados, prueba las preferencias, el borrado de datos y el minijuego:
+Hay una prueba de humo que revisa el contenido, recorre el capítulo, guarda y carga, simula archivos dañados, prueba las preferencias, el borrado de datos y los minijuegos (los arcade se juegan de verdad con un «jugador» automático):
 
 ```
 godot --headless --path . res://pruebas/prueba_humo.tscn
@@ -32,8 +32,9 @@ Termina con `RESULTADO: CORRECTO` (código 0) o con la lista de fallos (código 
 |---|---|
 | Menú principal: Nuevo viaje, Continuar, Ajustes, Cómo jugar, Créditos y Salir | Hecho |
 | Menú de pausa (Esc): Reanudar, Guardar, Cargar, Ajustes y Volver al menú | Hecho |
-| Secuencia de Cais do Sodré: introducción de Carlos, conversación con Seu Raimundo, dos decisiones con registro distinto, minijuego y tres cierres posibles | Hecho (guion **provisional**) |
+| Secuencia de Cais do Sodré: introducción de Carlos, anuncio de la estación, conversación con Seu Raimundo, tres decisiones con registro distinto (saludo, pasaje mojado, pesca), cuatro minijuegos, despedida que recuerda tus decisiones y tres cierres posibles | Hecho (guion **provisional**) |
 | Minijuego de ordenar palabras, con arrastre o clic | Hecho |
+| Minijuegos arcade: atrapar palabras en orden, lanzar el anzuelo (estilo naves) y encajar frases en columnas (estilo bloques) | Hecho |
 | Cuaderno del conductor con búsqueda | Hecho (sin audio) |
 | Vínculos con medidor y recuerdos desbloqueables | Hecho (base) |
 | Mapa con las cinco paradas; las que no tienen contenido se marcan «Sin contenido todavía» | Hecho |
@@ -64,6 +65,8 @@ escenas/
     viaje.tscn           Pantalla de juego: barra superior, avisos y paneles
     reproductor_dialogo  Reproduce los capítulos (diálogos, elecciones, minijuegos...)
     minijuego_ordenar    Minijuego de armar frases; usa ficha_palabra.gd y zona_palabras.gd
+    minijuegos/          Minijuegos arcade: marco común (minijuego_arcade) y un modo por tipo
+                         (modo_atrapar, modo_disparar, modo_clasificar), todos hijos de modo_arcade.gd
     mapa, cuaderno, vinculos
 contenido/               Todo el texto del juego, editable sin tocar código
   estaciones.json        Las cinco paradas del documento de diseño
@@ -109,6 +112,9 @@ Cada nodo tiene un `tipo`:
 | `dialogo` | `personaje`, `expresion`, `texto`, `traduccion`, `vocabulario`, `siguiente` | Muestra una línea. `texto` admite BBCode (`[b]`, `[i]`). |
 | `eleccion` | `personaje`, `texto`, `opciones` | Cada opción tiene `texto`, `traduccion`, `registro`, `vocabulario`, `efectos` y `siguiente`. |
 | `ordenar` | `titulo`, `consigna`, `traduccion`, `palabras`, `respuestas_validas`, `variantes`, `reacciones_error`, `pistas`, `reaccion_exito`, `reaccion_con_ayuda`, `efectos`, `efectos_primer_intento`, `siguiente` | Minijuego de armar la frase. |
+| `atrapar` | `titulo`, `consigna`, `traduccion`, `objetivos`, `distractores` y los campos comunes de arcade | Las palabras caen y se atrapan en orden con una bandeja. |
+| `disparar` | `titulo`, `consigna`, `objetivos`, `distractores` y los campos comunes de arcade | Una formación de palabras baja; se lanza el anzuelo solo a las que cumplen la consigna. Máximo 12 palabras. |
+| `clasificar` | `titulo`, `consigna`, `categorias`, `piezas` y los campos comunes de arcade | Las frases caen como bloques y se guían hasta su columna. |
 | `efecto` | `efectos`, `siguiente` | Aplica efectos sin mostrar nada. |
 | `condicion` | `si`, `entonces`, `sino` | Elige el camino según el estado. |
 | `fin` | `titulo`, `texto` | Cierra el capítulo y abre la pantalla de cierre con las consecuencias. |
@@ -123,6 +129,14 @@ Cada nodo tiene un `tipo`:
 - `variantes` describe órdenes concretos. Con `"valida": true` se aceptan y se muestra una `nota` con el matiz (por ejemplo, «o condutor novo» también es correcto). Con `"valida": false` el pasajero reacciona y se muestra una `pista`.
 - Los errores nunca castigan: hay reacción del personaje, pista y, tras 3 intentos, la opción «Ver solución». Acertar a la primera aplica `efectos_primer_intento`.
 - Las reacciones son objetos `{"personaje", "expresion", "texto", "traduccion"}`.
+
+**Minijuegos arcade (`atrapar`, `disparar`, `clasificar`):**
+- Campos comunes: `texto` (línea que queda en la caja de diálogo), `reacciones_error`, `pistas`, `reaccion_exito`, `reaccion_con_ayuda`, `nota_final`, `efectos`, `efectos_primer_intento` y `siguiente`.
+- `atrapar`: `objetivos` es la lista de palabras de la frase, en orden. `distractores` son `{"texto", "pista", "reaccion"}`.
+- `disparar`: `objetivos` son `{"texto", "traduccion"}` (al acertar se muestra la traducción). `distractores` son `{"texto", "pista", "reaccion"}`.
+- `clasificar`: `categorias` son `{"id", "titulo"}` (dos o más columnas). Cada pieza es `{"texto", "traduccion", "categorias": [ids], "pista", "nota"}`. Si una pieza vale en varias columnas, se acepta en cualquiera y se muestra su `nota` con el matiz.
+- Nunca se pierde: un error da una reacción y una pista; tras 3 errores el juego va más despacio y aparece «Que Carlos me ayude», que termina el ejercicio sin bonificación. Sin errores, pistas ni ayuda se aplica `efectos_primer_intento`.
+- Se juegan con ← → (o A/D) y Espacio, o con el ratón. Se detienen con la pausa o al abrir el cuaderno, los vínculos o el mapa. Al guardar se conservan errores y pistas; al cargar, la ronda empieza de nuevo.
 
 **Pautas de lenguaje** (del documento de diseño): las opciones pueden ser todas correctas y diferir en registro (educado, seco, de confianza). Una expresión informal correcta, como «E aí, beleza?», no se trata como error: el personaje reacciona según el contexto y se explica el matiz.
 
@@ -179,7 +193,7 @@ Contiene `preferencias.cfg` y `partidas/ranura_N.json` (más `.bak` con la copia
 - Distribución de niveles A1–B2 entre paradas.
 - Arte, retratos con expresiones, música y efectos de sonido.
 - Finales globales según las acciones del jugador.
-- Ideas de la primera prueba (ver la conversación del proyecto): retratos y fondo del vagón, una acción temprana del conductor, confianza más gradual y reencuentros, tres modos de traducción, palabras vistas frente a dominadas, historial y velocidad de texto, y minijuegos de estilo arcade.
+- Ideas de la primera prueba (ver la conversación del proyecto): retratos y fondo del vagón, confianza más gradual y reencuentros, tres modos de traducción, palabras vistas frente a dominadas, e historial y velocidad de texto.
 - Exportación: al crear un ajuste de exportación, añade `*.json` en **Recursos > Filtros para exportar archivos que no son recursos**, o el contenido no se incluirá.
 
 ## Lista de comprobación manual
@@ -187,10 +201,11 @@ Contiene `preferencias.cfg` y `partidas/ranura_N.json` (más `.bak` con la copia
 1. **Arranque:** F5 abre el menú principal sin errores en la consola. «Continuar» está desactivado si no hay partidas.
 2. **Navegación:** abre y cierra Ajustes, Cómo jugar y Créditos con el botón y con Esc. Recorre el menú con Tab y flechas.
 3. **Capítulo:** Nuevo viaje → introducción de Carlos → saludo a Seu Raimundo. Prueba cada saludo en partidas distintas y comprueba que la reacción y el aviso de vínculo cambian.
-4. **Minijuego:** arrastra fichas, haz clic en ellas y suéltalas sobre otras para reordenar. Prueba un orden incorrecto (reacción y pista), «Sou eu o novo condutor» (pista específica), «Eu sou o condutor novo» (aceptada con matiz) y «Ver solución» tras 3 intentos.
-5. **Cierre:** termina con los tres finales (amable: formal + ánimo; cordial; frío: seco + «Hum.»). El resumen muestra vínculo, recuerdos y palabras.
-6. **Cuaderno, vínculos y mapa:** las palabras escuchadas aparecen y se pueden buscar; el medidor y los recuerdos se actualizan; el mapa marca Cais do Sodré como completada y las otras cuatro como «Sin contenido todavía».
-7. **Guardado:** Esc → Guardar en la ranura 1 a mitad del capítulo → Volver al menú → Continuar. Debe retomar en el mismo diálogo.
-8. **Archivo dañado:** con el juego cerrado, edita `ranura_1.json` y borra la mitad. Al cargar debe usarse el respaldo (si hay) o mostrarse «dañado» sin cerrarse el juego.
-9. **Pantalla:** prueba las cuatro resoluciones y la pantalla completa. Al salir de pantalla completa debe volver la resolución elegida. Activa texto grande y revisa que no haya controles cortados.
-10. **Borrar datos:** Ajustes → «Borrar todos los datos» → Cancelar no cambia nada. Repite y confirma: vuelve al menú, sin partidas y con los ajustes iniciales.
+4. **Minijuegos arcade:** en el anuncio, atrapa una palabra equivocada (pista sin castigo) y comprueba que tras 3 errores todo va más lento y aparece «Que Carlos me ayude». En la nevera, prueba a lanzar el anzuelo a «poeira» (reacción de Raimundo). En el repaso, deja caer «E aí, beleza?» en la columna del señor (vuelve a subir) y completa una línea. Abre el cuaderno a mitad de un minijuego: debe quedarse quieto.
+5. **Minijuego de ordenar:** arrastra fichas, haz clic en ellas y suéltalas sobre otras para reordenar. Prueba un orden incorrecto (reacción y pista), «Sou eu o novo condutor» (pista específica), «Eu sou o condutor novo» (aceptada con matiz) y «Ver solución» tras 3 intentos.
+6. **Cierre:** termina con los tres finales (amable: formal + perdonar el pasaje + ánimo; cordial: informal sin bonificaciones; frío: seco + «Isso não é problema meu» + «Hum.»). Al despedirse, Raimundo recuerda tu saludo y si le perdonaste el pasaje. El resumen muestra vínculo, recuerdos y palabras.
+7. **Cuaderno, vínculos y mapa:** las palabras escuchadas aparecen y se pueden buscar; el medidor y los recuerdos se actualizan; el mapa marca Cais do Sodré como completada y las otras cuatro como «Sin contenido todavía».
+8. **Guardado:** Esc → Guardar en la ranura 1 a mitad del capítulo → Volver al menú → Continuar. Debe retomar en el mismo diálogo.
+9. **Archivo dañado:** con el juego cerrado, edita `ranura_1.json` y borra la mitad. Al cargar debe usarse el respaldo (si hay) o mostrarse «dañado» sin cerrarse el juego.
+10. **Pantalla:** prueba las cuatro resoluciones y la pantalla completa. Al salir de pantalla completa debe volver la resolución elegida. Activa texto grande y revisa que no haya controles cortados.
+11. **Borrar datos:** Ajustes → «Borrar todos los datos» → Cancelar no cambia nada. Repite y confirma: vuelve al menú, sin partidas y con los ajustes iniciales.

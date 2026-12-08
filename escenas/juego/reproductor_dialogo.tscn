@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://escenas/juego/reproductor_dialogo.gd" id="1_reproductor_dialogo"]
 [ext_resource type="PackedScene" path="res://escenas/juego/minijuego_ordenar.tscn" id="2_minijuego_ordenar"]
+[ext_resource type="PackedScene" path="res://escenas/juego/minijuegos/minijuego_arcade.tscn" id="3_minijuego_arcade"]
 
 [node name="ReproductorDialogo" type="Control"]
 layout_mode = 3
@@ -162,5 +163,9 @@ custom_minimum_size = Vector2(180, 0)
 text = "Continuar"
 
 [node name="Minijuego" parent="." instance=ExtResource("2_minijuego_ordenar")]
+unique_name_in_owner = true
+visible = false
+
+[node name="Arcade" parent="." instance=ExtResource("3_minijuego_arcade")]
 unique_name_in_owner = true
 visible = false
