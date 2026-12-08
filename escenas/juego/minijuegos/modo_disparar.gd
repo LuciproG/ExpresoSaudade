@@ -191,22 +191,15 @@ static func validar(nodo: Dictionary) -> PackedStringArray:
 func _draw() -> void:
 	for palabra in _palabras:
 		var borde := COLOR_RESALTE if palabra["texto"] == _resaltada else Color(0, 0, 0, 0)
-		_dibujar_ficha(_rect_palabra(palabra), palabra["texto"], COLOR_FICHA, borde)
+		_dibujar_ficha(_rect_palabra(palabra), palabra["texto"], false, borde)
 	for destello in _destellos:
 		var color: Color = destello["color"]
 		color.a = clampf(destello["tiempo"] * 2.0, 0.0, 0.8)
 		draw_rect(destello["rect"], color)
-	# Lanzador: una barca pequeña con su caña.
+	# Lanzador: una barca pequeña con su caña (art/minijuegos/lanzador.png, 56 × 40).
 	var base := size.y - 14.0
-	var barca := PackedVector2Array([
-		Vector2(_lanzador_x - ANCHO_LANZADOR / 2.0, base - 16.0),
-		Vector2(_lanzador_x + ANCHO_LANZADOR / 2.0, base - 16.0),
-		Vector2(_lanzador_x + ANCHO_LANZADOR / 2.0 - 10.0, base),
-		Vector2(_lanzador_x - ANCHO_LANZADOR / 2.0 + 10.0, base),
-	])
-	draw_colored_polygon(barca, COLOR_JUGADOR)
-	draw_line(Vector2(_lanzador_x, base - 16.0), Vector2(_lanzador_x, base - 40.0), COLOR_JUGADOR, 3.0)
+	_dibujar_imagen(Arte.LANZADOR, Rect2(_lanzador_x - ANCHO_LANZADOR / 2.0, base - 40.0, ANCHO_LANZADOR, 40.0))
 	if _disparo != null:
 		var punta: Vector2 = _disparo
 		draw_line(Vector2(_lanzador_x, base - 40.0), punta, Color(1, 1, 1, 0.35), 1.0)
-		draw_arc(punta + Vector2(0, 6), 6.0, 0.0, PI, 8, Color(1, 1, 1, 0.95), 2.5)
+		_dibujar_imagen(Arte.ANZUELO, Rect2(punta + Vector2(-8, 0), Vector2(16, 16)), Color.WHITE, Color.WHITE)

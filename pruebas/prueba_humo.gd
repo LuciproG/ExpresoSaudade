@@ -28,6 +28,7 @@ func _ready() -> void:
 	_probar_borrado()
 	await _probar_escenas()
 	await _probar_escenario()
+	await _probar_arte()
 	await _probar_historial()
 	await _probar_minijuego()
 	await _probar_minijuegos_arcade()
@@ -466,6 +467,123 @@ func _probar_escenario() -> void:
 	EstadoPartida.completar_capitulo()
 	_comprobar(EstadoPartida.paisaje_actual == "", "al terminar el capítulo se olvida el paisaje")
 	reproductor.queue_free()
+	await get_tree().process_frame
+
+
+## Archivos de art/ que el juego usa. Si se renombra o borra alguno, esta lista avisa.
+const ARCHIVOS_ARTE := [
+	"interfaz/botones/boton_normal.png", "interfaz/botones/boton_encima.png",
+	"interfaz/botones/boton_pulsado.png", "interfaz/botones/boton_desactivado.png",
+	"interfaz/botones/boton_foco.png", "interfaz/botones/ficha_palabra_normal.png",
+	"interfaz/botones/ficha_palabra_encima.png", "interfaz/botones/interruptor_encendido.png",
+	"interfaz/botones/interruptor_apagado.png",
+	"interfaz/paneles/panel.png", "interfaz/paneles/marco.png", "interfaz/paneles/marco_translucido.png",
+	"interfaz/paneles/caja_dialogo.png", "interfaz/paneles/barra_superior.png",
+	"interfaz/paneles/ventana.png", "interfaz/paneles/menu_desplegable.png", "interfaz/paneles/fondo_aviso.png",
+	"interfaz/controles/campo_texto.png", "interfaz/controles/barra_fondo.png",
+	"interfaz/controles/barra_relleno.png", "interfaz/controles/deslizador_agarre.png",
+	"interfaz/controles/deslizador_agarre_encima.png",
+	"interfaz/mapa/parada_disponible.png", "interfaz/mapa/parada_sin_contenido.png",
+	"interfaz/mapa/parada_actual.png", "interfaz/mapa/via.png",
+	"minijuegos/ficha.png", "minijuegos/ficha_borde.png", "minijuegos/carril.png",
+	"minijuegos/cabecera_carril.png", "minijuegos/bandeja.png", "minijuegos/lanzador.png",
+	"minijuegos/anzuelo.png",
+	"retratos/carlos.png", "retratos/carlos_video.png", "retratos/seu_raimundo.png",
+	"fondos/tren_interior.png", "fondos/menu_principal.png",
+]
+
+
+func _probar_arte() -> void:
+	print("Arte reemplazable (art/)")
+	var faltan: PackedStringArray = []
+	for archivo in ARCHIVOS_ARTE:
+		if not load(Arte.CARPETA + archivo) is Texture2D:
+			faltan.append(archivo)
+	_comprobar(faltan.is_empty(), "todas las imágenes de art/ existen y cargan %s" % [faltan])
+	var leeme := FileAccess.get_file_as_string("res://art/LEEME.txt")
+	var sin_documentar: PackedStringArray = []
+	for archivo in ARCHIVOS_ARTE:
+		if not archivo.get_file() in leeme:
+			sin_documentar.append(archivo)
+	_comprobar(sin_documentar.is_empty(), "art/LEEME.txt describe cada imagen %s" % [sin_documentar])
+
+	# El tema dibuja botones, paneles y menús con imágenes de art/, no con estilos de código.
+	var tema := load("res://recursos/tema.tres") as Theme
+	var estilos := [
+		["Button", "normal"], ["Button", "hover"], ["Button", "pressed"], ["Button", "disabled"], ["Button", "focus"],
+		["PanelContainer", "panel"], ["Marco", "panel"], ["MarcoTranslucido", "panel"], ["CajaDialogo", "panel"],
+		["BarraSuperior", "panel"], ["FichaPalabra", "normal"], ["FichaPalabra", "hover"], ["LineEdit", "normal"],
+		["ProgressBar", "background"], ["ProgressBar", "fill"], ["PopupMenu", "panel"], ["Window", "embedded_border"],
+		["AcceptDialog", "panel"], ["HSlider", "slider"], ["VScrollBar", "grabber"],
+	]
+	var sin_textura: PackedStringArray = []
+	for par in estilos:
+		var estilo := tema.get_stylebox(par[1], par[0])
+		if not (estilo is StyleBoxTexture and estilo.texture and estilo.texture.resource_path.begins_with(Arte.CARPETA)):
+			sin_textura.append("%s/%s" % par)
+	_comprobar(sin_textura.is_empty(), "botones, paneles y menús usan texturas de art/ %s" % [sin_textura])
+	var planos := 0
+	for tipo in tema.get_stylebox_type_list():
+		for nombre in tema.get_stylebox_list(tipo):
+			if tema.get_stylebox(nombre, tipo) is StyleBoxFlat:
+				planos += 1
+	_comprobar(planos == 0, "el tema ya no tiene estilos planos dibujados por código")
+	var icono := tema.get_icon("checked", "CheckButton")
+	_comprobar(icono != null and icono.resource_path.begins_with(Arte.CARPETA), "los interruptores usan imágenes de art/")
+
+	# Fondos y paisajes viven en art/fondos/.
+	var rutas_malas: PackedStringArray = []
+	for id in Contenido.fondos:
+		var ruta := str(Contenido.fondos[id].get("imagen", ""))
+		if not ruta.begins_with(Arte.CARPETA + "fondos/") or not ResourceLoader.exists(ruta):
+			rutas_malas.append(id)
+	for id in Contenido.paisajes:
+		var ruta := str(Contenido.paisajes[id].get("imagen", ""))
+		if not ruta.begins_with(Arte.CARPETA + "fondos/paisajes/") or not ResourceLoader.exists(ruta):
+			rutas_malas.append(id)
+	_comprobar(rutas_malas.is_empty(), "cada fondo y paisaje tiene su PNG en art/fondos/ %s" % [rutas_malas])
+	var escenario = (load("res://escenas/comunes/escenario.tscn") as PackedScene).instantiate()
+	add_child(escenario)
+	escenario.mostrar("tren_interior", "cascais", true)
+	await get_tree().process_frame
+	var composicion: Node = escenario.get_child(0)
+	_comprobar(not escenario.es_provisional and composicion.has_node("Paisaje") and composicion.has_node("Fondo"),
+		"el tren se compone con las imágenes de art/: paisaje detrás y vagón delante")
+	escenario.queue_free()
+
+	# Ayudante Arte.
+	_comprobar(Arte.textura("res://art/no_existe.png") == null, "una imagen que falta devuelve null sin romper nada")
+	_comprobar(Arte.caja(Arte.FICHA, 12) is StyleBoxTexture, "las fichas de los minijuegos usan art/minijuegos/ficha.png")
+	_comprobar(Arte.retrato("carlos", "sonrisa") == Arte.retrato("carlos"), "sin PNG de la expresión se usa el retrato general")
+	_comprobar(Arte.retrato("narrador") == null, "el narrador no tiene retrato")
+
+	# Retratos en el diálogo.
+	var reproductor = (load("res://escenas/juego/reproductor_dialogo.tscn") as PackedScene).instantiate()
+	add_child(reproductor)
+	await get_tree().process_frame
+	var imagen: TextureRect = reproductor.get_node("%ImagenRetrato")
+	reproductor._mostrar_personaje("carlos", "sonrisa")
+	_comprobar(imagen.visible and imagen.texture == Arte.retrato("carlos") and not reproductor.get_node("%ColorRetrato").visible,
+		"el diálogo muestra el retrato de art/retratos/")
+	Contenido.personajes["prueba_sin_retrato"] = {"nombre": "Prueba", "color": "#123456"}
+	reproductor._mostrar_personaje("prueba_sin_retrato", "")
+	_comprobar(not imagen.visible and reproductor.get_node("%ColorRetrato").visible,
+		"sin PNG el retrato vuelve al recuadro de color con la inicial")
+	Contenido.personajes.erase("prueba_sin_retrato")
+	reproductor.queue_free()
+
+	# Mapa: paradas y vía con imágenes.
+	var mapa = (load("res://escenas/juego/mapa.tscn") as PackedScene).instantiate()
+	add_child(mapa)
+	await get_tree().process_frame
+	mapa.abrir()
+	await get_tree().process_frame
+	var paradas := mapa.find_children("Parada", "TextureRect", true, false)
+	var vias := mapa.find_children("Via", "TextureRect", true, false)
+	var sin_imagen := paradas.filter(func(parada): return parada.texture == null)
+	_comprobar(paradas.size() == Contenido.estaciones.size() and sin_imagen.is_empty() and vias.size() == paradas.size() - 1,
+		"el mapa dibuja paradas y vía con imágenes de art/interfaz/mapa/")
+	mapa.queue_free()
 	await get_tree().process_frame
 
 

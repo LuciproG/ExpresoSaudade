@@ -124,16 +124,45 @@ func _ancho_texto(texto: String) -> float:
 	return _fuente.get_string_size(texto, HORIZONTAL_ALIGNMENT_LEFT, -1, _tamano_fuente).x
 
 
-## Dibuja una ficha de palabra (rectángulo redondeado con texto centrado).
-func _dibujar_ficha(rect: Rect2, texto: String, color := COLOR_FICHA, borde := Color(0, 0, 0, 0)) -> void:
-	var caja := StyleBoxFlat.new()
-	caja.bg_color = color
-	caja.set_corner_radius_all(8)
+## Dibuja una ficha de palabra con el texto centrado. Usa art/minijuegos/ficha.png y, si
+## lleva «borde», art/minijuegos/ficha_borde.png teñido de ese color. «atenuada» la oscurece
+## (por ejemplo, las piezas ya apiladas).
+func _dibujar_ficha(rect: Rect2, texto: String, atenuada := false, borde := Color(0, 0, 0, 0)) -> void:
+	var tono := Color(0.75, 0.75, 0.75) if atenuada else Color.WHITE
+	var caja: StyleBox = Arte.caja(Arte.FICHA, 12)
+	if caja:
+		_dibujar_caja_tenida(caja, rect, tono)
+	else:
+		var plana := StyleBoxFlat.new()
+		plana.bg_color = COLOR_FICHA * tono
+		plana.set_corner_radius_all(8)
+		draw_style_box(plana, rect)
 	if borde.a > 0.0:
-		caja.border_color = borde
-		caja.set_border_width_all(3)
-	draw_style_box(caja, rect)
+		var marco: StyleBox = Arte.caja(Arte.FICHA_BORDE, 12)
+		if marco:
+			_dibujar_caja_tenida(marco, rect, borde)
+		else:
+			draw_rect(rect, borde, false, 3.0)
 	_dibujar_texto_centrado(rect, texto, COLOR_FICHA_TEXTO)
+
+
+## Dibuja una caja de art/ multiplicando sus colores por «tono».
+func _dibujar_caja_tenida(caja: StyleBox, rect: Rect2, tono: Color) -> void:
+	if tono == Color.WHITE:
+		draw_style_box(caja, rect)
+		return
+	var tenida := caja.duplicate() as StyleBoxTexture
+	tenida.modulate_color = tono
+	draw_style_box(tenida, rect)
+
+
+## Dibuja una imagen de art/ en un rectángulo; si falta, un rectángulo del color dado.
+func _dibujar_imagen(ruta: String, rect: Rect2, tono := Color.WHITE, color_si_falta := COLOR_JUGADOR) -> void:
+	var imagen := Arte.textura(ruta)
+	if imagen:
+		draw_texture_rect(imagen, rect, false, tono)
+	else:
+		draw_rect(rect, color_si_falta * tono)
 
 
 func _dibujar_texto_centrado(rect: Rect2, texto: String, color: Color) -> void:

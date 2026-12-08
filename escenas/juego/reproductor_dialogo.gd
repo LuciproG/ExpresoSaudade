@@ -24,6 +24,7 @@ var _tween_texto: Tween
 @onready var _mensaje_vacio: Label = %MensajeVacio
 @onready var _retrato: Control = %Retrato
 @onready var _color_retrato: ColorRect = %ColorRetrato
+@onready var _imagen_retrato: TextureRect = %ImagenRetrato
 @onready var _inicial: Label = %Inicial
 @onready var _nombre_retrato: Label = %NombreRetrato
 @onready var _expresion: Label = %Expresion
@@ -188,6 +189,12 @@ func _mostrar_personaje(id_personaje: String, id_expresion: String) -> void:
 		_retrato.hide()
 		return
 	_retrato.show()
+	# Retrato de art/retratos/ (<personaje>_<expresión>.png o <personaje>.png). Si no hay
+	# PNG, se muestra un recuadro del «color» del personaje con su inicial.
+	var imagen := Arte.retrato(id_personaje, id_expresion)
+	_imagen_retrato.texture = imagen
+	_imagen_retrato.visible = imagen != null
+	_color_retrato.visible = imagen == null
 	_color_retrato.color = Color.from_string(str(personaje.get("color", "#2e86ab")), Color(0.18, 0.52, 0.67))
 	_inicial.text = nombre.substr(0, 1) if nombre != "" else "?"
 	_nombre_retrato.text = nombre

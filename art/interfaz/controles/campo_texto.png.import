@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvl3faoyc51xl"
-path="res://.godot/imported/interruptor_encendido.svg-d3432d1660b7258c8b305e61ae8d21d0.ctex"
+uid="uid://cpxl7akfs4ewc"
+path="res://.godot/imported/campo_texto.png-966142af7a6b8f0102d1b82be2fb9c1d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://recursos/interruptor_encendido.svg"
-dest_files=["res://.godot/imported/interruptor_encendido.svg-d3432d1660b7258c8b305e61ae8d21d0.ctex"]
+source_file="res://art/interfaz/controles/campo_texto.png"
+dest_files=["res://.godot/imported/campo_texto.png-966142af7a6b8f0102d1b82be2fb9c1d.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

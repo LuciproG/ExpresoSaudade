@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dleylioqqkqx6"
-path="res://.godot/imported/interruptor_apagado.svg-884ae489e674c7e6e7ed3bfc49afe2cf.ctex"
+uid="uid://dpdyui5uukwj2"
+path="res://.godot/imported/boton_pulsado.png-c63682890db64ad95da40cd435e49cee.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://recursos/interruptor_apagado.svg"
-dest_files=["res://.godot/imported/interruptor_apagado.svg-884ae489e674c7e6e7ed3bfc49afe2cf.ctex"]
+source_file="res://art/interfaz/botones/boton_pulsado.png"
+dest_files=["res://.godot/imported/boton_pulsado.png-c63682890db64ad95da40cd435e49cee.ctex"]
 
 [params]
 
@@ -38,6 +38,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

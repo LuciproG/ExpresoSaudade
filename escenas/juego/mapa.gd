@@ -5,9 +5,6 @@ extends PanelSuperpuesto
 signal estacion_elegida(id_estacion: String)
 
 const ANCHO_RIEL := 32
-const COLOR_ACTIVO := Color(0.949, 0.761, 0.188)
-const COLOR_INACTIVO := Color(0.4, 0.46, 0.55)
-const COLOR_VIA := Color(0.55, 0.6, 0.68)
 
 @onready var _linea: VBoxContainer = %Linea
 @onready var _explicacion: Label = %Explicacion
@@ -62,15 +59,18 @@ func _crear_tarjeta(estacion: Dictionary, en_curso: String) -> Control:
 
 	var riel := CenterContainer.new()
 	riel.custom_minimum_size = Vector2(ANCHO_RIEL, 0)
-	var punto := Panel.new()
-	punto.custom_minimum_size = Vector2(20, 20)
-	var estilo := StyleBoxFlat.new()
-	estilo.bg_color = COLOR_ACTIVO if tiene_contenido else COLOR_INACTIVO
-	estilo.set_corner_radius_all(10)
+	# Punto de la parada: imágenes de art/interfaz/mapa/.
+	var punto := TextureRect.new()
+	punto.name = "Parada"
+	punto.custom_minimum_size = Vector2(24, 24)
+	punto.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	punto.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	if id_estacion == en_curso:
-		estilo.border_color = Color.WHITE
-		estilo.set_border_width_all(3)
-	punto.add_theme_stylebox_override("panel", estilo)
+		punto.texture = Arte.textura(Arte.PARADA_ACTUAL)
+	elif tiene_contenido:
+		punto.texture = Arte.textura(Arte.PARADA_DISPONIBLE)
+	else:
+		punto.texture = Arte.textura(Arte.PARADA_SIN_CONTENIDO)
 	riel.add_child(punto)
 	fila.add_child(riel)
 
@@ -137,9 +137,12 @@ func _crear_tramo() -> Control:
 	var fila := HBoxContainer.new()
 	var riel := CenterContainer.new()
 	riel.custom_minimum_size = Vector2(ANCHO_RIEL, 0)
-	var via := ColorRect.new()
+	var via := TextureRect.new()
+	via.name = "Via"
 	via.custom_minimum_size = Vector2(4, 18)
-	via.color = COLOR_VIA
+	via.texture = Arte.textura(Arte.VIA)
+	via.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	via.stretch_mode = TextureRect.STRETCH_TILE
 	riel.add_child(via)
 	fila.add_child(riel)
 	return fila

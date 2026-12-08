@@ -184,11 +184,10 @@ func _draw() -> void:
 	# Bandeja del conductor.
 	var tope := size.y - ALTO_BANDEJA - 8.0
 	var bandeja := Rect2(_bandeja_x - ANCHO_BANDEJA / 2.0, tope, ANCHO_BANDEJA, ALTO_BANDEJA)
-	var color_bandeja := COLOR_ERROR if _destello_error > 0.0 else COLOR_JUGADOR
-	draw_rect(bandeja, color_bandeja)
-	draw_rect(Rect2(bandeja.position.x - 6.0, tope - 10.0, 6.0, ALTO_BANDEJA + 10.0), color_bandeja)
-	draw_rect(Rect2(bandeja.end.x, tope - 10.0, 6.0, ALTO_BANDEJA + 10.0), color_bandeja)
+	# art/minijuegos/bandeja.png incluye las paredes laterales (6 px a cada lado, 10 px más altas).
+	var tono := Color(1, 0.45, 0.4) if _destello_error > 0.0 else Color.WHITE
+	_dibujar_imagen(Arte.BANDEJA, bandeja.grow_individual(6.0, 10.0, 6.0, 0.0), tono)
 	for palabra in _cayendo:
 		var rect := Rect2(palabra["pos"], Vector2(palabra["ancho"], alto))
 		var borde := COLOR_RESALTE if _resaltar and palabra["indice"] == _siguiente else Color(0, 0, 0, 0)
-		_dibujar_ficha(rect, palabra["texto"], COLOR_FICHA, borde)
+		_dibujar_ficha(rect, palabra["texto"], false, borde)

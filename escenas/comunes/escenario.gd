@@ -11,8 +11,8 @@ extends Control
 
 const FondoProvisional := preload("res://escenas/comunes/fondo_provisional.gd")
 const DURACION_FUNDIDO := 0.6
-const CARPETA_FONDOS := "res://recursos/fondos/"
-const CARPETA_PAISAJES := "res://recursos/fondos/paisajes/"
+const CARPETA_FONDOS := "res://art/fondos/"
+const CARPETA_PAISAJES := "res://art/fondos/paisajes/"
 
 ## Fondo y paisaje que se muestran al abrir la escena (vacío = los de por defecto en fondos.json).
 @export var fondo_inicial := ""
@@ -64,7 +64,7 @@ func mostrar(nuevo_fondo: String, nuevo_paisaje := "", instantaneo := false) -> 
 	_fundido.tween_callback(anterior.queue_free)
 
 
-## Ruta del PNG de un fondo: la de «imagen» en fondos.json o, si falta, recursos/fondos/<id>.png.
+## Ruta del PNG de un fondo: la de «imagen» en fondos.json o, si falta, art/fondos/<id>.png.
 func ruta_imagen_fondo(id: String) -> String:
 	return str(Contenido.obtener_fondo(id).get("imagen", CARPETA_FONDOS + id + ".png"))
 

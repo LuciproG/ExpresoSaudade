@@ -1,255 +1,225 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" load_steps=42 format=3]
 
-[ext_resource type="Texture2D" path="res://recursos/interruptor_encendido.svg" id="1_encendido"]
-[ext_resource type="Texture2D" path="res://recursos/interruptor_apagado.svg" id="2_apagado"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/boton_normal.png" id="1_boton_normal"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/boton_encima.png" id="2_boton_encima"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/boton_pulsado.png" id="3_boton_pulsado"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/boton_desactivado.png" id="4_boton_desactivado"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/boton_foco.png" id="5_boton_foco"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/ficha_palabra_normal.png" id="6_ficha_normal"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/ficha_palabra_encima.png" id="7_ficha_encima"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/interruptor_encendido.png" id="8_interruptor_encendido"]
+[ext_resource type="Texture2D" path="res://art/interfaz/botones/interruptor_apagado.png" id="9_interruptor_apagado"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/panel.png" id="10_panel"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/marco.png" id="11_marco"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/marco_translucido.png" id="12_marco_translucido"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/caja_dialogo.png" id="13_caja_dialogo"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/barra_superior.png" id="14_barra_superior"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/ventana.png" id="15_ventana"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/menu_desplegable.png" id="16_menu_desplegable"]
+[ext_resource type="Texture2D" path="res://art/interfaz/paneles/fondo_aviso.png" id="17_fondo_aviso"]
+[ext_resource type="Texture2D" path="res://art/interfaz/controles/campo_texto.png" id="18_campo_texto"]
+[ext_resource type="Texture2D" path="res://art/interfaz/controles/barra_fondo.png" id="19_barra_fondo"]
+[ext_resource type="Texture2D" path="res://art/interfaz/controles/barra_relleno.png" id="20_barra_relleno"]
+[ext_resource type="Texture2D" path="res://art/interfaz/controles/deslizador_agarre.png" id="21_agarre"]
+[ext_resource type="Texture2D" path="res://art/interfaz/controles/deslizador_agarre_encima.png" id="22_agarre_encima"]
 
-[sub_resource type="StyleBoxFlat" id="boton_normal"]
+[sub_resource type="StyleBoxTexture" id="boton_normal"]
 content_margin_left = 18.0
 content_margin_top = 8.0
 content_margin_right = 18.0
 content_margin_bottom = 8.0
-bg_color = Color(0.141, 0.204, 0.302, 1)
-border_width_bottom = 3
-border_color = Color(0.949, 0.761, 0.188, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+texture = ExtResource("1_boton_normal")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="boton_encima"]
+[sub_resource type="StyleBoxTexture" id="boton_encima"]
 content_margin_left = 18.0
 content_margin_top = 8.0
 content_margin_right = 18.0
 content_margin_bottom = 8.0
-bg_color = Color(0.2, 0.29, 0.42, 1)
-border_width_bottom = 3
-border_color = Color(1, 0.84, 0.35, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+texture = ExtResource("2_boton_encima")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="boton_pulsado"]
+[sub_resource type="StyleBoxTexture" id="boton_pulsado"]
 content_margin_left = 18.0
 content_margin_top = 9.0
 content_margin_right = 18.0
 content_margin_bottom = 7.0
-bg_color = Color(0.1, 0.15, 0.23, 1)
-border_width_top = 3
-border_color = Color(0.949, 0.761, 0.188, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+texture = ExtResource("3_boton_pulsado")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="boton_desactivado"]
+[sub_resource type="StyleBoxTexture" id="boton_desactivado"]
 content_margin_left = 18.0
 content_margin_top = 8.0
 content_margin_right = 18.0
 content_margin_bottom = 8.0
-bg_color = Color(0.11, 0.15, 0.21, 1)
-border_width_bottom = 3
-border_color = Color(0.25, 0.3, 0.38, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+texture = ExtResource("4_boton_desactivado")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="foco"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.9, 0.55, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxTexture" id="foco"]
+texture = ExtResource("5_boton_foco")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxFlat" id="panel"]
+[sub_resource type="StyleBoxTexture" id="panel"]
 content_margin_left = 28.0
 content_margin_top = 22.0
 content_margin_right = 28.0
 content_margin_bottom = 22.0
-bg_color = Color(0.075, 0.105, 0.16, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.949, 0.761, 0.188, 0.7)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+texture = ExtResource("10_panel")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
 
-[sub_resource type="StyleBoxFlat" id="marco"]
+[sub_resource type="StyleBoxTexture" id="marco"]
 content_margin_left = 12.0
 content_margin_top = 10.0
 content_margin_right = 12.0
 content_margin_bottom = 10.0
-bg_color = Color(0.13, 0.17, 0.25, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.4, 0.47, 0.58, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+texture = ExtResource("11_marco")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
 
-[sub_resource type="StyleBoxFlat" id="ficha"]
+[sub_resource type="StyleBoxTexture" id="ficha"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(0.96, 0.92, 0.8, 1)
-border_width_bottom = 3
-border_color = Color(0.75, 0.6, 0.3, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+texture = ExtResource("6_ficha_normal")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="ficha_encima"]
+[sub_resource type="StyleBoxTexture" id="ficha_encima"]
 content_margin_left = 14.0
 content_margin_top = 6.0
 content_margin_right = 14.0
 content_margin_bottom = 6.0
-bg_color = Color(1, 0.97, 0.86, 1)
-border_width_bottom = 3
-border_color = Color(0.949, 0.761, 0.188, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+texture = ExtResource("7_ficha_encima")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="barra"]
+[sub_resource type="StyleBoxTexture" id="barra"]
 content_margin_left = 16.0
 content_margin_top = 6.0
 content_margin_right = 16.0
 content_margin_bottom = 6.0
-bg_color = Color(0.06, 0.085, 0.13, 0.92)
-border_width_bottom = 2
-border_color = Color(0.949, 0.761, 0.188, 0.6)
+texture = ExtResource("14_barra_superior")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="campo"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+texture = ExtResource("18_campo_texto")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="barra_fondo"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("19_barra_fondo")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="barra_relleno"]
+texture = ExtResource("20_barra_relleno")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="panel_dialogo"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("17_fondo_aviso")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="ventana"]
+texture = ExtResource("15_ventana")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+expand_margin_left = 8.0
+expand_margin_top = 38.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="menu_desplegable"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+texture = ExtResource("16_menu_desplegable")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="caja_dialogo"]
+content_margin_left = 28.0
+content_margin_top = 18.0
+content_margin_right = 28.0
+content_margin_bottom = 16.0
+texture = ExtResource("13_caja_dialogo")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="marco_translucido"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("12_marco_translucido")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="vacio"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
 content_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxFlat" id="campo"]
-content_margin_left = 12.0
-content_margin_top = 6.0
-content_margin_right = 12.0
-content_margin_bottom = 6.0
-bg_color = Color(0.1, 0.14, 0.2, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.45, 0.52, 0.62, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="barra_fondo"]
-content_margin_top = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.14, 0.2, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.3, 0.36, 0.45, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="barra_relleno"]
-bg_color = Color(0.949, 0.761, 0.188, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="panel_dialogo"]
-content_margin_left = 20.0
-content_margin_top = 14.0
-content_margin_right = 20.0
-content_margin_bottom = 14.0
-bg_color = Color(0.075, 0.105, 0.16, 1)
-
-[sub_resource type="StyleBoxFlat" id="ventana"]
-bg_color = Color(0.075, 0.105, 0.16, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.949, 0.761, 0.188, 0.8)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 8.0
-expand_margin_top = 38.0
-expand_margin_right = 8.0
-expand_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="menu_desplegable"]
-content_margin_left = 8.0
-content_margin_top = 8.0
-content_margin_right = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.1, 0.14, 0.2, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.949, 0.761, 0.188, 0.6)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-
-[sub_resource type="StyleBoxFlat" id="caja_dialogo"]
-content_margin_left = 28.0
-content_margin_top = 18.0
-content_margin_right = 28.0
-content_margin_bottom = 16.0
-bg_color = Color(0.04, 0.06, 0.1, 0.72)
-border_width_top = 2
-border_color = Color(0.949, 0.761, 0.188, 0.55)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0, 0, 0, 0.25)
-shadow_size = 12
-
-[sub_resource type="StyleBoxFlat" id="marco_translucido"]
-content_margin_left = 14.0
-content_margin_top = 12.0
-content_margin_right = 14.0
-content_margin_bottom = 12.0
-bg_color = Color(0.05, 0.075, 0.12, 0.8)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.949, 0.761, 0.188, 0.45)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [resource]
 default_font_size = 20
@@ -326,7 +296,10 @@ PopupMenu/styles/panel = SubResource("menu_desplegable")
 PopupMenu/styles/hover = SubResource("boton_encima")
 PopupMenu/colors/font_color = Color(0.95, 0.93, 0.88, 1)
 PopupMenu/colors/font_hover_color = Color(1, 0.86, 0.4, 1)
-CheckButton/icons/checked = ExtResource("1_encendido")
-CheckButton/icons/unchecked = ExtResource("2_apagado")
-CheckButton/icons/checked_disabled = ExtResource("1_encendido")
-CheckButton/icons/unchecked_disabled = ExtResource("2_apagado")
+CheckButton/icons/checked = ExtResource("8_interruptor_encendido")
+CheckButton/icons/unchecked = ExtResource("9_interruptor_apagado")
+CheckButton/icons/checked_disabled = ExtResource("8_interruptor_encendido")
+CheckButton/icons/unchecked_disabled = ExtResource("9_interruptor_apagado")
+HSlider/icons/grabber = ExtResource("21_agarre")
+HSlider/icons/grabber_highlight = ExtResource("22_agarre_encima")
+HSlider/icons/grabber_disabled = ExtResource("21_agarre")

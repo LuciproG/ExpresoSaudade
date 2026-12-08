@@ -76,8 +76,9 @@ contenido/               Todo el texto del juego, editable sin tocar código
   recuerdos.json         Recuerdos desbloqueables
   fondos.json            Fondos a pantalla completa y paisajes de cada parada
   capitulos/             Un archivo JSON por parada con contenido
-recursos/tema.tres       Tema visual (colores, botones, tamaños de letra)
-recursos/fondos/         Imágenes PNG de fondos y paisajes (ver LEEME.txt)
+recursos/tema.tres       Tema visual (colores, tamaños de letra y qué imagen de art/ usa cada control)
+art/                     TODO el arte reemplazable: fondos, botones, paneles, retratos, minijuegos (ver art/LEEME.txt)
+nucleo/arte.gd           Arte: rutas de art/ para lo que se dibuja desde código (mapa, minijuegos, retratos)
 pruebas/                 Prueba de humo automática
 ```
 
@@ -142,6 +143,14 @@ Cada nodo tiene un `tipo`:
 
 **Pautas de lenguaje** (del documento de diseño): las opciones pueden ser todas correctas y diferir en registro (educado, seco, de confianza). Una expresión informal correcta, como «E aí, beleza?», no se trata como error: el personaje reacciona según el contexto y se explica el matiz.
 
+### Arte propio (carpeta `art/`)
+
+Todo el arte del juego está en `art/`, con imágenes provisionales y nombres claros: fondos y paisajes, botones (normal, encima, pulsado, desactivado, foco), paneles, caja de diálogo, barras, interruptores, mapa, retratos y piezas de los minijuegos. Para usar arte propio, reemplaza el PNG por otro con el mismo nombre: no hay que tocar código. `art/LEEME.txt` lista cada archivo con su tamaño, su margen y para qué sirve.
+
+- Botones, paneles y menús usan cajas estirables (`StyleBoxTexture`) definidas en `recursos/tema.tres`: las esquinas no se deforman y el centro se estira.
+- Los retratos se buscan como `art/retratos/<personaje>.png` y, para una expresión, `<personaje>_<expresión>.png`.
+- Lo que se dibuja desde código (mapa, minijuegos, retratos) obtiene sus imágenes con `Arte` (`nucleo/arte.gd`). Si falta un PNG, se dibuja un sustituto sencillo en lugar de fallar.
+
 ### Fondos a pantalla completa
 
 El fondo ocupa toda la pantalla, como en una novela visual, y la caja de diálogo es semitransparente para que se vea detrás. Se compone por capas (`escenas/comunes/escenario.tscn`):
@@ -149,7 +158,7 @@ El fondo ocupa toda la pantalla, como en una novela visual, y la caja de diálog
 1. **Paisaje**: lo que se ve por los vitrales del tren. Cambia según la parada.
 2. **Fondo**: la imagen principal. El interior del tren (`tren_interior`) tiene `"vitrales": true`, así que su PNG debe tener los vitrales transparentes para dejar ver el paisaje. Un fondo sin vitrales tapa toda la pantalla.
 
-Los fondos y paisajes se registran en `contenido/fondos.json`, cada uno con la ruta de su `imagen`. Mientras el PNG no exista, se dibuja un marcador provisional con los colores, `ventanas` y `franjas` del JSON. Al copiar el PNG en `recursos/fondos/` (los paisajes en `recursos/fondos/paisajes/`), el juego lo usa sin tocar código. Tamaño recomendado: 1920×1080. Detalles en `recursos/fondos/LEEME.txt`.
+Los fondos y paisajes se registran en `contenido/fondos.json`, cada uno con la ruta de su `imagen`. Mientras el PNG no exista, se dibuja un marcador provisional con los colores, `ventanas` y `franjas` del JSON. Los PNG están en `art/fondos/` (los paisajes en `art/fondos/paisajes/`); al reemplazarlos, el juego usa el nuevo sin tocar código. Tamaño recomendado: 1920×1080. Detalles en `art/LEEME.txt`.
 
 En un capítulo:
 

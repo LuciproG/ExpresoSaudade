@@ -1,0 +1,146 @@
+ARTE DEL JUEGO (art/)
+=====================
+
+Aquí está TODO el arte del juego. Lo que hay ahora son imágenes PROVISIONALES: para
+poner tu propio arte, reemplaza el PNG por otro con el MISMO NOMBRE y en la MISMA
+CARPETA. No hay que tocar código. Abre el proyecto en el editor de Godot para que
+importe las imágenes nuevas (lo hace solo al enfocar la ventana).
+
+Consejos generales
+------------------
+- Formato: PNG con transparencia (canal alfa) cuando haga falta.
+- El juego se diseña a 1280 x 720 y se escala a la pantalla. Las imágenes de la
+  interfaz se dibujan a ese tamaño base: un botón de 48 x 40 px se ve igual de grueso
+  que el provisional. Los fondos y retratos van en alta resolución.
+- Puedes cambiar el tamaño de cualquier imagen, pero en las CAJAS ESTIRABLES respeta
+  el «margen» indicado (o ajústalo en recursos/tema.tres, ver abajo).
+
+Cajas estirables (nueve partes)
+-------------------------------
+Los botones, paneles y barras son «cajas estirables»: la imagen se corta en 9 partes.
+Las 4 esquinas (de «margen» px) se dibujan tal cual; los lados y el centro se estiran
+para llenar el tamaño del botón o panel. Así un solo PNG pequeño sirve para botones
+de cualquier ancho. Dibuja los bordes y esquinas redondeadas dentro del margen y deja
+el centro liso (o con una textura que soporte estirarse).
+
+Si tu arte necesita otro margen: abre recursos/tema.tres en Godot, busca el estilo
+(por ejemplo «boton_normal») y cambia «Texture Margin». «Content Margin» es el espacio
+entre el borde y el texto.
+
+
+1. INTERFAZ · BOTONES  (art/interfaz/botones/)
+----------------------------------------------
+Archivo                      Tamaño    Margen  Para qué sirve
+boton_normal.png             48 x 40   10      Botón en reposo (todos los botones del juego).
+boton_encima.png             48 x 40   10      Botón con el ratón encima. También el resalte
+                                               de las opciones de los menús desplegables.
+boton_pulsado.png            48 x 40   10      Botón mientras se pulsa (o activado, como
+                                               «Detalles» del mapa).
+boton_desactivado.png        48 x 40   10      Botón que no se puede usar («Próximamente»).
+boton_foco.png               48 x 40   10      Marco que se dibuja ENCIMA del botón elegido con
+                                               teclado o mando. Centro transparente. Sobresale
+                                               2 px por cada lado.
+ficha_palabra_normal.png     48 x 40   10      Fichas de palabras del minijuego de ordenar frases.
+ficha_palabra_encima.png     48 x 40   10      Ficha con el ratón encima o pulsada.
+interruptor_encendido.png    52 x 28   -       Interruptor activado (Ajustes). Imagen fija.
+interruptor_apagado.png      52 x 28   -       Interruptor desactivado (Ajustes). Imagen fija.
+
+2. INTERFAZ · PANELES Y MENÚS  (art/interfaz/paneles/)
+------------------------------------------------------
+Archivo                      Tamaño    Margen  Para qué sirve
+panel.png                    64 x 64   16      Ventanas de menú: pausa, ajustes, partidas, mapa,
+                                               cuaderno, vínculos, historial, cómo jugar, créditos.
+marco.png                    48 x 48   12      Recuadros dentro de los paneles y el marco del retrato.
+marco_translucido.png        48 x 48   12      Panel de opciones al elegir respuesta (se ve el fondo
+                                               detrás: usa semitransparencia).
+caja_dialogo.png             64 x 64   16      Caja de diálogo de abajo. Semitransparente (unos
+                                               72 % de opacidad) para que se vea el fondo.
+barra_superior.png           32 x 32   2/4     Barra superior del juego (botones de mapa, cuaderno,
+                                               historial...). Margen 2 arriba y lados, 4 abajo.
+ventana.png                  64 x 64   16      Ventanas emergentes de confirmación («¿Seguro que...?»).
+                                               Incluye la franja del título: sobresale 38 px arriba.
+menu_desplegable.png         32 x 32   8       Lista que se abre en los desplegables (Ajustes).
+fondo_aviso.png              16 x 16   4       Fondo del contenido de las ventanas de aviso.
+
+3. INTERFAZ · CONTROLES  (art/interfaz/controles/)
+--------------------------------------------------
+Archivo                      Tamaño    Margen  Para qué sirve
+campo_texto.png              32 x 32   8       Campos donde se escribe texto.
+barra_fondo.png              12 x 12   5       Fondo de barras de progreso, deslizadores de
+                                               volumen y barras de desplazamiento.
+barra_relleno.png            12 x 12   5       Parte llena de esas barras y el «agarre» de las
+                                               barras de desplazamiento.
+deslizador_agarre.png        22 x 22   -       Botón redondo que se arrastra en los deslizadores.
+deslizador_agarre_encima.png 22 x 22   -       El mismo, con el ratón encima.
+
+4. INTERFAZ · MAPA  (art/interfaz/mapa/)
+----------------------------------------
+Archivo                      Tamaño    Para qué sirve
+parada_disponible.png        24 x 24   Punto de una parada con contenido.
+parada_sin_contenido.png     24 x 24   Punto de una parada que aún no tiene capítulo.
+parada_actual.png            24 x 24   Punto de la parada donde está el tren ahora.
+via.png                      4 x 18    Tramo de vía entre paradas. Se repite en mosaico.
+
+5. MINIJUEGOS  (art/minijuegos/)
+--------------------------------
+Archivo                      Tamaño    Para qué sirve
+ficha.png                    48 x 40   Caja estirable (margen 12) de las palabras y frases
+                                       que caen o se mueven en los minijuegos arcade. Las
+                                       piezas ya apiladas se ven un poco oscurecidas.
+ficha_borde.png              48 x 40   Contorno (margen 12) que se pinta encima de una ficha
+                                       para resaltarla. Dibújalo en BLANCO: el juego lo tiñe
+                                       de verde (pista) o dorado (pieza que cae).
+carril.png                   16 x 16   Columnas de «Encaja las frases» (margen 6). Dibújalo
+                                       en BLANCO: el juego lo tiñe y le baja la opacidad.
+cabecera_carril.png          16 x 16   Cabecera con el nombre de cada columna (margen 6).
+bandeja.png                  182 x 28  Bandeja de «Atrapa las palabras», con las paredes
+                                       laterales (6 px de ancho y 10 px más altas). Al fallar
+                                       se tiñe de rojo un momento.
+lanzador.png                 56 x 40   Barca con caña de «Lanza el anzuelo». La caña debe
+                                       salir del centro de arriba: de ahí sale el sedal.
+anzuelo.png                  16 x 16   Anzuelo en la punta del sedal al disparar.
+
+6. RETRATOS  (art/retratos/)
+----------------------------
+Archivo                      Tamaño    Para qué sirve
+carlos.png                   600 x 800 Carlos, el azafato.
+carlos_video.png             600 x 800 Carlos en el vídeo del televisor del vagón.
+seu_raimundo.png             600 x 800 Seu Raimundo, el pescador.
+
+- El nombre del archivo es el id del personaje en contenido/personajes.json.
+- Proporción 3:4 (vertical). Se ajusta al recuadro sin deformarse. Fondo opaco o
+  transparente, como prefieras.
+- EXPRESIONES (opcional): añade <personaje>_<expresión>.png, por ejemplo
+  carlos_sonrisa.png o seu_raimundo_nostalgia.png. Si no existe, se usa el retrato
+  general. Las expresiones posibles están en contenido/personajes.json.
+- Si un personaje no tiene PNG, se muestra un recuadro de su «color» con su inicial.
+
+7. FONDOS A PANTALLA COMPLETA  (art/fondos/)
+-------------------------------------------
+Archivo                          Tamaño       Para qué sirve
+fondos/tren_interior.png         1920 x 1080  Interior del vagón. Los vitrales deben ser
+                                              TRANSPARENTES (canal alfa) para que se vea el
+                                              paisaje detrás. Vidrio tintado = semitransparencia.
+fondos/menu_principal.png        1920 x 1080  Fondo del menú principal (opaco).
+fondos/paisajes/en_la_via.png    1920 x 1080  Lo que se ve por los vitrales entre paradas.
+fondos/paisajes/cais_do_sodre.png 1920 x 1080 Paisaje de Cais do Sodré.
+fondos/paisajes/alfama.png       1920 x 1080  Paisaje de Alfama.
+fondos/paisajes/belem.png        1920 x 1080  Paisaje de Belém.
+fondos/paisajes/sintra.png       1920 x 1080  Paisaje de Sintra.
+fondos/paisajes/cascais.png      1920 x 1080  Paisaje de Cascais.
+
+- 1920 x 1080 (16:9). También sirve 2560 x 1440 para más detalle.
+- La imagen cubre toda la pantalla sin deformarse. En pantallas que no son 16:9 se
+  recorta un poco por los bordes: deja lo importante lejos de las orillas.
+- La caja de diálogo ocupa más o menos el 38 % inferior y la barra superior unos 50 px.
+- De los paisajes solo se ve lo que queda detrás de los vitrales del tren.
+- Para añadir fondos o paisajes nuevos, regístralos en contenido/fondos.json con su
+  «imagen» y úsalos en los capítulos con "fondo": "<id>" o "paisaje": "<id>". Si el PNG
+  todavía no existe, el juego dibuja un marcador provisional con los colores del JSON
+  (y, al probar desde el editor, una etiqueta abajo a la derecha que dice qué falta).
+
+Lo que NO está en art/
+----------------------
+- Colores de los textos y tamaños de letra: recursos/tema.tres.
+- El oscurecido que aparece detrás de los paneles abiertos: es un color en cada escena.
+- El icono del juego: icon.svg en la raíz del proyecto.

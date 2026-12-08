@@ -204,15 +204,15 @@ func _draw() -> void:
 			fondo = Color(COLOR_ERROR, 0.25)
 		elif i == _carril:
 			fondo = Color(1, 1, 1, 0.07)
-		draw_rect(Rect2(x + 3.0, 0.0, ancho - 6.0, size.y), fondo)
+		_dibujar_carril(Arte.CARRIL, Rect2(x + 3.0, 0.0, ancho - 6.0, size.y), fondo)
 		var cabecera := Rect2(x + 3.0, 0.0, ancho - 6.0, ALTO_CABECERA)
-		draw_rect(cabecera, Color(0, 0, 0, 0.35))
+		_dibujar_carril(Arte.CABECERA_CARRIL, cabecera, Color.WHITE, Color(0, 0, 0, 0.35))
 		_dibujar_texto_centrado(cabecera, str(categorias[i].get("titulo", "")), COLOR_JUGADOR)
 		var pila: Array = _pilas[i] if i < _pilas.size() else []
 		for j in pila.size():
 			var y := size.y - SEPARACION - (j + 1) * (alto + SEPARACION)
 			var rect := _rect_en_carril(i, str(pila[j].get("texto", "")), y)
-			_dibujar_ficha(rect, str(pila[j].get("texto", "")), COLOR_FICHA.darkened(0.25))
+			_dibujar_ficha(rect, str(pila[j].get("texto", "")), true)
 	var pieza := _pieza_actual()
 	if not pieza.is_empty() and not terminado:
 		var texto := str(pieza.get("texto", ""))
@@ -220,7 +220,16 @@ func _draw() -> void:
 		# Sombra que indica dónde caerá.
 		var sombra := _rect_en_carril(_carril, texto, _altura_suelo(_carril) - alto)
 		draw_rect(sombra, Color(1, 1, 1, 0.1))
-		_dibujar_ficha(rect, texto, COLOR_FICHA, COLOR_JUGADOR)
+		_dibujar_ficha(rect, texto, false, COLOR_JUGADOR)
+
+
+## Columna o cabecera: caja estirable de art/minijuegos teñida con «tono».
+func _dibujar_carril(ruta: String, rect: Rect2, tono: Color, color_si_falta := Color.WHITE) -> void:
+	var caja: StyleBox = Arte.caja(ruta, 6)
+	if caja:
+		_dibujar_caja_tenida(caja, rect, tono)
+	else:
+		draw_rect(rect, color_si_falta * tono)
 
 
 func _rect_en_carril(carril: int, texto: String, y: float) -> Rect2:

@@ -1,11 +1,11 @@
 {
-	"_nota": "Catálogo de fondos a pantalla completa. Cada fondo busca su imagen en «imagen»; si el PNG todavía no existe, se dibuja un marcador provisional con «color», «ventanas» y «franjas». Las coordenadas van de 0 a 1 (x, y, ancho, alto) sobre la pantalla. Ver recursos/fondos/LEEME.txt.",
+	"_nota": "Catálogo de fondos a pantalla completa. Cada fondo busca su imagen en «imagen»; si el PNG todavía no existe, se dibuja un marcador provisional con «color», «ventanas» y «franjas». Las coordenadas van de 0 a 1 (x, y, ancho, alto) sobre la pantalla. Ver art/LEEME.txt.",
 	"fondo_por_defecto": "tren_interior",
 	"paisaje_por_defecto": "en_la_via",
 	"fondos": {
 		"tren_interior": {
 			"nombre": "Interior del tren",
-			"imagen": "res://recursos/fondos/tren_interior.png",
+			"imagen": "res://art/fondos/tren_interior.png",
 			"vitrales": true,
 			"color": "#3b2a22",
 			"color_marco": "#c9a14a",
@@ -21,7 +21,7 @@
 		},
 		"menu_principal": {
 			"nombre": "Menú principal",
-			"imagen": "res://recursos/fondos/menu_principal.png",
+			"imagen": "res://art/fondos/menu_principal.png",
 			"color": "#101826",
 			"franjas": [
 				{"desde": 0.9, "hasta": 1.0, "color": "#132940"},
@@ -32,7 +32,7 @@
 	"paisajes": {
 		"en_la_via": {
 			"nombre": "En la vía",
-			"imagen": "res://recursos/fondos/paisajes/en_la_via.png",
+			"imagen": "res://art/fondos/paisajes/en_la_via.png",
 			"cielo": "#1c2a44",
 			"horizonte": "#4a5d7a",
 			"suelo": "#1d2a22",
@@ -41,7 +41,7 @@
 		},
 		"cais_do_sodre": {
 			"nombre": "Cais do Sodré",
-			"imagen": "res://recursos/fondos/paisajes/cais_do_sodre.png",
+			"imagen": "res://art/fondos/paisajes/cais_do_sodre.png",
 			"cielo": "#2b3f66",
 			"horizonte": "#e8a66b",
 			"suelo": "#173049",
@@ -50,7 +50,7 @@
 		},
 		"alfama": {
 			"nombre": "Alfama",
-			"imagen": "res://recursos/fondos/paisajes/alfama.png",
+			"imagen": "res://art/fondos/paisajes/alfama.png",
 			"cielo": "#3d5a8a",
 			"horizonte": "#f0c987",
 			"suelo": "#6b4a3a",
@@ -59,7 +59,7 @@
 		},
 		"belem": {
 			"nombre": "Belém",
-			"imagen": "res://recursos/fondos/paisajes/belem.png",
+			"imagen": "res://art/fondos/paisajes/belem.png",
 			"cielo": "#5b8cc4",
 			"horizonte": "#d9ecf5",
 			"suelo": "#2f5f7a",
@@ -68,7 +68,7 @@
 		},
 		"sintra": {
 			"nombre": "Sintra",
-			"imagen": "res://recursos/fondos/paisajes/sintra.png",
+			"imagen": "res://art/fondos/paisajes/sintra.png",
 			"cielo": "#4f6f86",
 			"horizonte": "#b9cfc4",
 			"suelo": "#2c4a30",
@@ -77,7 +77,7 @@
 		},
 		"cascais": {
 			"nombre": "Cascais",
-			"imagen": "res://recursos/fondos/paisajes/cascais.png",
+			"imagen": "res://art/fondos/paisajes/cascais.png",
 			"cielo": "#6fa8d6",
 			"horizonte": "#f6e3b4",
 			"suelo": "#2a6f8f",
