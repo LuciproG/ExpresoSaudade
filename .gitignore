@@ -41,3 +41,6 @@ capturas/
 /tmp/
 /auditoria_sprites/
 /graphify-out/
+
+# Acceso directo local para abrir el juego
+*.lnk
