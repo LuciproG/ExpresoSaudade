@@ -15,6 +15,11 @@ const PanelRanuras := preload("res://escenas/menus/panel_ranuras.gd")
 
 
 func _ready() -> void:
+	# Logotipo de art/interfaz/titulo/titulo.png; sin él, queda el título escrito.
+	var logotipo := Arte.textura(Arte.TITULO)
+	%ImagenTitulo.texture = logotipo
+	%ImagenTitulo.visible = logotipo != null
+	%Titulo.visible = logotipo == null
 	_boton_nuevo.pressed.connect(GestorEscenas.nuevo_viaje)
 	_boton_continuar.pressed.connect(_continuar)
 	_boton_cargar.pressed.connect(_panel_ranuras.abrir_en_modo.bind(PanelRanuras.Modo.CARGAR))

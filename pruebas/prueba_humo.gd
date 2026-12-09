@@ -592,6 +592,8 @@ func _probar_menu_cargar() -> void:
 	var boton := menu.get_node_or_null("%Cargar") as Button
 	_comprobar(boton != null and boton.text == "Cargar partida", "el menú principal tiene el botón «Cargar partida»")
 	_comprobar(boton != null and boton.disabled, "sin partidas guardadas, «Cargar partida» está desactivado")
+	_comprobar(menu.get_node("%ImagenTitulo").visible and not menu.get_node("%Titulo").visible,
+		"el menú muestra el logotipo de art/interfaz/titulo/ en lugar del título escrito")
 	menu.queue_free()
 	await get_tree().process_frame
 
@@ -637,7 +639,7 @@ const ARCHIVOS_ARTE := [
 	"interfaz/mapa/parada_actual.png", "interfaz/mapa/via.png",
 	"minijuegos/ficha.png", "minijuegos/ficha_borde.png", "minijuegos/carril.png",
 	"minijuegos/cabecera_carril.png", "minijuegos/bandeja.png", "minijuegos/lanzador.png",
-	"minijuegos/anzuelo.png",
+	"minijuegos/anzuelo.png", "interfaz/titulo/titulo.png",
 	"retratos/carlos.png", "retratos/carlos_video.png", "retratos/seu_raimundo.png",
 	"retratos/carlos_severo.png", "retratos/carlos_sonrisa.png", "retratos/carlos_sorpresa.png",
 	"retratos/seu_raimundo_sonrisa.png", "retratos/seu_raimundo_risa.png",

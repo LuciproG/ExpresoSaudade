@@ -31,7 +31,18 @@ grow_vertical = 2
 layout_mode = 2
 theme_override_constants/separation = 10
 
+[node name="ImagenTitulo" type="TextureRect" parent="Centro/Columna"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(480, 200)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="Titulo" type="Label" parent="Centro/Columna"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Titulo"
 text = "Expreso Saudade"
@@ -41,7 +52,7 @@ theme_override_font_sizes/font_size = 60
 [node name="Lema" type="Label" parent="Centro/Columna"]
 layout_mode = 2
 theme_type_variation = &"Traduccion"
-text = "Una novela visual para aprender portugués de Brasil a bordo de un tren en Lisboa"
+text = "Una novela visual para aprender portugués"
 horizontal_alignment = 1
 
 [node name="Espacio" type="Control" parent="Centro/Columna"]

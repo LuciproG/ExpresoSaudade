@@ -13,6 +13,9 @@ const PARADA_SIN_CONTENIDO := CARPETA + "interfaz/mapa/parada_sin_contenido.png"
 const PARADA_ACTUAL := CARPETA + "interfaz/mapa/parada_actual.png"
 const VIA := CARPETA + "interfaz/mapa/via.png"
 
+# Logotipo del título en el menú principal (si falta, se escribe el título con texto).
+const TITULO := CARPETA + "interfaz/titulo/titulo.png"
+
 # Minijuegos arcade
 const FICHA := CARPETA + "minijuegos/ficha.png"
 const FICHA_BORDE := CARPETA + "minijuegos/ficha_borde.png"

@@ -83,6 +83,13 @@ parada_sin_contenido.png     24 x 24   Punto de una parada que aún no tiene cap
 parada_actual.png            24 x 24   Punto de la parada donde está el tren ahora.
 via.png                      4 x 18    Tramo de vía entre paradas. Se repite en mosaico.
 
+4b. INTERFAZ · TÍTULO  (art/interfaz/titulo/)
+---------------------------------------------
+Archivo                      Tamaño      Para qué sirve
+titulo.png                   1942 x 809  Logotipo «Expreso Saudade» del menú principal, con
+                                         fondo transparente. Se muestra a 480 x 200 sin
+                                         deformarse. Si falta, se escribe el título con texto.
+
 5. MINIJUEGOS  (art/minijuegos/)
 --------------------------------
 Archivo                      Tamaño    Para qué sirve
