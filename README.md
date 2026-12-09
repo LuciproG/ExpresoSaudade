@@ -33,8 +33,9 @@ Termina con `RESULTADO: CORRECTO` (código 0) o con la lista de fallos (código 
 | Menú principal: Nuevo viaje, Continuar, Ajustes, Cómo jugar, Créditos y Salir | Hecho |
 | Menú de pausa (Esc): Reanudar, Guardar, Cargar, Ajustes y Volver al menú | Hecho |
 | Secuencia de Cais do Sodré: introducción de Carlos, anuncio de la estación, conversación con Seu Raimundo, tres decisiones con registro distinto (saludo, pasaje mojado, pesca), cuatro minijuegos, despedida que recuerda tus decisiones y tres cierres posibles | Hecho (guion **provisional**) |
+| Historia de Alice (noche del día 1 a día 4, rumbo a Alfama): género al presentarse y al describirse, la carta de su madre, adelanto del pretérito, reacciones según el vínculo y tres despedidas | Hecho (guion **provisional**, retratos provisionales) |
 | Minijuego de ordenar palabras, con arrastre o clic | Hecho |
-| Minijuegos arcade: atrapar palabras en orden, lanzar el anzuelo (estilo naves) y encajar frases en columnas (estilo bloques) | Hecho |
+| Minijuegos arcade: atrapar palabras en orden, lanzar el anzuelo (estilo naves), encajar frases en columnas (estilo bloques) y memoria (parejas de cartas) | Hecho |
 | Historial de diálogos (botón, tecla H o rueda hacia arriba): quién habló, narración, tus respuestas y traducciones; se guarda con la partida | Hecho |
 | Cuaderno del conductor con búsqueda | Hecho (sin audio) |
 | Vínculos con medidor y recuerdos desbloqueables | Hecho (base) |
@@ -67,7 +68,7 @@ escenas/
     reproductor_dialogo  Reproduce los capítulos (diálogos, elecciones, minijuegos...)
     minijuego_ordenar    Minijuego de armar frases; usa ficha_palabra.gd y zona_palabras.gd
     minijuegos/          Minijuegos arcade: marco común (minijuego_arcade) y un modo por tipo
-                         (modo_atrapar, modo_disparar, modo_clasificar), todos hijos de modo_arcade.gd
+                         (modo_atrapar, modo_disparar, modo_clasificar, modo_memoria), todos hijos de modo_arcade.gd
     mapa, cuaderno, vinculos
 contenido/               Todo el texto del juego, editable sin tocar código
   estaciones.json        Las cinco paradas del documento de diseño
@@ -117,6 +118,7 @@ Cada nodo tiene un `tipo`:
 | `atrapar` | `titulo`, `consigna`, `traduccion`, `objetivos`, `distractores` y los campos comunes de arcade | Las palabras caen y se atrapan en orden con una bandeja. |
 | `disparar` | `titulo`, `consigna`, `objetivos`, `distractores` y los campos comunes de arcade | Una formación de palabras baja; se lanza el anzuelo solo a las que cumplen la consigna. Máximo 12 palabras. |
 | `clasificar` | `titulo`, `consigna`, `categorias`, `piezas` y los campos comunes de arcade | Las frases caen como bloques y se guían hasta su columna. |
+| `memoria` | `titulo`, `consigna`, `parejas` y los campos comunes de arcade | Cartas boca abajo: se memorizan unos segundos y se juntan por parejas. |
 | `efecto` | `efectos`, `siguiente` | Aplica efectos sin mostrar nada. |
 | `condicion` | `si`, `entonces`, `sino` | Elige el camino según el estado. |
 | `fin` | `titulo`, `texto` | Cierra el capítulo y abre la pantalla de cierre con las consecuencias. |
@@ -132,11 +134,12 @@ Cada nodo tiene un `tipo`:
 - Los errores nunca castigan: hay reacción del personaje, pista y, tras 3 intentos, la opción «Ver solución». Acertar a la primera aplica `efectos_primer_intento`.
 - Las reacciones son objetos `{"personaje", "expresion", "texto", "traduccion"}`.
 
-**Minijuegos arcade (`atrapar`, `disparar`, `clasificar`):**
+**Minijuegos arcade (`atrapar`, `disparar`, `clasificar`, `memoria`):**
 - Campos comunes: `texto` (línea que queda en la caja de diálogo), `reacciones_error`, `pistas`, `reaccion_exito`, `reaccion_con_ayuda`, `nota_final`, `efectos`, `efectos_primer_intento` y `siguiente`.
 - `atrapar`: `objetivos` es la lista de palabras de la frase, en orden. `distractores` son `{"texto", "pista", "reaccion"}`.
 - `disparar`: `objetivos` son `{"texto", "traduccion"}` (al acertar se muestra la traducción). `distractores` son `{"texto", "pista", "reaccion"}`.
 - `clasificar`: `categorias` son `{"id", "titulo"}` (dos o más columnas). Cada pieza es `{"texto", "traduccion", "categorias": [ids], "pista", "nota"}`. Si una pieza vale en varias columnas, se acepta en cualquiera y se muestra su `nota` con el matiz.
+- `memoria`: `parejas` son `{"a", "b", "nota"}` (de 2 a 8). Al empezar se ven todas las cartas 3 segundos. Fallar al azar no cuenta: solo es error levantar una carta equivocada cuando la pareja buena ya se había visto.
 - `efectos_segun_resultado` (también en `ordenar`): efectos distintos según cómo fue el minijuego, con las claves `excelente` (sin errores, pistas ni ayuda), `bien` (con errores o pistas) y `con_ayuda` (Carlos lo terminó o se vio la solución). Lo habitual es poner una marca y usarla después en nodos `condicion`, como hace el anuncio de Cais do Sodré: Carlos y Raimundo reaccionan distinto y Carlos lo recuerda al cerrar el capítulo.
 - Nunca se pierde: un error da una reacción y una pista; tras 3 errores el juego va más despacio y aparece «Que Carlos me ayude», que termina el ejercicio sin bonificación. Sin errores, pistas ni ayuda se aplica `efectos_primer_intento`.
 - Se juegan con ← → (o A/D) y Espacio, o con el ratón. Se detienen con la pausa o al abrir el cuaderno, los vínculos o el mapa. Al guardar se conservan errores y pistas; al cargar, la ronda empieza de nuevo.

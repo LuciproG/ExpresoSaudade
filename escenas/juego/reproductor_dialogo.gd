@@ -2,7 +2,7 @@ extends Control
 ## Reproductor de capítulos de novela visual.
 ##
 ## Recorre los nodos de un capítulo en JSON: diálogos, elecciones, minijuegos (ordenar y los
-## de estilo arcade: atrapar, disparar, clasificar), efectos, condiciones y fin. Cualquier nodo puede cambiar el «fondo» o el «paisaje» (la vista
+## de estilo arcade: atrapar, disparar, clasificar, memoria), efectos, condiciones y fin. Cualquier nodo puede cambiar el «fondo» o el «paisaje» (la vista
 ## tras los vitrales); el cambio se queda hasta que otro nodo lo cambie. La lógica es genérica:
 ## para cambiar la historia solo hay que editar los archivos de res://contenido/capitulos/.
 
@@ -193,7 +193,7 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
 			_siguiente.hide()
 			_minijuego.iniciar(nodo, EstadoPartida.estado_minijuego)
-		"atrapar", "disparar", "clasificar":
+		"atrapar", "disparar", "clasificar", "memoria":
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
 			_siguiente.hide()
 			_arcade.iniciar(nodo, EstadoPartida.estado_minijuego)

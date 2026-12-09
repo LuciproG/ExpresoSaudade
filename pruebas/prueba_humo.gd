@@ -301,10 +301,14 @@ func _probar_escenas() -> void:
 	_comprobar(EstadoPartida.tiene_recuerdo("anzol_da_sorte"), "el camino amable desbloquea el anzuelo")
 	_comprobar(EstadoPartida.vocabulario.size() >= 20, "el cuaderno registra el vocabulario escuchado")
 	var minijuegos_vistos := 0
-	for tipo in ["atrapar", "disparar", "ordenar", "clasificar"]:
+	for tipo in ["atrapar", "disparar", "ordenar", "clasificar", "memoria"]:
 		if tipo in visitados.values():
 			minijuegos_vistos += 1
-	_comprobar(minijuegos_vistos == 4, "el capítulo tiene cuatro minijuegos distintos")
+	_comprobar(minijuegos_vistos == 5, "el capítulo tiene cinco tipos de minijuego distintos")
+	_comprobar(visitados.has("alice_noche") and visitados.has("alice_te") and visitados.has("alice_carta_mae") and visitados.has("alice_disculpa"), "con buena relación Alice se muestra gentil, comparte la carta y se disculpa")
+	_comprobar(EstadoPartida.tiene_recuerdo("foto_janela_alfama") and EstadoPartida.tiene_recuerdo("postal_alfama"), "el camino amable con Alice desbloquea la foto y la postal")
+	_comprobar(visitados.has("recuerdo_alice_bienvenida") and visitados.has("cierre_alice_amistoso"), "Alice recuerda la bienvenida y se despide como amiga")
+	_comprobar(EstadoPartida.vocabulario.has("preterito_perfeito") and EstadoPartida.vocabulario.has("cansado"), "la historia de Alice añade género y pretérito al cuaderno")
 	_comprobar(visitados.has("carlos_anuncio_excelente") and visitados.has("raimundo_anuncio_excelente") and visitados.has("carlos_cierre_anuncio_excelente"), "un anuncio excelente lo comentan Carlos, Raimundo y el cierre")
 	_comprobar(visitados.has("recuerdo_saludo_formal") and visitados.has("recuerdo_pasaje"), "Raimundo recuerda el saludo y el pasaje al despedirse")
 	_comprobar(EstadoPartida.vocabulario.has("polvo") and EstadoPartida.vocabulario.has("valeu"), "los minijuegos añaden vocabulario al cuaderno")
@@ -319,6 +323,17 @@ func _probar_escenas() -> void:
 	_comprobar(EstadoPartida.tiene_marca("anuncio_bien"), "un anuncio con errores queda recordado como aceptable")
 
 	_comprobar(not visitados.has("recuerdo_pasaje") and visitados.has("cierre_frio"), "el camino frío no recuerda favores y termina frío")
+	_comprobar(visitados.has("alice_dia2_seca") and visitados.has("alice_carta_cerrada") and visitados.has("cierre_alice_frio"), "con mala relación Alice sigue seca, no enseña la carta y se despide fría")
+	_comprobar(visitados.has("alice_llamada") and not EstadoPartida.tiene_recuerdo("postal_alfama"), "aun así la llamada revela lo de su madre, pero sin postal")
+	_comprobar(visitados.has("recuerdo_alice_senhora") == false and visitados.has("recuerdo_alice_bemvindo"), "Alice recuerda el «bem-vindo» en masculino")
+
+	# Camino intermedio: segunda opción siempre y minijuegos sin bonificación.
+	EstadoPartida.nueva_partida()
+	terminado[0] = false
+	reproductor.iniciar("cais_do_sodre")
+	visitados = _recorrer(reproductor, terminado, 1, false)
+	_comprobar(terminado[0] and visitados.has("reaccion_alice_senhora") and visitados.has("carlos_obrigada") and visitados.has("carlos_presentacion_femenino"), "el camino intermedio corrige el género (senhora, obrigada, condutora)")
+	_comprobar(visitados.has("cierre_alice_cordial") and visitados.has("recuerdo_alice_senhora"), "el camino intermedio termina cordial con Alice")
 	# Anuncio terminado con ayuda de Carlos: reacciones propias, sin castigo, y se recuerda al final.
 	EstadoPartida.nueva_partida()
 	terminado[0] = false
@@ -630,6 +645,10 @@ const ARCHIVOS_ARTE := [
 	"retratos/seu_raimundo_sorpresa.png", "retratos/seu_raimundo_tristeza.png",
 	"retratos/seu_raimundo_orgullo.png", "retratos/seu_raimundo_pensativo.png",
 	"retratos/seu_raimundo_nostalgia.png",
+	"retratos/alice.png", "retratos/alice_enfado.png", "retratos/alice_disgusto.png",
+	"retratos/alice_cansancio.png", "retratos/alice_sonrisa.png", "retratos/alice_sonrisa_gentil.png",
+	"retratos/alice_risa.png", "retratos/alice_sorpresa.png", "retratos/alice_tristeza.png",
+	"retratos/alice_nostalgia.png", "retratos/alice_verguenza.png",
 	"fondos/tren_interior.png", "fondos/tren_interior_dia.png", "fondos/menu_principal.png",
 	"fondos/negro.png", "fondos/tv_carlos.png", "fondos/tren_oscuro.png",
 	"fondos/paisajes/en_la_via_dia.png", "fondos/paisajes/luz_blanca.png", "fondos/tren_interior_pleno_dia.png",
@@ -792,7 +811,7 @@ func _probar_minijuego() -> void:
 ## Devuelve los nodos visitados (id -> tipo).
 func _recorrer(reproductor, terminado: Array, opcion: int, primer_intento: bool) -> Dictionary:
 	var visitados := {}
-	for _paso in 300:
+	for _paso in 800:
 		if terminado[0]:
 			break
 		visitados[reproductor._id_nodo] = str(reproductor._nodo.get("tipo", ""))
@@ -902,6 +921,30 @@ func _probar_minijuegos_arcade() -> void:
 	_comprobar(modo._lineas >= 1, "las filas completas desaparecen como en los juegos de bloques")
 	minijuego._continuar()
 
+	# --- Memoria: presente y pasado con Alice ---
+	await _empezar_arcade(minijuego, nodos["minijuego_memoria"])
+	modo = minijuego._modo
+	_comprobar(modo is ModoMemoria and modo._cartas.size() == 12, "el juego de Alice usa el modo memoria con doce cartas")
+	modo.levantar(0)
+	_comprobar(modo._levantadas.is_empty() and modo._boca_arriba(5), "durante la vista previa se ven todas y no se pueden levantar")
+	modo._process(modo.TIEMPO_VISTA_PREVIA + 0.1)
+	_comprobar(not modo._boca_arriba(5), "tras la vista previa las cartas se dan la vuelta")
+	var pareja_0: int = modo._companera(0)
+	var otra := 1 if pareja_0 != 1 else 2
+	modo.levantar(pareja_0)
+	modo.levantar(otra)
+	_comprobar(minijuego._errores == 0 and modo._espera_fallo > 0.0, "fallar con cartas nunca vistas no cuenta como error")
+	modo._process(modo.TIEMPO_FALLO + 0.1)
+	modo.levantar(0)
+	modo.levantar(otra)
+	_comprobar(minijuego._errores == 1 and "ya había salido" in minijuego._pista.text, "fallar una pareja ya vista es un error con pista")
+	modo.levantar(0)
+	modo.levantar(pareja_0)
+	_comprobar(modo._encontradas == 1 and "→" in minijuego._pista.text, "encontrar una pareja muestra el presente y su pasado")
+	_jugar_memoria(modo)
+	_comprobar(minijuego._resuelto and "Ganhou" in minijuego._reaccion.text, "se pueden encontrar todas las parejas")
+	minijuego._continuar()
+
 	# --- Ayuda sin castigo, pausa y guardado ---
 	await _empezar_arcade(minijuego, nodos["minijuego_registro"])
 	modo = minijuego._modo
@@ -926,7 +969,9 @@ func _probar_minijuegos_arcade() -> void:
 		"a": {"tipo": "atrapar", "siguiente": "b"},
 		"b": {"tipo": "clasificar", "categorias": [{"id": "x"}, {"id": "y"}], "piezas": [{"texto": "z", "categorias": ["w"]}], "siguiente": "c"},
 		"c": {"tipo": "fin"}}}
-	_comprobar(Contenido.validar_capitulo(malo).size() == 2, "se detectan minijuegos arcade mal escritos")
+	malo["nodos"]["c"] = {"tipo": "memoria", "parejas": [{"a": "eu sou", "b": "eu fui"}], "siguiente": "d"}
+	malo["nodos"]["d"] = {"tipo": "fin"}
+	_comprobar(Contenido.validar_capitulo(malo).size() == 3, "se detectan minijuegos arcade mal escritos")
 	minijuego.queue_free()
 	await get_tree().process_frame
 
@@ -997,3 +1042,14 @@ func _jugar_clasificar(modo: ModoClasificar) -> void:
 				break
 		modo.accion()
 		modo._process(0.05)
+
+
+## Levanta cada carta junto a su pareja.
+func _jugar_memoria(modo: ModoMemoria) -> void:
+	for i in modo._cartas.size():
+		if modo.terminado:
+			return
+		if not modo._cartas[i]["encontrada"]:
+			modo._process(modo.TIEMPO_FALLO + 0.1)
+			modo.levantar(i)
+			modo.levantar(modo._companera(i))

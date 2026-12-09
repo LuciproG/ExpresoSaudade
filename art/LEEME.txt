@@ -119,6 +119,17 @@ seu_raimundo_tristeza.png      1086 x 1448 Raimundo baja la mirada.
 seu_raimundo_orgullo.png       1086 x 1448 Raimundo, orgulloso.
 seu_raimundo_pensativo.png     1086 x 1448 Raimundo, pensativo.
 seu_raimundo_nostalgia.png     1086 x 1448 Raimundo mira lejos, con saudade.
+alice.png                      1086 x 1448 Alice, oficinista rubia de 27 años (neutral). PROVISIONAL.
+alice_enfado.png               1086 x 1448 Alice enfadada (temperamento fuerte). PROVISIONAL.
+alice_disgusto.png             1086 x 1448 Alice seca, con el ceño fruncido. PROVISIONAL.
+alice_cansancio.png            1086 x 1448 Alice agotada, ojeras, suspira. PROVISIONAL.
+alice_sonrisa.png              1086 x 1448 Alice, media sonrisa (algo irónica). PROVISIONAL.
+alice_sonrisa_gentil.png       1086 x 1448 Alice sonríe con dulzura (relación alta). PROVISIONAL.
+alice_risa.png                 1086 x 1448 Alice se ríe. PROVISIONAL.
+alice_sorpresa.png             1086 x 1448 Alice se sorprende. PROVISIONAL.
+alice_tristeza.png             1086 x 1448 Alice triste, a punto de llorar. PROVISIONAL.
+alice_nostalgia.png            1086 x 1448 Alice mira lejos, recordando a su madre. PROVISIONAL.
+alice_verguenza.png            1086 x 1448 Alice se sonroja al disculparse. PROVISIONAL.
 
 Los retratos actuales son del conjunto «estilo narrativa» (cómic con contornos
 entintados, fondo transparente). El vídeo de Carlos usa carlos_video.png: no hace

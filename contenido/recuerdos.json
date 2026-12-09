@@ -14,6 +14,20 @@
 			"personaje": "seu_raimundo",
 			"tipo": "objeto_decorativo",
 			"pista_bloqueado": "Solo lo regala a quien se gana su confianza."
+		},
+		"foto_janela_alfama": {
+			"titulo": "Foto en la ventana de Alfama",
+			"descripcion": "Alice con seis años, asomada a la ventana de su casa en Alfama. La sacó su madre. Alice te la enseñó al leerte la carta.",
+			"personaje": "alice",
+			"tipo": "objeto_decorativo",
+			"pista_bloqueado": "Quizá te la enseñe si confía en ti cuando relee la carta."
+		},
+		"postal_alfama": {
+			"titulo": "Postal de Alfama",
+			"descripcion": "Una postal de los tejados de Alfama que Alice compró para su madre. Te la regaló al bajar del tren.",
+			"personaje": "alice",
+			"tipo": "objeto_decorativo",
+			"pista_bloqueado": "Solo la regala a quien se gana su confianza."
 		}
 	}
 }

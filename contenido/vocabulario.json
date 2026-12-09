@@ -51,6 +51,27 @@
 		"caranguejo": {"pt": "caranguejo", "es": "cangrejo"},
 		"fala_cara": {"pt": "fala, cara!", "es": "¡hola, tío! / ¿qué hay?", "nota": "Saludo muy informal entre amigos. «Cara» = tío, tipo."},
 		"valeu": {"pt": "valeu!", "es": "¡gracias! / ¡vale!", "nota": "Agradecimiento informal muy común en Brasil."},
-		"com_licenca": {"pt": "com licença", "es": "con permiso, disculpe", "nota": "Para pasar entre la gente o interrumpir. Educado con cualquiera."}
+		"com_licenca": {"pt": "com licença", "es": "con permiso, disculpe", "nota": "Para pasar entre la gente o interrumpir. Educado con cualquiera."},
+		"boa_noite": {"pt": "boa noite", "es": "buenas noches", "nota": "Sirve para saludar y para despedirse por la noche."},
+		"cansado": {"pt": "cansado / cansada", "es": "cansado / cansada", "nota": "Concuerda con quien habla: él dice «estou cansado»; ella, «estou cansada»."},
+		"filha": {"pt": "filha / filho", "es": "hija / hijo"},
+		"chefe": {"pt": "chefe", "es": "jefe / jefa", "nota": "No cambia: «o chefe» y «a chefe»."},
+		"encantado": {"pt": "encantado / encantada", "es": "encantado / encantada", "nota": "Correcto pero formal en Brasil. Lo habitual es «prazer» o «muito prazer», que no cambian."},
+		"preocupado": {"pt": "preocupado / preocupada", "es": "preocupado / preocupada"},
+		"escritorio": {"pt": "escritório", "es": "oficina", "nota": "¡Falso amigo! El mueble «escritorio» es «escrivaninha»."},
+		"folga": {"pt": "folga", "es": "día libre", "nota": "«Estar de folga» = tener el día libre."},
+		"esgotado": {"pt": "esgotado / esgotada", "es": "agotado / agotada"},
+		"ocupado": {"pt": "ocupado / ocupada", "es": "ocupado / ocupada"},
+		"sozinho": {"pt": "sozinho / sozinha", "es": "solo / sola"},
+		"mae": {"pt": "mãe", "es": "madre", "nota": "Padre: «pai». Los padres: «os pais»."},
+		"doente": {"pt": "doente", "es": "enfermo / enferma", "nota": "No cambia: «ele está doente», «ela está doente»."},
+		"meu_minha": {"pt": "meu / minha", "es": "mi (de mí)", "nota": "Concuerda con lo que se posee: «meu pai», «minha mãe»."},
+		"corajoso": {"pt": "corajoso / corajosa", "es": "valiente"},
+		"fado": {"pt": "fado", "es": "fado", "nota": "Canción tradicional de Lisboa, triste y llena de saudade. Alfama es su barrio."},
+		"preterito_perfeito": {"pt": "pretérito perfeito", "es": "pretérito perfecto simple", "nota": "Cuenta lo que pasó y terminó: «eu saí», «eu fui», «eu voltei»."},
+		"morar": {"pt": "morar (eu moro / eu morei)", "es": "vivir (vivo / viví)", "nota": "Vivir en un lugar. «Eu morei em Alfama» = viví en Alfama."},
+		"voltar": {"pt": "voltar (eu volto / eu voltei)", "es": "volver (vuelvo / volví)"},
+		"lembranca": {"pt": "lembrança", "es": "recuerdo", "nota": "También se dice «recordação»."},
+		"familia": {"pt": "família", "es": "familia"}
 	}
 }

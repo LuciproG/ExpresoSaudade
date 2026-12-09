@@ -9,9 +9,9 @@ const CARPETA_CONTENIDO := "res://contenido/"
 const CARPETA_CAPITULOS := "res://contenido/capitulos/"
 
 ## Tipos de nodo que entiende el reproductor de capítulos.
-const TIPOS_NODO := ["dialogo", "eleccion", "ordenar", "atrapar", "disparar", "clasificar", "efecto", "condicion", "fin"]
+const TIPOS_NODO := ["dialogo", "eleccion", "ordenar", "atrapar", "disparar", "clasificar", "memoria", "efecto", "condicion", "fin"]
 ## Tipos de minijuego de estilo arcade (ver escenas/juego/minijuegos/).
-const TIPOS_ARCADE := ["atrapar", "disparar", "clasificar"]
+const TIPOS_ARCADE := ["atrapar", "disparar", "clasificar", "memoria"]
 
 var estaciones: Array = []
 var personajes: Dictionary = {}
@@ -159,7 +159,7 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 		problemas.append_array(_validar_escena("Nodo «%s»" % id_nodo, nodo))
 		var destinos: Array = []
 		match tipo:
-			"dialogo", "efecto", "ordenar", "atrapar", "disparar", "clasificar":
+			"dialogo", "efecto", "ordenar", "atrapar", "disparar", "clasificar", "memoria":
 				destinos.append(nodo.get("siguiente", ""))
 			"condicion":
 				destinos.append(nodo.get("entonces", ""))

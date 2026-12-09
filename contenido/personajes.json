@@ -12,7 +12,11 @@
 		"pensativo": "se queda pensativo",
 		"nostalgia": "mira lejos, con saudade",
 		"severo": "te mira con severidad",
-		"en_video": "aparece en un vídeo granulado de la TV del vagón"
+		"en_video": "aparece en un vídeo granulado de la TV del vagón",
+		"enfado": "se enfada",
+		"cansancio": "suspira, agotada",
+		"sonrisa_gentil": "sonríe con dulzura",
+		"verguenza": "se sonroja, avergonzada"
 	},
 	"personajes": {
 		"narrador": {"nombre": "", "sin_retrato": true, "es_pasajero": false},
@@ -32,6 +36,12 @@
 			"nombre": "Seu Raimundo",
 			"color": "#2e86ab",
 			"descripcion": "Pescador bahiano que lleva treinta años lanzando el anzuelo en el Tajo. Vuelve a casa de madrugada.",
+			"es_pasajero": true
+		},
+		"alice": {
+			"nombre": "Alice",
+			"color": "#d4a72c",
+			"descripcion": "Oficinista rubia de 27 años, agotada por un jefe que no la deja respirar. Viaja a Alfama por una carta de su madre enferma.",
 			"es_pasajero": true
 		}
 	}

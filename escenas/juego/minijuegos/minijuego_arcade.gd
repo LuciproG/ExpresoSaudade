@@ -1,5 +1,5 @@
 extends Control
-## Marco común de los minijuegos de estilo arcade (atrapar, disparar, clasificar).
+## Marco común de los minijuegos de estilo arcade (atrapar, disparar, clasificar, memoria).
 ##
 ## Muestra el título, la consigna, la arena de juego y los botones. El modo de juego concreto
 ## se crea según el «tipo» del nodo. Los errores nunca castigan: el pasajero reacciona, hay una
@@ -16,6 +16,7 @@ const MODOS := {
 	"atrapar": preload("res://escenas/juego/minijuegos/modo_atrapar.gd"),
 	"disparar": preload("res://escenas/juego/minijuegos/modo_disparar.gd"),
 	"clasificar": preload("res://escenas/juego/minijuegos/modo_clasificar.gd"),
+	"memoria": preload("res://escenas/juego/minijuegos/modo_memoria.gd"),
 }
 
 var _datos: Dictionary = {}

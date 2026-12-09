@@ -172,6 +172,31 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	reproductor._al_terminar_minijuego({"primer_intento": true})
 	reproductor._completar_texto()
 
+	# --- Alice: llegada de noche, diálogo de día, memoria y despedida ---
+	reproductor._ir_a("alice_1")
+	await get_tree().create_timer(11.0).timeout
+	reproductor._completar_texto()
+	await _capturar("12a_alice_noche")
+	reproductor._ir_a("alice_dia2")
+	await get_tree().create_timer(11.0).timeout
+	reproductor._ir_a("alice_presentarse")
+	reproductor._completar_texto()
+	await _capturar("12b_alice_dia")
+	reproductor._ir_a("minijuego_memoria")
+	await _capturar("12c_memoria_vista_previa")
+	arcade._empezar()
+	arcade._modo._process(arcade._modo.TIEMPO_VISTA_PREVIA + 0.1)
+	var otra := 1 if arcade._modo._companera(0) != 1 else 2
+	arcade._modo.levantar(0)
+	arcade._modo.levantar(arcade._modo._companera(0))
+	arcade._modo.levantar(otra)
+	await _capturar("12d_memoria_jugando")
+	arcade.hide()
+	reproductor._ir_a("cierre_alice_amistoso")
+	await get_tree().create_timer(11.0).timeout
+	reproductor._completar_texto()
+	await _capturar("12e_alice_despedida")
+
 	viaje.get_node("%PanelCuaderno").abrir()
 	await _capturar("12_cuaderno")
 	viaje.get_node("%PanelCuaderno").cerrar()

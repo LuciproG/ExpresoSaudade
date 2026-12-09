@@ -1,9 +1,9 @@
 {
-	"_nota": "CONTENIDO PROVISIONAL. Guion breve para demostrar las mecánicas: introducción, anuncio de la estación (atrapar), elecciones con registro, pasaje mojado, nevera de Raimundo (disparar), presentación (ordenar), repaso de registro (clasificar), recuerdos de tus decisiones y cierre con consecuencias. Debe reemplazarse por el guion definitivo.",
+	"_nota": "CONTENIDO PROVISIONAL. Guion breve para demostrar las mecánicas: introducción, anuncio de la estación (atrapar), elecciones con registro, pasaje mojado, nevera de Raimundo (disparar), presentación (ordenar), repaso de registro (clasificar), recuerdos de tus decisiones y cierre con consecuencias. Después, la historia de Alice (noche del día 1 a día 4, rumbo a Alfama): género al presentarse (clasificar, disparar), la carta de su madre (atrapar), el pretérito como adelanto de Alfama (memoria) y reacciones distintas según el vínculo. Debe reemplazarse por el guion definitivo.",
 	"id": "cais_do_sodre",
 	"titulo": "Cais do Sodré",
 	"provisional": true,
-	"pasajeros": ["seu_raimundo"],
+	"pasajeros": ["seu_raimundo", "alice"],
 	"fondo": "negro",
 	"paisaje": "luz_blanca",
 	"inicio": "television",
@@ -762,25 +762,1041 @@
 			"entonces": "carlos_cierre_anuncio_excelente",
 			"sino": "condicion_cierre_anuncio_ayuda"
 		},
-		"condicion_cierre_anuncio_ayuda": {"tipo": "condicion", "si": {"marcas": ["anuncio_con_ayuda"]}, "entonces": "carlos_cierre_anuncio_ayuda", "sino": "fin"},
+		"condicion_cierre_anuncio_ayuda": {"tipo": "condicion", "si": {"marcas": ["anuncio_con_ayuda"]}, "entonces": "carlos_cierre_anuncio_ayuda", "sino": "alice_noche"},
 		"carlos_cierre_anuncio_excelente": {
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "sonrisa",
 			"texto": "Por cierto: más de un pasajero preguntó quién hizo el anuncio de Cais do Sodré. No te lo creas mucho.",
-			"siguiente": "fin"
+			"siguiente": "alice_noche"
 		},
 		"carlos_cierre_anuncio_ayuda": {
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "neutral",
 			"texto": "Y no lo olvido: mañana, antes de arrancar, ensayamos ese anuncio. Un conductor tiene que poder decir el nombre de su parada.",
+			"siguiente": "alice_noche"
+		},
+		"alice_noche": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior",
+			"paisaje": "cais_do_sodre",
+			"transicion": "negro",
+			"rotulo": ["Día 1", "{estacion}", {"texto": "Noche", "luego": "À noite"}],
+			"personaje": "narrador",
+			"texto": "El tren vuelve a pasar junto al río. Ya es de noche y el andén de Cais do Sodré está casi vacío. Una mujer rubia sube corriendo, con un maletín de oficina en una mano y una carta arrugada en la otra.",
+			"siguiente": "conocer_alice"
+		},
+		"conocer_alice": {"tipo": "efecto", "efectos": {"conocer": ["alice"], "marcas": ["conocio_alice"]}, "siguiente": "alice_1"},
+		"alice_1": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "Ufa! Quase perdi o trem. Esse trem vai pra [b]Alfama[/b], né?",
+			"traduccion": "¡Uf! Casi pierdo el tren. Este tren va a Alfama, ¿no?",
+			"siguiente": "carlos_alice_1"
+		},
+		"carlos_alice_1": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "(Carlos, en voz baja) A Alfama, sí, pero sin prisa: llegamos dentro de tres días. Y cuidado con esta, niño. Tiene cara de no haber dormido en semanas.",
+			"siguiente": "eleccion_alice_saludo"
+		},
+		"eleccion_alice_saludo": {
+			"tipo": "eleccion",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "(Carlos, en voz baja) Dale la bienvenida. Fíjate: es una mujer joven. ¿Qué le dices?",
+			"opciones": [
+				{
+					"texto": "Boa noite! Seja bem-vinda ao Expreso Saudade.",
+					"traduccion": "¡Buenas noches! Bienvenida al Expreso Saudade. (cordial)",
+					"registro": "educado",
+					"vocabulario": ["boa_noite", "bem_vindo"],
+					"efectos": {"vinculos": {"alice": 2}, "marcas": ["alice_saludo_bienvenida"]},
+					"siguiente": "reaccion_alice_bienvenida"
+				},
+				{
+					"texto": "Boa noite, senhora. A passagem, por favor.",
+					"traduccion": "Buenas noches, señora. El pasaje, por favor. (muy formal)",
+					"registro": "formal",
+					"vocabulario": ["boa_noite", "o_senhor"],
+					"efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_saludo_senhora"]},
+					"siguiente": "reaccion_alice_senhora"
+				},
+				{
+					"texto": "Boa noite! Seja bem-vindo a bordo.",
+					"traduccion": "¡Buenas noches! Bienvenido a bordo. (en masculino)",
+					"registro": "genero",
+					"vocabulario": ["boa_noite", "bem_vindo"],
+					"efectos": {"vinculos": {"alice": 0}, "marcas": ["alice_saludo_bemvindo"]},
+					"siguiente": "reaccion_alice_bemvindo"
+				}
+			]
+		},
+		"reaccion_alice_bienvenida": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sorpresa",
+			"texto": "Bem-vinda... Faz tempo que ninguém me recebe assim. Obrigada.",
+			"traduccion": "Bienvenida... Hace tiempo que nadie me recibe así. Gracias.",
+			"vocabulario": ["obrigado"],
+			"siguiente": "alice_passagem"
+		},
+		"reaccion_alice_senhora": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "disgusto",
+			"texto": "Senhora? Eu tenho vinte e sete anos, tá? ...Tá bom, tá bom. Toma.",
+			"traduccion": "¿Señora? Tengo veintisiete años, ¿vale? ...Bueno, bueno. Toma.",
+			"siguiente": "carlos_senhora"
+		},
+		"carlos_senhora": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "No está mal: «a senhora» es puro respeto. Pero con una mujer joven, en Brasil suele bastar con «você». Se nota que no le hizo gracia.",
+			"vocabulario": ["voce"],
+			"siguiente": "alice_passagem"
+		},
+		"reaccion_alice_bemvindo": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "Bem-vind[b]a[/b]. Com [b]a[/b]. Eu sou mulher, caso você não tenha reparado.",
+			"traduccion": "Bienvenida. Con a. Soy mujer, por si no te habías dado cuenta.",
+			"siguiente": "carlos_bemvindo"
+		},
+		"carlos_bemvindo": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "Ay. «Bem-vindo» concuerda con quien llega: «bem-vindo» para él, «bem-vinda» para ella. Ya le pillarás el truco; ella, de momento, no te lo perdona.",
+			"siguiente": "alice_passagem"
+		},
+		"alice_passagem": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Aqui a passagem. E por favor, não me pergunte nada. Estou [b]cansada[/b]. Muito cansada.",
+			"traduccion": "Aquí tienes el pasaje. Y por favor, no me preguntes nada. Estoy cansada. Muy cansada.",
+			"vocabulario": ["passagem", "cansado"],
+			"siguiente": "eleccion_alice_noche"
+		},
+		"eleccion_alice_noche": {
+			"tipo": "eleccion",
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Alice se deja caer en un asiento junto al vitral. ¿Qué le dices?",
+			"opciones": [
+				{
+					"texto": "Obrigado. Boa noite, descansa.",
+					"traduccion": "Gracias. Buenas noches, descansa. (amable)",
+					"registro": "amable",
+					"vocabulario": ["obrigado"],
+					"efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_noche_amable"]},
+					"siguiente": "reaccion_alice_descansa"
+				},
+				{
+					"texto": "Obrigada. Boa noite.",
+					"traduccion": "Gracias. Buenas noches. (en femenino, como ella)",
+					"registro": "genero",
+					"vocabulario": ["obrigado"],
+					"efectos": {"vinculos": {"alice": 0}, "marcas": ["alice_noche_obrigada"]},
+					"siguiente": "reaccion_alice_obrigada"
+				},
+				{
+					"texto": "Tá.",
+					"traduccion": "Vale. (seco)",
+					"registro": "seco",
+					"efectos": {"vinculos": {"alice": -1}, "marcas": ["alice_noche_seca"]},
+					"siguiente": "reaccion_alice_seca"
+				}
+			]
+		},
+		"reaccion_alice_descansa": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "neutral",
+			"texto": "Hum. Boa noite, condutor.",
+			"traduccion": "Mm. Buenas noches, conductor.",
+			"siguiente": "carlos_genero"
+		},
+		"reaccion_alice_obrigada": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "Obrigad[b]a[/b]? Agora você é mulher também? Hah...",
+			"traduccion": "¿«Obrigada»? ¿Ahora también eres mujer? Ja...",
+			"siguiente": "carlos_obrigada"
+		},
+		"carlos_obrigada": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "La copiaste, ¿eh? Pasa mucho. «Obrigado» concuerda con quien da las gracias, no con quien las recibe: ella dice «obrigad[b]a[/b]»; tú, «obrigad[b]o[/b]». Al menos le sacaste media sonrisa, y eso hoy tiene mérito.",
+			"siguiente": "alice_duerme"
+		},
+		"reaccion_alice_seca": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "disgusto",
+			"texto": "Tá. Ótimo.",
+			"traduccion": "Vale. Genial.",
+			"siguiente": "carlos_genero"
+		},
+		"carlos_genero": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "¿Te fijaste? Ella dice «obrigad[b]a[/b]» y «cansad[b]a[/b]». Tú dirías «obrigad[b]o[/b]» y «cansad[b]o[/b]». Esas palabras concuerdan con quien habla, no con quien escucha.",
+			"siguiente": "alice_duerme"
+		},
+		"alice_duerme": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "Alice se queda dormida antes de que el tren arranque, con la carta apretada contra el pecho. En el sobre se lee, con letra temblorosa: [i]«Para a minha filha»[/i].",
+			"traduccion": "«Para mi hija».",
+			"vocabulario": ["filha"],
+			"siguiente": "alice_dia2"
+		},
+		"alice_dia2": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_dia",
+			"paisaje": "en_la_via_dia",
+			"transicion": "negro",
+			"rotulo": ["Día 2", "{estacion}", {"texto": "Mañana", "luego": "De manhã"}],
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Sete e meia da manhã e o meu [b]chefe[/b] já me mandou dez e-mails. Dez!",
+			"traduccion": "Las siete y media de la mañana y mi jefe ya me ha mandado diez correos. ¡Diez!",
+			"vocabulario": ["chefe"],
+			"siguiente": "alice_presentarse"
+		},
+		"alice_presentarse": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "neutral",
+			"texto": "Ah, desculpa. Ontem eu nem me apresentei. Eu sou [b]a[/b] Alice. E você, quem é?",
+			"traduccion": "Ah, perdona. Ayer ni me presenté. Soy Alice. ¿Y tú quién eres?",
+			"vocabulario": ["desculpe", "eu_sou"],
+			"siguiente": "eleccion_alice_presentacion"
+		},
+		"eleccion_alice_presentacion": {
+			"tipo": "eleccion",
+			"personaje": "alice",
+			"expresion": "neutral",
+			"texto": "Te toca presentarte.",
+			"opciones": [
+				{
+					"texto": "Muito prazer! Eu sou o novo condutor.",
+					"traduccion": "¡Mucho gusto! Soy el nuevo conductor.",
+					"registro": "educado",
+					"vocabulario": ["muito_prazer", "novo"],
+					"efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_presentacion_bien"]},
+					"siguiente": "reaccion_presentacion_bien"
+				},
+				{
+					"texto": "Prazer! Eu sou a nova condutora.",
+					"traduccion": "¡Encantado! Soy la nueva conductora. (en femenino)",
+					"registro": "genero",
+					"vocabulario": ["muito_prazer", "novo"],
+					"efectos": {"vinculos": {"alice": 0}, "marcas": ["alice_presentacion_femenino"]},
+					"siguiente": "reaccion_presentacion_femenino"
+				},
+				{
+					"texto": "Encantado, Alice.",
+					"traduccion": "Encantado, Alice. (formal, un poco anticuado)",
+					"registro": "formal",
+					"vocabulario": ["encantado"],
+					"efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_presentacion_encantado"]},
+					"siguiente": "reaccion_encantado"
+				}
+			]
+		},
+		"reaccion_presentacion_bien": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "Prazer. O novo condutor, é? Então cuida bem desse trem, que eu preciso chegar.",
+			"traduccion": "Mucho gusto. El nuevo conductor, ¿eh? Pues cuida bien este tren, que necesito llegar.",
+			"siguiente": "carlos_dia2"
+		},
+		"reaccion_presentacion_femenino": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "risa",
+			"texto": "A nova condutor[b]a[/b]? Hahaha! Desculpa... É «o novo condutor». A nova condutora seria eu, se eu dirigisse trens.",
+			"traduccion": "¿La nueva conductora? ¡Jajaja! Perdona... Es «o novo condutor». La nueva conductora sería yo, si condujera trenes.",
+			"siguiente": "carlos_presentacion_femenino"
+		},
+		"carlos_presentacion_femenino": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "El artículo y el adjetivo van con quien habla de sí mismo: «o novo condutor» para ti, «a nova condutora» para una mujer. Error de manual... pero se ha reído por primera vez.",
+			"siguiente": "carlos_dia2"
+		},
+		"reaccion_encantado": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sorpresa",
+			"texto": "Encantado? Que chique! Ninguém mais fala assim... Encantada, então.",
+			"traduccion": "¿Encantado? ¡Qué elegante! Ya nadie habla así... Encantada, entonces.",
+			"siguiente": "carlos_encantado"
+		},
+		"carlos_encantado": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "«Encantado» es correcto, pero en Brasil suena formal, casi de otra época. Y fíjate: ella respondió «encantad[b]a[/b]». Lo de todos los días es «prazer» o «muito prazer», que no cambian.",
+			"vocabulario": ["muito_prazer"],
+			"siguiente": "carlos_dia2"
+		},
+		"carlos_dia2": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "Aprovecha mientras ella contesta correos. ¿Quién diría cada frase hablando de sí mismo: ella o tú?",
+			"siguiente": "minijuego_genero"
+		},
+		"minijuego_genero": {
+			"tipo": "clasificar",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Carlos vuelve a sacar la vieja máquina recreativa del armario de la cabina.",
+			"titulo": "¿Quién lo dice?",
+			"consigna": "Guía cada frase hasta quien la diría hablando de sí mismo. Algunas sirven para los dos.",
+			"categorias": [{"id": "alice", "titulo": "Alice (ella)"}, {"id": "condutor", "titulo": "Tú (él)"}],
+			"piezas": [
+				{
+					"texto": "Obrigada!",
+					"traduccion": "¡Gracias! (lo dice ella)",
+					"categorias": ["alice"],
+					"pista": "«Obrigada», con a, lo dice una mujer al dar las gracias."
+				},
+				{
+					"texto": "Obrigado!",
+					"traduccion": "¡Gracias! (lo dice él)",
+					"categorias": ["condutor"],
+					"pista": "«Obrigado», con o, lo dice un hombre: concuerda con quien habla."
+				},
+				{
+					"texto": "Estou cansada.",
+					"traduccion": "Estoy cansada.",
+					"categorias": ["alice"],
+					"pista": "«Cansada» termina en -a: habla una mujer."
+				},
+				{
+					"texto": "Estou cansado.",
+					"traduccion": "Estoy cansado.",
+					"categorias": ["condutor"],
+					"pista": "«Cansado» termina en -o: habla un hombre."
+				},
+				{
+					"texto": "Eu sou a Alice.",
+					"traduccion": "Soy Alice.",
+					"categorias": ["alice"],
+					"pista": "Delante de un nombre de mujer va «a»: «a Alice»."
+				},
+				{
+					"texto": "Eu sou o novo condutor.",
+					"traduccion": "Soy el nuevo conductor.",
+					"categorias": ["condutor"],
+					"pista": "«O novo condutor»: artículo y adjetivo en masculino."
+				},
+				{
+					"texto": "Estou preocupada.",
+					"traduccion": "Estoy preocupada.",
+					"categorias": ["alice"],
+					"pista": "«Preocupada» es femenino; él diría «preocupado»."
+				},
+				{
+					"texto": "Muito prazer!",
+					"traduccion": "¡Mucho gusto!",
+					"categorias": ["alice", "condutor"],
+					"nota": "«Prazer» y «muito prazer» no cambian: sirven para cualquiera."
+				}
+			],
+			"reacciones_error": [
+				{"personaje": "alice", "expresion": "disgusto", "texto": "Ei! Eu não falo assim, não.", "traduccion": "¡Eh! Yo no hablo así."},
+				{"personaje": "carlos", "expresion": "neutral", "texto": "Piensa en quién habla: ¿termina en -a o en -o?"}
+			],
+			"reaccion_exito": {
+				"personaje": "alice",
+				"expresion": "sonrisa",
+				"texto": "Nada mal, condutor. Pelo menos você aprende rápido.",
+				"traduccion": "Nada mal, conductor. Al menos aprendes rápido."
+			},
+			"reaccion_con_ayuda": {
+				"personaje": "carlos",
+				"expresion": "neutral",
+				"texto": "La máquina y yo te echamos una mano. La regla es sencilla: -o para él, -a para ella."
+			},
+			"nota_final": "Obrigado/obrigada, cansado/cansada, o novo/a nova: concuerdan con quien habla. «Prazer» y «muito prazer» no cambian.",
+			"efectos": {"vocabulario": ["preocupado"]},
+			"efectos_primer_intento": {"vinculos": {"alice": 1}},
+			"efectos_segun_resultado": {"excelente": {"marcas": ["genero_dominado"]}},
+			"siguiente": "alice_oficina"
+		},
+		"alice_oficina": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Eu trabalho num [b]escritório[/b] perto do Cais do Sodré. Doze horas por dia, às vezes mais. O meu chefe acha que eu não tenho vida.",
+			"traduccion": "Trabajo en una oficina cerca de Cais do Sodré. Doce horas al día, a veces más. Mi jefe cree que no tengo vida.",
+			"vocabulario": ["escritorio"],
+			"siguiente": "eleccion_oficina"
+		},
+		"eleccion_oficina": {
+			"tipo": "eleccion",
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Alice cierra el portátil de golpe. ¿Qué le dices?",
+			"opciones": [
+				{
+					"texto": "Nossa, você deve estar muito cansada.",
+					"traduccion": "Vaya, debes de estar muy cansada. (empático)",
+					"registro": "empatico",
+					"vocabulario": ["cansado"],
+					"efectos": {"vinculos": {"alice": 2}, "marcas": ["alice_empatia"]},
+					"siguiente": "reaccion_oficina_empatia"
+				},
+				{
+					"texto": "Aqui no trem não tem chefe. Descansa um pouco!",
+					"traduccion": "Aquí en el tren no hay jefe. ¡Descansa un poco! (animado)",
+					"registro": "animado",
+					"vocabulario": ["chefe"],
+					"efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_broma"]},
+					"siguiente": "reaccion_oficina_broma"
+				},
+				{
+					"texto": "Todo mundo trabalha muito.",
+					"traduccion": "Todo el mundo trabaja mucho. (indiferente)",
+					"registro": "indiferente",
+					"efectos": {"vinculos": {"alice": -1}, "marcas": ["alice_indiferencia"]},
+					"siguiente": "reaccion_oficina_indiferencia"
+				}
+			]
+		},
+		"reaccion_oficina_empatia": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "tristeza",
+			"texto": "Cansada é pouco. Mas obrigada por perguntar... quase ninguém pergunta.",
+			"traduccion": "Cansada se queda corto. Pero gracias por preocuparte... casi nadie lo hace.",
+			"siguiente": "alice_dia2_tarde"
+		},
+		"reaccion_oficina_broma": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "Sem chefe e sem sinal de internet? Isso aqui é o paraíso.",
+			"traduccion": "¿Sin jefe y sin cobertura? Esto es el paraíso.",
+			"siguiente": "alice_dia2_tarde"
+		},
+		"reaccion_oficina_indiferencia": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "Ah, é? Então você não sabe de nada. Me deixa em paz.",
+			"traduccion": "¿Ah, sí? Entonces no sabes nada. Déjame en paz.",
+			"siguiente": "carlos_indiferencia"
+		},
+		"carlos_indiferencia": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "Hay frases que son verdad y aun así sobran. Esa era una.",
+			"siguiente": "alice_dia2_tarde"
+		},
+		"alice_dia2_tarde": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_pleno_dia",
+			"transicion": "negro",
+			"rotulo": ["Día 2", "{estacion}", {"texto": "Tarde", "luego": "À tarde"}],
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "Não acredito! Ele quer um relatório pra hoje à noite. Eu pedi três dias de [b]folga[/b]!",
+			"traduccion": "¡No me lo puedo creer! Quiere un informe para esta noche. ¡Pedí tres días libres!",
+			"vocabulario": ["folga"],
+			"siguiente": "alice_correo"
+		},
+		"alice_correo": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Me ajuda a responder? Quero explicar como eu estou. E nada de «cansado», hein? Eu sou mulher, lembra?",
+			"traduccion": "¿Me ayudas a contestar? Quiero explicar cómo estoy. Y nada de «cansado», ¿eh? Soy mujer, ¿recuerdas?",
+			"siguiente": "minijuego_correo"
+		},
+		"minijuego_correo": {
+			"tipo": "disparar",
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Alice gira el portátil hacia ti. El correo para su jefe está a medias.",
+			"titulo": "El correo de Alice",
+			"consigna": "Lanza el anzuelo solo a las palabras con las que Alice puede hablar de sí misma (en femenino).",
+			"objetivos": [
+				{"texto": "cansada", "traduccion": "cansada"},
+				{"texto": "esgotada", "traduccion": "agotada"},
+				{"texto": "preocupada", "traduccion": "preocupada"},
+				{"texto": "ocupada", "traduccion": "ocupada"},
+				{"texto": "sozinha", "traduccion": "sola"}
+			],
+			"distractores": [
+				{
+					"texto": "cansado",
+					"pista": "«Cansado» es masculino. Alice es mujer: «cansada».",
+					"reaccion": {
+						"personaje": "alice",
+						"expresion": "disgusto",
+						"texto": "Cansado? Eu? Com A, condutor!",
+						"traduccion": "¿Cansado? ¿Yo? ¡Con A, conductor!"
+					}
+				},
+				{"texto": "esgotado", "pista": "«Esgotado» es masculino; ella está «esgotada»."},
+				{"texto": "ocupado", "pista": "«Ocupado» es masculino; ella está «ocupada»."},
+				{
+					"texto": "sozinho",
+					"pista": "«Sozinho» es masculino; ella diría «sozinha».",
+					"reaccion": {
+						"personaje": "alice",
+						"expresion": "tristeza",
+						"texto": "Sozinha. Com A... e bem sozinha.",
+						"traduccion": "Sola. Con A... y bien sola."
+					}
+				},
+				{
+					"texto": "chefe",
+					"pista": "«Chefe» es su jefe, no cómo está ella.",
+					"reaccion": {"personaje": "alice", "expresion": "enfado", "texto": "Nem me fala dele!", "traduccion": "¡Ni me lo nombres!"}
+				}
+			],
+			"reacciones_error": [
+				{"personaje": "alice", "expresion": "disgusto", "texto": "Com A, condutor. Com A!", "traduccion": "¡Con A, conductor! ¡Con A!"},
+				{"personaje": "alice", "expresion": "cansancio", "texto": "Hum... não. Tenta outra.", "traduccion": "Mm... no. Prueba otra."}
+			],
+			"pistas": ["Busca las palabras que terminan en -a."],
+			"reaccion_exito": {
+				"personaje": "alice",
+				"expresion": "sonrisa",
+				"texto": "Perfeito. Enviado! Agora ele que se vire.",
+				"traduccion": "Perfecto. ¡Enviado! Ahora que se las apañe él."
+			},
+			"reaccion_con_ayuda": {
+				"personaje": "alice",
+				"expresion": "neutral",
+				"texto": "Tá, deixa que eu termino. Mas obrigada pela ajuda.",
+				"traduccion": "Vale, ya lo termino yo. Pero gracias por la ayuda."
+			},
+			"nota_final": "Muchos adjetivos cambian la -o por -a en femenino: cansado → cansada, ocupado → ocupada, sozinho → sozinha.",
+			"efectos": {"vocabulario": ["esgotado", "ocupado", "sozinho"]},
+			"efectos_primer_intento": {"vinculos": {"alice": 1}},
+			"siguiente": "alice_dia2_noche"
+		},
+		"alice_dia2_noche": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior",
+			"paisaje": "en_la_via",
+			"transicion": "negro",
+			"rotulo": ["Día 2", "{estacion}", {"texto": "Noche", "luego": "À noite"}],
+			"personaje": "narrador",
+			"texto": "Es noche cerrada. Alice sigue despierta, con el portátil apagado y la carta abierta sobre las rodillas.",
+			"siguiente": "condicion_dia2_noche"
+		},
+		"condicion_dia2_noche": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 5}}, "entonces": "alice_te", "sino": "alice_dia2_seca"},
+		"alice_te": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa_gentil",
+			"texto": "Ei, condutor... quer um pouco de chá? Eu trouxe uma garrafa térmica. A minha [b]mãe[/b] sempre dizia: chá resolve quase tudo.",
+			"traduccion": "Oye, conductor... ¿quieres un poco de té? Traje un termo. Mi madre siempre decía: el té lo arregla casi todo.",
+			"vocabulario": ["mae"],
+			"siguiente": "alice_te_2"
+		},
+		"alice_te_2": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "tristeza",
+			"texto": "Quase tudo...",
+			"traduccion": "Casi todo...",
+			"siguiente": "alice_dia3"
+		},
+		"alice_dia2_seca": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "disgusto",
+			"texto": "Que foi? Tô lendo. Vai cuidar do seu trem.",
+			"traduccion": "¿Qué pasa? Estoy leyendo. Ve a ocuparte de tu tren. («tô» = «estou», muy coloquial)",
+			"siguiente": "carlos_dia2_noche"
+		},
+		"carlos_dia2_noche": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Déjala. Hay gente que necesita su espacio antes de abrirse. Mañana será otro día... literalmente.",
+			"siguiente": "alice_dia3"
+		},
+		"alice_dia3": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_dia",
+			"paisaje": "en_la_via_dia",
+			"transicion": "negro",
+			"rotulo": ["Día 3", "{estacion}", {"texto": "Mañana", "luego": "De manhã"}],
+			"personaje": "narrador",
+			"texto": "Alice relee la carta por enésima vez y se le escapa un suspiro largo.",
+			"siguiente": "eleccion_carta"
+		},
+		"eleccion_carta": {
+			"tipo": "eleccion",
+			"personaje": "alice",
+			"expresion": "tristeza",
+			"texto": "Alice dobla la carta con cuidado. ¿Qué le dices?",
+			"opciones": [
+				{
+					"texto": "Se quiser conversar, eu estou aqui.",
+					"traduccion": "Si quieres hablar, aquí estoy. (atento)",
+					"registro": "atento",
+					"efectos": {"vinculos": {"alice": 2}, "marcas": ["alice_escucha"]},
+					"siguiente": "condicion_carta"
+				},
+				{
+					"texto": "Essa carta é de quem?",
+					"traduccion": "¿De quién es esa carta? (curioso)",
+					"registro": "curioso",
+					"efectos": {"vinculos": {"alice": 0}, "marcas": ["alice_curiosidad"]},
+					"siguiente": "condicion_carta"
+				},
+				{
+					"texto": "Você não para de ler essa carta.",
+					"traduccion": "No paras de leer esa carta. (brusco)",
+					"registro": "brusco",
+					"efectos": {"vinculos": {"alice": -1}, "marcas": ["alice_carta_brusco"]},
+					"siguiente": "reaccion_carta_brusco"
+				}
+			]
+		},
+		"reaccion_carta_brusco": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "E daí? Não é da sua conta.",
+			"traduccion": "¿Y qué? No es asunto tuyo.",
+			"siguiente": "condicion_carta"
+		},
+		"condicion_carta": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 5}}, "entonces": "alice_carta_mae", "sino": "alice_carta_cerrada"},
+		"alice_carta_cerrada": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "disgusto",
+			"texto": "É uma carta. Só isso.",
+			"traduccion": "Es una carta. Nada más.",
+			"siguiente": "carlos_carta_cerrada"
+		},
+		"carlos_carta_cerrada": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "No insistas. Pero esa carta le pesa más que el maletín, se le nota. Ya hablará cuando confíe en ti... o cuando no pueda más.",
+			"siguiente": "alice_dia3_tarde"
+		},
+		"alice_carta_mae": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "tristeza",
+			"texto": "É da minha mãe. Ela mora em Alfama... e está [b]doente[/b]. Escreveu pedindo pra eu ir ver ela.",
+			"traduccion": "Es de mi madre. Vive en Alfama... y está enferma. Me escribió pidiéndome que fuera a verla.",
+			"vocabulario": ["mae", "doente"],
+			"siguiente": "alice_carta_lee"
+		},
+		"alice_carta_lee": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "nostalgia",
+			"texto": "Quer ouvir o final? Ela escreve do jeito que fala...",
+			"traduccion": "¿Quieres oír el final? Escribe igual que habla...",
+			"siguiente": "minijuego_carta"
+		},
+		"minijuego_carta": {
+			"tipo": "atrapar",
+			"personaje": "alice",
+			"expresion": "nostalgia",
+			"texto": "Alice te lee la carta en voz baja.",
+			"titulo": "La carta de su madre",
+			"consigna": "Atrapa las palabras de la última frase de la carta, en orden.",
+			"traduccion": "Hija mía, ven a verme pronto.",
+			"objetivos": ["Minha", "filha,", "venha", "me", "ver", "logo."],
+			"distractores": [
+				{
+					"texto": "filho,",
+					"pista": "«Filho» es hijo. La carta es para Alice: «filha».",
+					"reaccion": {
+						"personaje": "alice",
+						"expresion": "sonrisa",
+						"texto": "Filho? A minha mãe sabe que eu sou filha dela, viu?",
+						"traduccion": "¿Hijo? Mi madre sabe que soy su hija, ¿eh?"
+					}
+				},
+				{"texto": "Meu", "pista": "«Meu» va con palabras masculinas (meu pai). «Filha» es femenino: «minha filha»."},
+				{"texto": "tchau", "pista": "«Tchau» es una despedida; no está en esta frase."}
+			],
+			"reacciones_error": [{"personaje": "alice", "expresion": "tristeza", "texto": "Não... não era assim.", "traduccion": "No... no era así."}],
+			"reaccion_exito": {
+				"personaje": "alice",
+				"expresion": "tristeza",
+				"texto": "«Minha filha, venha me ver logo.» Faz três anos que eu não vou pra casa. Três anos.",
+				"traduccion": "«Hija mía, ven a verme pronto.» Hace tres años que no voy a casa. Tres años."
+			},
+			"reaccion_con_ayuda": {"personaje": "alice", "expresion": "nostalgia", "texto": "É isso. «Venha me ver logo.»", "traduccion": "Eso es. «Ven a verme pronto.»"},
+			"nota_final": "«Minha» va con palabras femeninas (minha filha, minha mãe); «meu», con masculinas (meu pai, meu chefe).",
+			"efectos": {"vocabulario": ["meu_minha", "filha"]},
+			"efectos_primer_intento": {"vinculos": {"alice": 1}},
+			"siguiente": "alice_foto"
+		},
+		"alice_foto": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "nostalgia",
+			"texto": "Olha. Essa sou eu com seis anos, na janela da nossa casa em Alfama. Foi a minha mãe que tirou.",
+			"traduccion": "Mira. Esta soy yo con seis años, en la ventana de nuestra casa en Alfama. La sacó mi madre.",
+			"siguiente": "efecto_foto_alice"
+		},
+		"efecto_foto_alice": {"tipo": "efecto", "efectos": {"recuerdos": ["foto_janela_alfama"], "marcas": ["alice_conto_carta"]}, "siguiente": "alice_dia3_tarde"},
+		"alice_dia3_tarde": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_pleno_dia",
+			"transicion": "negro",
+			"rotulo": ["Día 3", "{estacion}", {"texto": "Tarde", "luego": "À tarde"}],
+			"personaje": "narrador",
+			"texto": "Suena el móvil de Alice. Contesta sin mirar quién es... y se arrepiente al instante.",
+			"siguiente": "alice_llamada"
+		},
+		"alice_llamada": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "Não, seu Fábio. NÃO. Eu não vou voltar amanhã. A minha mãe está [b]doente[/b], entendeu? DOENTE!",
+			"traduccion": "No, señor Fábio. NO. No voy a volver mañana. Mi madre está enferma, ¿entendido? ¡ENFERMA!",
+			"vocabulario": ["doente"],
+			"siguiente": "alice_llamada_2"
+		},
+		"alice_llamada_2": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "Cuelga y tira el móvil al asiento de al lado. Le tiemblan las manos.",
+			"siguiente": "eleccion_llamada"
+		},
+		"eleccion_llamada": {
+			"tipo": "eleccion",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "Alice respira hondo, con los ojos húmedos. ¿Qué le dices?",
+			"opciones": [
+				{
+					"texto": "Quer um copo d'água? Respira, vai passar.",
+					"traduccion": "¿Quieres un vaso de agua? Respira, ya pasará. (cuidadoso)",
+					"registro": "cuidadoso",
+					"efectos": {"vinculos": {"alice": 2}, "marcas": ["alice_calma"]},
+					"siguiente": "reaccion_llamada_agua"
+				},
+				{
+					"texto": "Você foi muito corajosa.",
+					"traduccion": "Has sido muy valiente. (admirado)",
+					"registro": "admirado",
+					"vocabulario": ["corajoso"],
+					"efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_corajosa"]},
+					"siguiente": "reaccion_llamada_corajosa"
+				},
+				{
+					"texto": "Fala baixo, tem passageiros dormindo.",
+					"traduccion": "Habla bajo, hay pasajeros durmiendo. (frío)",
+					"registro": "frio",
+					"vocabulario": ["passageiro"],
+					"efectos": {"vinculos": {"alice": -1}, "marcas": ["alice_llamada_fria"]},
+					"siguiente": "reaccion_llamada_fria"
+				}
+			]
+		},
+		"reaccion_llamada_agua": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "tristeza",
+			"texto": "...Obrigada. Desculpa o escândalo.",
+			"traduccion": "...Gracias. Perdona el escándalo.",
+			"siguiente": "condicion_disculpa"
+		},
+		"reaccion_llamada_corajosa": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sorpresa",
+			"texto": "Corajosa? Eu? Eu só... cansei. Mas obrigada.",
+			"traduccion": "¿Valiente? ¿Yo? Yo solo... me cansé. Pero gracias.",
+			"siguiente": "condicion_disculpa"
+		},
+		"reaccion_llamada_fria": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "Desculpa, majestade! Não vai se repetir.",
+			"traduccion": "¡Perdón, majestad! No volverá a pasar.",
+			"siguiente": "carlos_llamada_fria"
+		},
+		"carlos_llamada_fria": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "Tenías razón con lo del ruido. Y aun así, era el peor momento para decirlo.",
+			"siguiente": "alice_dia3_noche"
+		},
+		"condicion_disculpa": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 6}}, "entonces": "alice_disculpa", "sino": "alice_dia3_noche"},
+		"alice_disculpa": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "verguenza",
+			"texto": "Sabe... desculpa por ter sido grossa com você na primeira noite. Eu não sou sempre assim. Juro.",
+			"traduccion": "¿Sabes?... perdona por haber sido borde contigo la primera noche. No siempre soy así. Te lo juro.",
+			"vocabulario": ["desculpe"],
+			"siguiente": "efecto_disculpa"
+		},
+		"efecto_disculpa": {"tipo": "efecto", "efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_se_disculpo"]}, "siguiente": "alice_dia3_noche"},
+		"alice_dia3_noche": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior",
+			"paisaje": "en_la_via",
+			"transicion": "negro",
+			"rotulo": ["Día 3", "{estacion}", {"texto": "Noche", "luego": "À noite"}],
+			"personaje": "alice",
+			"expresion": "nostalgia",
+			"texto": "Quando eu era pequena, a minha mãe cantava [b]fado[/b] na janela. A rua inteira parava pra ouvir.",
+			"traduccion": "Cuando era pequeña, mi madre cantaba fado en la ventana. Toda la calle se paraba a escuchar.",
+			"vocabulario": ["fado"],
+			"siguiente": "alice_recuerdo_2"
+		},
+		"alice_recuerdo_2": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "tristeza",
+			"texto": "Eu [b]saí[/b] de Alfama com dezoito anos. [b]Fui[/b] trabalhar no centro, [b]consegui[/b] o emprego... e [b]esqueci[/b] de voltar.",
+			"traduccion": "Me fui de Alfama con dieciocho años. Me fui a trabajar al centro, conseguí el trabajo... y me olvidé de volver.",
+			"siguiente": "carlos_preterito"
+		},
+		"carlos_preterito": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "¿Lo oíste? «Saí», «fui», «consegui», «esqueci»: así se cuenta lo que pasó y ya terminó. Es el [b]pretérito perfeito[/b], y en Alfama lo vas a oír por todas partes.",
+			"vocabulario": ["preterito_perfeito"],
+			"siguiente": "alice_dia4"
+		},
+		"alice_dia4": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 5}}, "entonces": "alice_dia4_gentil", "sino": "alice_dia4_neutral"},
+		"alice_dia4_gentil": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_dia",
+			"paisaje": "en_la_via_dia",
+			"transicion": "negro",
+			"rotulo": ["Día 4", "{estacion}", {"texto": "Mañana", "luego": "De manhã"}],
+			"personaje": "alice",
+			"expresion": "sonrisa_gentil",
+			"texto": "Bom dia, condutor! Hoje a gente chega, né? Eu quase não dormi... mas de nervoso bom.",
+			"traduccion": "¡Buenos días, conductor! Hoy llegamos, ¿no? Casi no he dormido... pero de nervios buenos.",
+			"vocabulario": ["bom_dia"],
+			"siguiente": "alice_juego_memoria"
+		},
+		"alice_dia4_neutral": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_dia",
+			"paisaje": "en_la_via_dia",
+			"transicion": "negro",
+			"rotulo": ["Día 4", "{estacion}", {"texto": "Mañana", "luego": "De manhã"}],
+			"personaje": "alice",
+			"expresion": "cansancio",
+			"texto": "Bom dia. Hoje a gente chega, né? Finalmente.",
+			"traduccion": "Buenos días. Hoy llegamos, ¿no? Por fin.",
+			"vocabulario": ["bom_dia"],
+			"siguiente": "alice_juego_memoria"
+		},
+		"alice_juego_memoria": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "Pra passar o tempo: quando eu era criança, eu e a minha mãe jogávamos memória com palavras. O que é hoje e o que [b]foi[/b] ontem. Vamos?",
+			"traduccion": "Para pasar el rato: de niña, mi madre y yo jugábamos a las parejas con palabras. Lo que es hoy y lo que fue ayer. ¿Jugamos?",
+			"siguiente": "minijuego_memoria"
+		},
+		"minijuego_memoria": {
+			"tipo": "memoria",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "Alice reparte unas cartas viejas sobre el asiento.",
+			"titulo": "Hoje e ontem",
+			"consigna": "Memoriza las cartas antes de que se den la vuelta y junta cada verbo con su pasado (pretérito perfeito).",
+			"traduccion": "Hoy y ayer.",
+			"parejas": [
+				{"a": "eu moro", "b": "eu morei", "nota": "eu moro (vivo) → eu morei (viví)"},
+				{"a": "eu saio", "b": "eu saí", "nota": "eu saio (salgo) → eu saí (salí)"},
+				{"a": "eu volto", "b": "eu voltei", "nota": "eu volto (vuelvo) → eu voltei (volví)"},
+				{"a": "ela canta", "b": "ela cantou", "nota": "ela canta (canta) → ela cantou (cantó)"},
+				{"a": "eu sou", "b": "eu fui", "nota": "eu sou (soy) → eu fui (fui). ¡«Fui» también es el pasado de «ir»!"},
+				{"a": "eu tenho", "b": "eu tive", "nota": "eu tenho (tengo) → eu tive (tuve)"}
+			],
+			"reacciones_error": [
+				{
+					"personaje": "alice",
+					"expresion": "risa",
+					"texto": "Essa já tinha aparecido! Memória fraca, hein?",
+					"traduccion": "¡Esa ya había salido! Poca memoria, ¿eh?"
+				},
+				{
+					"personaje": "alice",
+					"expresion": "sonrisa",
+					"texto": "Quase! Lembra onde ela estava?",
+					"traduccion": "¡Casi! ¿Te acuerdas de dónde estaba?"
+				}
+			],
+			"pistas": ["En el pasado de «eu», muchos verbos terminan en -ei o en -i: morei, voltei, saí."],
+			"reaccion_exito": {
+				"personaje": "alice",
+				"expresion": "risa",
+				"texto": "Ganhou de mim! A minha mãe ia gostar de você.",
+				"traduccion": "¡Me ganaste! A mi madre le ibas a caer bien."
+			},
+			"reaccion_con_ayuda": {
+				"personaje": "alice",
+				"expresion": "sonrisa",
+				"texto": "Empate técnico. Em Alfama você treina mais.",
+				"traduccion": "Empate técnico. En Alfama practicas más."
+			},
+			"nota_final": "En Alfama hablarás de familia y recuerdos. El pretérito perfeito (morei, saí, voltei, fui) cuenta lo que ya pasó.",
+			"efectos": {"vocabulario": ["morar", "voltar", "lembranca"]},
+			"efectos_primer_intento": {"vinculos": {"alice": 1}},
+			"siguiente": "llegada_alfama"
+		},
+		"llegada_alfama": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_pleno_dia",
+			"paisaje": "alfama",
+			"transicion": "negro",
+			"rotulo": ["Día 4", "Rumbo a Alfama", {"texto": "Tarde", "luego": "À tarde"}],
+			"personaje": "narrador",
+			"texto": "Por los vitrales asoman los tejados de Alfama: casas de colores apretadas en la colina, ropa tendida y, en lo alto, el castillo. Alice se queda muy quieta, mirando.",
+			"siguiente": "alice_llegada"
+		},
+		"alice_llegada": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "nostalgia",
+			"texto": "Nada mudou... Eu [b]passei[/b] tantas tardes naquelas escadas. São tantas [b]lembranças[/b].",
+			"traduccion": "Nada ha cambiado... Pasé tantas tardes en esas escaleras. Tantos recuerdos.",
+			"vocabulario": ["lembranca"],
+			"siguiente": "condicion_recuerdo_alice_saludo"
+		},
+		"condicion_recuerdo_alice_saludo": {
+			"tipo": "condicion",
+			"si": {"marcas": ["alice_saludo_bemvindo"]},
+			"entonces": "recuerdo_alice_bemvindo",
+			"sino": "condicion_recuerdo_alice_bienvenida"
+		},
+		"condicion_recuerdo_alice_bienvenida": {
+			"tipo": "condicion",
+			"si": {"marcas": ["alice_saludo_bienvenida"]},
+			"entonces": "recuerdo_alice_bienvenida",
+			"sino": "recuerdo_alice_senhora"
+		},
+		"recuerdo_alice_bemvindo": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "E não esquece: bem-vind[b]a[/b], com [b]a[/b]. Pra próxima passageira.",
+			"traduccion": "Y no lo olvides: bienvenida, con a. Para la próxima pasajera.",
+			"vocabulario": ["bem_vindo"],
+			"siguiente": "condicion_amistad_alice"
+		},
+		"recuerdo_alice_bienvenida": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "Sabe aquele «seja bem-vinda» da primeira noite? Eu estava precisando ouvir aquilo.",
+			"traduccion": "¿Sabes aquel «bienvenida» de la primera noche? Necesitaba oírlo.",
+			"siguiente": "condicion_amistad_alice"
+		},
+		"recuerdo_alice_senhora": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "E nada de «senhora», combinado? Eu ainda tenho vinte e sete anos!",
+			"traduccion": "Y nada de «señora», ¿trato hecho? ¡Todavía tengo veintisiete años!",
+			"siguiente": "condicion_amistad_alice"
+		},
+		"condicion_amistad_alice": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 7}}, "entonces": "cierre_alice_amistoso", "sino": "condicion_cordial_alice"},
+		"condicion_cordial_alice": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 4}}, "entonces": "cierre_alice_cordial", "sino": "cierre_alice_frio"},
+		"cierre_alice_amistoso": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa_gentil",
+			"texto": "Obrigada por tudo, condutor. De verdade. Toma: é um cartão-postal de Alfama que eu comprei pra minha mãe... mas acho que você precisa mais dele. Volta pra me visitar, tá?",
+			"traduccion": "Gracias por todo, conductor. De verdad. Toma: es una postal de Alfama que compré para mi madre... pero creo que tú la necesitas más. Vuelve a visitarme, ¿vale?",
+			"siguiente": "efecto_postal"
+		},
+		"efecto_postal": {"tipo": "efecto", "efectos": {"recuerdos": ["postal_alfama"], "marcas": ["alice_amiga"]}, "siguiente": "carlos_cierre_alice_amistoso"},
+		"carlos_cierre_alice_amistoso": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sorpresa",
+			"texto": "¿Una postal? Subió gritándole al andén y se va regalando cosas. Algo hiciste bien, niño. La guardé con tus recuerdos.",
+			"siguiente": "carlos_avance_alfama"
+		},
+		"cierre_alice_cordial": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "neutral",
+			"texto": "Bom... obrigada pela viagem. Tchau, condutor.",
+			"traduccion": "Bueno... gracias por el viaje. Chau, conductor.",
+			"vocabulario": ["tchau"],
+			"siguiente": "carlos_cierre_alice_cordial"
+		},
+		"carlos_cierre_alice_cordial": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Se va más tranquila de lo que llegó. No está mal para tres días.",
+			"siguiente": "carlos_avance_alfama"
+		},
+		"cierre_alice_frio": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "disgusto",
+			"texto": "Tchau.",
+			"traduccion": "Chau.",
+			"vocabulario": ["tchau"],
+			"siguiente": "alice_frio_2"
+		},
+		"alice_frio_2": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "Baja sin mirar atrás. En el andén, sin embargo, se detiene un segundo y levanta la mano hacia el tren. Quizá no era para ti.",
+			"siguiente": "carlos_cierre_alice_frio"
+		},
+		"carlos_cierre_alice_frio": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "Tres días en el mismo vagón y ni un «obrigada» para ti. La próxima vez, escucha más.",
+			"siguiente": "carlos_avance_alfama"
+		},
+		"carlos_avance_alfama": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Próxima parada: Alfama. Allí todo va de [b]família[/b] y de recuerdos, y la gente habla mucho del pasado. Ve calentando el pretérito.",
+			"vocabulario": ["familia"],
 			"siguiente": "fin"
 		},
 		"fin": {
 			"tipo": "fin",
 			"titulo": "Fin de Cais do Sodré (provisional)",
-			"texto": "Aquí termina el guion de demostración. Raimundo recordará tu saludo y lo que hiciste con su pasaje en los próximos viajes."
+			"texto": "Aquí termina el guion de demostración. Raimundo y Alice recordarán cómo los trataste en los próximos viajes. Siguiente parada: Alfama."
 		}
 	}
 }
