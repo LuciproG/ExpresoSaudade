@@ -32,6 +32,7 @@ const POSICIONES_RETRATO := {
 	"izquierda": [0.03, 0.09, 0.41, 1.0],
 	"derecha": [0.52, -0.03, 1.0, 1.12],
 }
+## Valores válidos de "retrato" en un nodo (Contenido los usa para validar los capítulos).
 const POSICIONES_RETRATO_VALIDAS := ["izquierda", "derecha", "oculto"]
 
 ## Verdadero mientras se retoma un nodo al empezar o cargar (no se repiten fundidos sin cambio de escena).
@@ -77,10 +78,6 @@ func mostrar_vacio() -> void:
 	_panel_opciones.hide()
 	_minijuego.hide()
 	_arcade.hide()
-
-
-func hay_capitulo() -> bool:
-	return _id_capitulo != ""
 
 
 ## Empieza un capítulo, o lo retoma desde un nodo concreto (al cargar una partida).

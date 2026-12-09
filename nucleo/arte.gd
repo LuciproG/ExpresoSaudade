@@ -69,9 +69,3 @@ static func retrato(id_personaje: String, id_expresion := "") -> Texture2D:
 		if con_expresion:
 			return con_expresion
 	return textura("%s%s.png" % [CARPETA_RETRATOS, id_personaje])
-
-
-## Olvida las imágenes guardadas en memoria (útil en pruebas).
-static func vaciar_cache() -> void:
-	_texturas.clear()
-	_cajas.clear()

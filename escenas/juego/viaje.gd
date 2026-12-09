@@ -37,7 +37,7 @@ func _ready() -> void:
 	_reproductor.capitulo_terminado.connect(_al_terminar_capitulo)
 	_reproductor.escena_cambiada.connect(_escenario.mostrar)
 	_panel_mapa.estacion_elegida.connect(_viajar_a)
-	_panel_cierre.repetir_pedido.connect(_repetir)
+	_panel_cierre.repetir_pedido.connect(_viajar_a)
 	_panel_cierre.repasar_pedido.connect(_panel_cuaderno.abrir)
 	_panel_cierre.mapa_pedido.connect(_ir_al_mapa_desde_cierre)
 	_panel_cierre.menu_pedido.connect(_menu_pausa.pedir_volver_al_menu)
@@ -85,10 +85,6 @@ func _viajar_a(id_estacion: String) -> void:
 	if EstadoPartida.en_practica():
 		_avisar("Modo práctica: lo que pase no cambia tu partida.", Prioridad.SISTEMA)
 	_actualizar_estacion()
-
-
-func _repetir(id_capitulo: String) -> void:
-	_viajar_a(id_capitulo)
 
 
 func _al_terminar_capitulo(id_capitulo: String) -> void:

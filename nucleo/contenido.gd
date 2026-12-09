@@ -10,8 +10,9 @@ const CARPETA_CAPITULOS := "res://contenido/capitulos/"
 
 ## Tipos de nodo que entiende el reproductor de capítulos.
 const TIPOS_NODO := ["dialogo", "eleccion", "ordenar", "atrapar", "disparar", "clasificar", "memoria", "efecto", "condicion", "fin"]
-## Tipos de minijuego de estilo arcade (ver escenas/juego/minijuegos/).
-const TIPOS_ARCADE := ["atrapar", "disparar", "clasificar", "memoria"]
+## Los minijuegos arcade y las posiciones de retrato se validan con las listas de quien los usa.
+const MinijuegoArcade := preload("res://escenas/juego/minijuegos/minijuego_arcade.gd")
+const ReproductorDialogo := preload("res://escenas/juego/reproductor_dialogo.gd")
 
 var estaciones: Array = []
 var personajes: Dictionary = {}
@@ -204,16 +205,10 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 			for respuesta in respuestas:
 				if respuesta.size() != palabras.size():
 					problemas.append("Nodo «%s»: una respuesta válida no usa todas las palabras." % id_nodo)
-		if tipo in TIPOS_ARCADE:
-			for problema in _validar_arcade(nodo):
+		if MinijuegoArcade.es_tipo_arcade(tipo):
+			for problema in MinijuegoArcade.validar_nodo(nodo):
 				problemas.append("Nodo «%s»: %s." % [id_nodo, problema])
 	return problemas
-
-
-## Cada modo arcade revisa sus propios campos (ver su función estática «validar»).
-func _validar_arcade(nodo: Dictionary) -> PackedStringArray:
-	var script := load("res://escenas/juego/minijuegos/minijuego_arcade.gd") as GDScript
-	return script.validar_nodo(nodo)
 
 
 ## Comprueba que «fondo» y «paisaje» (si están) existan en contenido/fondos.json, y que
@@ -229,7 +224,7 @@ func _validar_escena(donde: String, datos: Dictionary) -> PackedStringArray:
 	var transicion := str(datos.get("transicion", ""))
 	if transicion != "" and transicion != "negro":
 		problemas.append("%s: transición desconocida «%s» (usa \"negro\")." % [donde, transicion])
-	if datos.has("retrato") and not str(datos["retrato"]) in ["izquierda", "derecha", "oculto"]:
+	if datos.has("retrato") and not str(datos["retrato"]) in ReproductorDialogo.POSICIONES_RETRATO_VALIDAS:
 		problemas.append("%s: «retrato» debe ser \"izquierda\", \"derecha\" u \"oculto\"." % donde)
 	if datos.has("rotulo") and (not datos["rotulo"] is Array or transicion != "negro"):
 		problemas.append("%s: «rotulo» debe ser una lista de líneas y va con \"transicion\": \"negro\"." % donde)
