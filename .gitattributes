@@ -3,3 +3,4 @@
 *.png binary
 *.ogg binary
 *.wav binary
+graphify-out/graph.json merge=graphify

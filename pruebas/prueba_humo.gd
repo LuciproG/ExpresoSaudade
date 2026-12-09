@@ -69,6 +69,10 @@ func _probar_contenido() -> void:
 	_comprobar(problemas.is_empty(), "el capítulo no tiene referencias rotas %s" % str(problemas))
 	_comprobar(Contenido.errores.is_empty(), "no hubo errores de lectura %s" % str(Contenido.errores))
 	_comprobar(not Contenido.existe_capitulo("alfama"), "Alfama aún no tiene contenido")
+	_comprobar(Contenido.validar_estaciones([{"id": "alfama", "capitulo": "alfama_dia1"}]).size() == 1,
+		"una estación cuyo capítulo tiene otro nombre se detecta")
+	_comprobar(Contenido.validar_estaciones([{"id": "alfama", "capitulo": "alfama"}, {"id": "belem", "capitulo": null}]).is_empty(),
+		"las estaciones con capítulo del mismo nombre o sin capítulo son válidas")
 
 
 func _probar_fondos() -> void:

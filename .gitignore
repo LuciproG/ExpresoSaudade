@@ -35,3 +35,9 @@ __pycache__/
 
 # Capturas de pantalla generadas por pruebas/capturas.tscn
 capturas/
+
+# Carpetas de trabajo locales (no forman parte del juego; llevan .gdignore para que Godot no las importe)
+/output/
+/tmp/
+/auditoria_sprites/
+/graphify-out/

@@ -39,6 +39,8 @@ func cargar_todo() -> void:
 	_capitulos.clear()
 	var datos_estaciones = leer_json(CARPETA_CONTENIDO + "estaciones.json")
 	estaciones = datos_estaciones.get("estaciones", []) if datos_estaciones is Dictionary else []
+	for problema in validar_estaciones(estaciones):
+		_registrar_error(problema)
 	var datos_personajes = leer_json(CARPETA_CONTENIDO + "personajes.json")
 	if datos_personajes is Dictionary:
 		personajes = datos_personajes.get("personajes", {})
@@ -138,6 +140,17 @@ func nombre_personaje(id_personaje: String) -> String:
 ## Texto que describe una expresión facial («sonríe», «frunce el ceño»...).
 func describir_expresion(id_expresion: String) -> String:
 	return str(expresiones.get(id_expresion, ""))
+
+
+## El mapa, el guardado y las paradas completadas usan el mismo id para la estación y su
+## capítulo, así que el archivo del capítulo debe llamarse como la estación.
+static func validar_estaciones(lista: Array) -> PackedStringArray:
+	var problemas: PackedStringArray = []
+	for estacion in lista:
+		var capitulo = estacion.get("capitulo")
+		if capitulo is String and capitulo != str(estacion.get("id", "")):
+			problemas.append("La estación «%s» usa el capítulo «%s»: el archivo debe ser contenido/capitulos/%s.json." % [estacion.get("id", ""), capitulo, estacion.get("id", "")])
+	return problemas
 
 
 ## Revisa que un capítulo esté bien formado. Devuelve una lista de problemas legibles.

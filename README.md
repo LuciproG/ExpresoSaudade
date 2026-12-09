@@ -89,8 +89,8 @@ Las escenas se pueden abrir y modificar desde el editor. Los scripts acceden a l
 
 ### Un capítulo nuevo
 
-1. Crea `contenido/capitulos/<id>.json` (copia `cais_do_sodre.json` como plantilla).
-2. En `contenido/estaciones.json`, pon `"capitulo": "<id>"` en la parada correspondiente. El mapa la mostrará como disponible.
+1. Crea `contenido/capitulos/<id>.json` (copia `cais_do_sodre.json` como plantilla). `<id>` debe ser el mismo `id` de la parada en `estaciones.json` (por ejemplo, `alfama.json`).
+2. En `contenido/estaciones.json`, pon `"capitulo": "<id>"` en la parada correspondiente. El mapa la mostrará como disponible. Si el nombre no coincide con el `id` de la parada, Godot lo avisa en la consola.
 3. Añade los personajes, el vocabulario y los recuerdos nuevos en sus archivos.
 
 Al cargar un capítulo, Godot muestra en la consola cualquier referencia rota (nodos, personajes, vocabulario o recuerdos que no existen). La prueba de humo también lo comprueba.
