@@ -1,7 +1,8 @@
 ARTE DEL JUEGO (art/)
 =====================
 
-Aquí está TODO el arte del juego. Lo que hay ahora son imágenes PROVISIONALES: para
+Aquí está TODO el arte del juego. Casi todo es del paquete ilustrado «Texturas
+narrativa» (ChatGPT), salvo fondos/tren_interior.png (el vagón de Luciano). Para
 poner tu propio arte, reemplaza el PNG por otro con el MISMO NOMBRE y en la MISMA
 CARPETA. No hay que tocar código. Abre el proyecto en el editor de Godot para que
 importe las imágenes nuevas (lo hace solo al enfocar la ventana).
@@ -155,13 +156,13 @@ fondos/tren_interior.png         1920 x 1080  Interior del vagón. Los vitrales 
                                               16:9 del centro de su panorámica, con los vitrales
                                               vaciados. OJO: un damero gris pintado NO es
                                               transparencia; exporta el PNG con alfa real.
-fondos/tren_interior_dia.png     1920 x 1080  El mismo vagón DE DÍA (más luz). Provisional:
-                                              ahora es tren_interior.png aclarado. Igual que el
+fondos/tren_interior_dia.png     1920 x 1080  El vagón DE DÍA (más luz). Ilustración propia del
+                                              paquete, no el vagón de Luciano. Igual que el
                                               anterior: vitrales transparentes. Se usa en el
                                               capítulo 1 tras la línea de Carlos sobre el
                                               portugués de Brasil (fundido a negro).
-fondos/tren_interior_pleno_dia.png 1920 x 1080 El vagón a PLENO DÍA (aún más luz). Provisional:
-                                              tren_interior.png aún más aclarado. Vitrales
+fondos/tren_interior_pleno_dia.png 1920 x 1080 El vagón a PLENO DÍA (aún más luz). Ilustración
+                                              propia del paquete. Vitrales
                                               transparentes. Capítulo 1, tras el minijuego de
                                               la nevera de Raimundo (fundido a negro).
 fondos/negro.png                 1920 x 1080  Negro total: al despertar en una partida nueva.
