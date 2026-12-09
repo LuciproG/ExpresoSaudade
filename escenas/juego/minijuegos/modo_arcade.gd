@@ -32,6 +32,8 @@ var activo := false
 var terminado := false
 
 var _fuente: Font
+## Copias teñidas de las cajas de art/, por caja y color, para no crear una en cada fotograma.
+var _cajas_tenidas: Dictionary = {}
 var _tamano_fuente := 20
 
 
@@ -151,9 +153,12 @@ func _dibujar_caja_tenida(caja: StyleBox, rect: Rect2, tono: Color) -> void:
 	if tono == Color.WHITE:
 		draw_style_box(caja, rect)
 		return
-	var tenida := caja.duplicate() as StyleBoxTexture
-	tenida.modulate_color = tono
-	draw_style_box(tenida, rect)
+	var clave := [caja, tono]
+	if not _cajas_tenidas.has(clave):
+		var tenida := caja.duplicate() as StyleBoxTexture
+		tenida.modulate_color = tono
+		_cajas_tenidas[clave] = tenida
+	draw_style_box(_cajas_tenidas[clave], rect)
 
 
 ## Dibuja una imagen de art/ en un rectángulo; si falta, un rectángulo del color dado.

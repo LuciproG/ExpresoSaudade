@@ -150,12 +150,23 @@ func info_ranura(ranura: int) -> Dictionary:
 	return info
 
 
+## info_ranura de todas las ranuras, en orden (la ranura N está en el índice N - 1).
+func infos_ranuras() -> Array:
+	var infos: Array = []
+	for ranura in range(1, NUMERO_RANURAS + 1):
+		infos.append(info_ranura(ranura))
+	return infos
+
+
 ## Ranura válida guardada más recientemente, o -1 si no hay ninguna.
-func ranura_mas_reciente() -> int:
+## Acepta las infos ya leídas (infos_ranuras) para no volver a leer los archivos.
+func ranura_mas_reciente(infos: Array = []) -> int:
+	if infos.is_empty():
+		infos = infos_ranuras()
 	var mejor := -1
 	var mejor_tiempo := -1.0
 	for ranura in range(1, NUMERO_RANURAS + 1):
-		var info := info_ranura(ranura)
+		var info: Dictionary = infos[ranura - 1]
 		if info["valida"] and info["marca_tiempo"] > mejor_tiempo:
 			mejor = ranura
 			mejor_tiempo = info["marca_tiempo"]

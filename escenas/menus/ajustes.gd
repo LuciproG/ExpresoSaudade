@@ -11,6 +11,8 @@ extends PanelSuperpuesto
 @onready var _traducciones: CheckButton = %Traducciones
 @onready var _confirmar_borrado: ConfirmationDialog = %ConfirmarBorrado
 
+var _arrastrando_volumen := false
+
 
 func _ready() -> void:
 	super()
@@ -19,6 +21,8 @@ func _ready() -> void:
 	_resolucion.item_selected.connect(Preferencias.establecer_resolucion)
 	_pantalla_completa.toggled.connect(Preferencias.establecer_pantalla_completa)
 	_volumen.value_changed.connect(_al_cambiar_volumen)
+	_volumen.drag_started.connect(func() -> void: _arrastrando_volumen = true)
+	_volumen.drag_ended.connect(_al_soltar_volumen)
 	_texto_grande.toggled.connect(Preferencias.establecer_texto_grande)
 	_traducciones.toggled.connect(Preferencias.establecer_traducciones)
 	%BorrarDatos.pressed.connect(_confirmar_borrado.popup_centered)
@@ -59,4 +63,10 @@ func _refrescar() -> void:
 
 func _al_cambiar_volumen(valor: float) -> void:
 	_valor_volumen.text = "%d %%" % roundi(valor)
-	Preferencias.establecer_volumen(valor / 100.0)
+	# Al arrastrar llegan muchos valores seguidos: se oyen al momento, pero se guarda al soltar.
+	Preferencias.establecer_volumen(valor / 100.0, not _arrastrando_volumen)
+
+
+func _al_soltar_volumen(_cambio: bool) -> void:
+	_arrastrando_volumen = false
+	Preferencias.establecer_volumen(_volumen.value / 100.0)

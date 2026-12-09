@@ -44,19 +44,16 @@ func _ready() -> void:
 
 
 func _actualizar_continuar() -> void:
-	var ranura := Guardado.ranura_mas_reciente()
+	# Cada ranura se lee una sola vez (leerla valida el archivo entero).
+	var infos := Guardado.infos_ranuras()
+	var ranura := Guardado.ranura_mas_reciente(infos)
 	_boton_continuar.disabled = ranura == -1
 	# «Cargar partida» se abre si hay algún archivo, aunque esté dañado: el panel explica qué pasó.
-	var hay_archivos := false
-	for numero in range(1, Guardado.NUMERO_RANURAS + 1):
-		if Guardado.info_ranura(numero)["existe"]:
-			hay_archivos = true
-	_boton_cargar.disabled = not hay_archivos
+	_boton_cargar.disabled = not infos.any(func(info: Dictionary) -> bool: return info["existe"])
 	if ranura == -1:
 		_ayuda_continuar.text = "No hay partidas guardadas."
 	else:
-		var info := Guardado.info_ranura(ranura)
-		_ayuda_continuar.text = "Ranura %d · %s" % [ranura, info["resumen"]]
+		_ayuda_continuar.text = "Ranura %d · %s" % [ranura, infos[ranura - 1]["resumen"]]
 
 
 ## Carga la partida válida más reciente. Si falla, explica el motivo sin salir del menú.

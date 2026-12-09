@@ -115,10 +115,12 @@ func establecer_pantalla_completa(activar: bool) -> void:
 	_guardar_y_avisar()
 
 
-func establecer_volumen(valor: float) -> void:
+## Con «guardar» falso solo se aplica (mientras se arrastra el control); se guarda al soltarlo.
+func establecer_volumen(valor: float, guardar := true) -> void:
 	volumen = clampf(valor, 0.0, 1.0)
 	aplicar_volumen()
-	_guardar_y_avisar()
+	if guardar:
+		_guardar_y_avisar()
 
 
 func establecer_texto_grande(activar: bool) -> void:
