@@ -10,7 +10,22 @@ var _fallos: PackedStringArray = []
 var _comprobaciones := 0
 
 
+## Cuenta los errores de script (llamadas a null, índices fuera de rango...). Un error así corta
+## la sección en curso sin marcar ningún fallo, así que también hace fallar la prueba.
+class RegistroErrores extends Logger:
+	var errores_script := 0
+
+	func _log_error(_funcion: String, _archivo: String, _linea: int, _codigo: String, _motivo: String,
+			_editor: bool, tipo: int, _pila: Array[ScriptBacktrace]) -> void:
+		if tipo == ERROR_TYPE_SCRIPT:
+			errores_script += 1
+
+
+var _registro := RegistroErrores.new()
+
+
 func _ready() -> void:
+	OS.add_logger(_registro)
 	# Aislar guardado y preferencias de los datos reales del jugador.
 	var carpeta_original := Guardado.carpeta
 	var preferencias_originales := Preferencias.ruta_archivo
@@ -29,10 +44,12 @@ func _ready() -> void:
 	await _probar_escenas()
 	await _probar_escenario()
 	await _probar_menu_cargar()
+	await _probar_autoguardado()
 	await _probar_arte()
 	await _probar_historial()
 	await _probar_minijuego()
 	await _probar_minijuegos_arcade()
+	await _probar_panel_desarrollo()
 
 	Guardado.borrar_todos_los_datos()
 	DirAccess.remove_absolute(CARPETA_PRUEBA)
@@ -40,6 +57,8 @@ func _ready() -> void:
 	Preferencias.ruta_archivo = preferencias_originales
 	Preferencias.cargar()
 
+	OS.remove_logger(_registro)
+	_comprobar(_registro.errores_script == 0, "no hubo errores de script durante la prueba (%d)" % _registro.errores_script)
 	print("")
 	print("Comprobaciones: %d · Fallos: %d" % [_comprobaciones, _fallos.size()])
 	for fallo in _fallos:
@@ -224,13 +243,16 @@ func _probar_preferencias() -> void:
 	print("Preferencias")
 	Preferencias.restablecer()
 	Preferencias.establecer_resolucion(3)
-	Preferencias.establecer_volumen(0.35)
+	Preferencias.establecer_volumen("Musica", 0.35)
+	Preferencias.establecer_volumen("SFX", 0.6)
 	Preferencias.establecer_texto_grande(true)
 	Preferencias.establecer_traducciones(false)
 	Preferencias.establecer_pantalla_completa(true)
+	Preferencias.establecer_velocidad_texto(0)
 	Preferencias.cargar()
 	_comprobar(Preferencias.indice_resolucion == 3, "la resolución persiste")
-	_comprobar(is_equal_approx(Preferencias.volumen, 0.35), "el volumen persiste")
+	_comprobar(Preferencias.indice_velocidad == 0 and Preferencias.velocidad_texto() < 55.0, "la velocidad del texto persiste")
+	_comprobar(is_equal_approx(Preferencias.volumen_musica, 0.35) and is_equal_approx(Preferencias.volumen_sfx, 0.6), "los volúmenes de música y efectos persisten por separado")
 	_comprobar(Preferencias.texto_grande, "el texto grande persiste")
 	_comprobar(not Preferencias.mostrar_traducciones, "ocultar traducciones persiste")
 	_comprobar(Preferencias.pantalla_completa, "la pantalla completa persiste")
@@ -238,9 +260,11 @@ func _probar_preferencias() -> void:
 	_escribir(Preferencias.ruta_archivo, "[preferencias\nbasura = = =")
 	Preferencias.cargar()
 	_comprobar(Preferencias.indice_resolucion == 0 and Preferencias.aviso_carga != "", "unas preferencias dañadas vuelven a los valores iniciales")
-	_escribir(Preferencias.ruta_archivo, "[preferencias]\nindice_resolucion=99\nvolumen=7.0\n")
+	_escribir(Preferencias.ruta_archivo, "[preferencias]\nindice_resolucion=99\nvolumen=7.0\nindice_velocidad=-4\n")
 	Preferencias.cargar()
-	_comprobar(Preferencias.indice_resolucion == 3 and Preferencias.volumen == 1.0, "valores fuera de rango se corrigen")
+	_comprobar(Preferencias.indice_velocidad == 0, "una velocidad de texto fuera de rango se corrige")
+	_comprobar(Preferencias.indice_resolucion == 3 and Preferencias.volumen_musica == 1.0 and Preferencias.volumen_sfx == 1.0, "valores fuera de rango se corrigen (y el volumen antiguo se reparte)")
+	_comprobar(Musica.playing and Musica.stream.loop and Musica.bus == &"Musica", "la música de fondo suena en bucle por su bus")
 	Preferencias.restablecer()
 
 
@@ -248,14 +272,14 @@ func _probar_borrado() -> void:
 	print("Borrar todos los datos")
 	EstadoPartida.nueva_partida()
 	Guardado.guardar(1)
-	Preferencias.establecer_volumen(0.1)
+	Preferencias.establecer_volumen("Musica", 0.1)
 	var ajeno := (Guardado.carpeta + "/../archivo_ajeno.txt").simplify_path()
 	_escribir(ajeno, "no tocar")
 	Guardado.borrar_todos_los_datos()
 	Preferencias.restablecer()
 	_comprobar(not FileAccess.file_exists(Guardado.ruta_ranura(1)), "se borran las partidas")
 	_comprobar(not FileAccess.file_exists(Preferencias.ruta_archivo), "se borran las preferencias")
-	_comprobar(is_equal_approx(Preferencias.volumen, 0.8), "los ajustes vuelven a sus valores iniciales")
+	_comprobar(is_equal_approx(Preferencias.volumen_musica, 0.8), "los ajustes vuelven a sus valores iniciales")
 	_comprobar(FileAccess.file_exists(ajeno), "no se borran archivos ajenos al juego")
 	DirAccess.remove_absolute(ajeno)
 
@@ -274,7 +298,7 @@ func _probar_escenas() -> void:
 		"res://escenas/juego/cuaderno.tscn",
 		"res://escenas/juego/vinculos.tscn",
 		"res://escenas/juego/historial.tscn",
-		"res://escenas/juego/minijuego_ordenar.tscn",
+		"res://escenas/juego/minijuegos/minijuego_ordenar.tscn",
 		"res://escenas/juego/reproductor_dialogo.tscn",
 		"res://escenas/juego/cierre_capitulo.tscn",
 		"res://escenas/juego/viaje.tscn",
@@ -626,6 +650,76 @@ func _probar_menu_cargar() -> void:
 	await get_tree().process_frame
 
 
+## El autoguardado (ranura 0) se escribe solo en las decisiones y al salir de la partida.
+func _probar_autoguardado() -> void:
+	print("Autoguardado")
+	Guardado.borrar_todos_los_datos()
+	EstadoPartida.nueva_partida()
+	var viaje := (load("res://escenas/juego/viaje.tscn") as PackedScene).instantiate()
+	add_child(viaje)
+	await get_tree().process_frame
+	_comprobar(not Guardado.info_ranura(0)["existe"], "al empezar no hay autoguardado")
+	Preferencias.establecer_velocidad_texto(Preferencias.VELOCIDADES_TEXTO.find(0.0))
+	viaje.get_node("%Reproductor")._ir_a("carlos_1")
+	_comprobar(viaje.get_node("%Reproductor")._texto_completo(), "con velocidad «Instantánea» el diálogo aparece entero")
+	Preferencias.restablecer()
+	viaje.get_node("%Reproductor")._ir_a("eleccion_saludo")
+	_comprobar(Guardado.info_ranura(0)["valida"], "una decisión crea el autoguardado")
+	_comprobar(Guardado.ranura_mas_reciente() == 0, "Continuar usa el autoguardado si es lo más reciente")
+	var opciones: Array = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]["eleccion_saludo"]["opciones"]
+	_comprobar(viaje.get_node("%Reproductor").get_node("%Opciones").get_child(1).get_child(0).text == "2. " + str(opciones[1]["texto"]), "las opciones muestran su número")
+	var tecla := InputEventKey.new()
+	tecla.keycode = KEY_2
+	tecla.pressed = true
+	# Directo al reproductor: la pantalla está en pleno fundido inicial, que bloquea las teclas.
+	viaje.get_node("%Reproductor")._unhandled_input(tecla)
+	var elegidas := EstadoPartida.historial.filter(func(e): return e["tipo"] == "opcion")
+	_comprobar(EstadoPartida.nodo_actual != "eleccion_saludo" and elegidas.size() == 1 and elegidas[0]["texto"] == opciones[1]["texto"], "la tecla 2 elige la segunda opción")
+	viaje._avisar("Aviso de prueba", viaje.Prioridad.SISTEMA)
+	await get_tree().process_frame
+	viaje.get_node("%Reproductor")._ir_a("minijuego_anuncio")
+	_comprobar(viaje._aviso.modulate.a == 0.0 and not viaje._tween_aviso.is_running(), "al abrirse un minijuego, el aviso en pantalla se retira")
+	_comprobar(viaje._cola_avisos.any(func(a): return a["texto"] == "Aviso de prueba"), "el aviso retirado espera a que se cierre el minijuego")
+	viaje.get_node("%Reproductor")._ir_a("raimundo_2")
+	viaje.propagate_notification(NOTIFICATION_WM_CLOSE_REQUEST)
+	viaje.free()
+	EstadoPartida.reiniciar()
+	_comprobar(Guardado.cargar(0)["ok"] and EstadoPartida.nodo_actual == "raimundo_2", "al cerrar la ventana se autoguarda donde estabas")
+	_comprobar(not Guardado.guardar(-1)["ok"] and not Guardado.guardar(Guardado.NUMERO_RANURAS + 1)["ok"], "las ranuras fuera de rango se rechazan")
+
+	var menu := (load("res://escenas/menus/menu_principal.tscn") as PackedScene).instantiate()
+	add_child(menu)
+	await get_tree().process_frame
+	_comprobar(menu.get_node("%AyudaContinuar").text.begins_with("Autoguardado"), "el menú dice que Continuar usa el autoguardado")
+	menu.get_node("%Nuevo").pressed.emit()
+	_comprobar(menu._confirmar_nuevo.visible, "con autoguardado, «Nuevo viaje» pide confirmación")
+	menu._confirmar_nuevo.hide()
+	EstadoPartida.nueva_partida()
+	Guardado.guardar(1)
+	var ranuras = menu.get_node("%PanelRanuras")
+	ranuras.abrir_en_modo(ranuras.Modo.GUARDAR)
+	var marca := FileAccess.get_modified_time(Guardado.ruta_ranura(1))
+	ranuras.get_node("%Contenido").get_child(0).get_node("Accion").pressed.emit()
+	_comprobar(ranuras._confirmar_sobrescribir.visible, "guardar encima de una partida pide confirmación")
+	ranuras._confirmar_sobrescribir.hide()
+	ranuras.get_node("%Contenido").get_child(1).get_node("Accion").pressed.emit()
+	_comprobar(not ranuras._confirmar_sobrescribir.visible and Guardado.info_ranura(2)["valida"], "una ranura vacía se guarda sin preguntar")
+	_comprobar(FileAccess.get_modified_time(Guardado.ruta_ranura(1)) == marca, "cancelar no sobrescribe la ranura")
+	ranuras.cerrar()
+	menu.get_node("%Cargar").pressed.emit()
+	var filas: Array = menu.get_node("%PanelRanuras").get_node("%Contenido").get_children()
+	_comprobar(filas.size() == Guardado.NUMERO_RANURAS + 1 and filas[0].get_child(0).get_child(0).text == "Autoguardado",
+		"al cargar, el autoguardado aparece primero")
+	menu.free()
+
+	# Tras «Borrar todos los datos» no queda partida y salir no la vuelve a crear.
+	EstadoPartida.nueva_partida()
+	Guardado.borrar_todos_los_datos()
+	EstadoPartida.reiniciar()
+	Guardado.autoguardar()
+	_comprobar(not Guardado.info_ranura(0)["existe"], "sin partida en curso no se autoguarda")
+
+
 ## Archivos de art/ que el juego usa. Si se renombra o borra alguno, esta lista avisa.
 const ARCHIVOS_ARTE := [
 	"interfaz/botones/boton_normal.png", "interfaz/botones/boton_encima.png",
@@ -760,7 +854,7 @@ func _probar_arte() -> void:
 
 func _probar_minijuego() -> void:
 	print("Minijuego de ordenar")
-	var minijuego = (load("res://escenas/juego/minijuego_ordenar.tscn") as PackedScene).instantiate()
+	var minijuego = (load("res://escenas/juego/minijuegos/minijuego_ordenar.tscn") as PackedScene).instantiate()
 	add_child(minijuego)
 	await get_tree().process_frame
 	var datos: Dictionary = Contenido.obtener_capitulo("cais_do_sodre")["nodos"]["minijuego_presentacion"]
@@ -1059,3 +1153,36 @@ func _jugar_memoria(modo: ModoMemoria) -> void:
 			modo._process(modo.TIEMPO_FALLO + 0.1)
 			modo.levantar(i)
 			modo.levantar(modo._companera(i))
+
+
+func _probar_panel_desarrollo() -> void:
+	print("Panel de desarrollo")
+	var panel = get_node_or_null("/root/PanelDesarrollo")
+	_comprobar(panel != null, "el panel de desarrollo existe en compilaciones de depuración")
+	if panel == null:
+		return
+	var fps: Dictionary = panel.estadisticas_fps([1.0 / 60.0, 1.0 / 60.0, 1.0 / 60.0, 0.1])
+	_comprobar(is_equal_approx(fps["bajo_1"], 10.0), "el 1 %% bajo toma el cuadro más lento (%s)" % fps["bajo_1"])
+	_comprobar(absf(fps["promedio"] - 4.0 / 0.15) < 0.01, "el promedio de FPS sale del tiempo total (%s)" % fps["promedio"])
+	var marcas: PackedStringArray = panel.marcas_del_capitulo("cais_do_sodre")
+	_comprobar("pasaje_perdonado" in marcas and "saludo_seco" in marcas, "el panel encuentra las marcas del guion")
+	_comprobar(panel.buscar_siguiente("cais_do_sodre", "carlos_1", ["atrapar"]) == "minijuego_anuncio", "busca el siguiente minijuego")
+	_comprobar(panel.buscar_siguiente("cais_do_sodre", "", ["eleccion"]) == "eleccion_saludo", "busca la primera elección")
+
+	EstadoPartida.reiniciar()
+	panel.preparar_salto("cais_do_sodre", "alice_dia3")
+	_comprobar(EstadoPartida.en_partida and EstadoPartida.nodo_actual == "alice_dia3", "preparar un salto empieza partida y fija el nodo")
+
+	# Ganar un minijuego con el panel aplica los efectos y sigue el guion.
+	var reproductor = (load("res://escenas/juego/reproductor_dialogo.tscn") as PackedScene).instantiate()
+	add_child(reproductor)
+	await get_tree().process_frame
+	EstadoPartida.nueva_partida()
+	EstadoPartida.conocer("seu_raimundo")
+	reproductor.iniciar("cais_do_sodre", "minijuego_nevera")
+	_comprobar(reproductor.minijuego_abierto(), "el minijuego del salto está abierto")
+	reproductor.forzar_fin_minijuego(panel.RESULTADOS["excelente"])
+	_comprobar(not reproductor.minijuego_abierto(), "ganar con el panel cierra el minijuego")
+	_comprobar(EstadoPartida.nodo_actual != "minijuego_nevera", "tras ganar, el guion avanza (%s)" % EstadoPartida.nodo_actual)
+	reproductor.queue_free()
+	EstadoPartida.reiniciar()

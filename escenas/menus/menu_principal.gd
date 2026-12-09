@@ -12,6 +12,7 @@ const PanelRanuras := preload("res://escenas/menus/panel_ranuras.gd")
 @onready var _panel_como_jugar: PanelSuperpuesto = %PanelComoJugar
 @onready var _panel_creditos: PanelSuperpuesto = %PanelCreditos
 @onready var _panel_ranuras: PanelRanuras = %PanelRanuras
+var _confirmar_nuevo: ConfirmationDialog
 
 
 func _ready() -> void:
@@ -20,7 +21,16 @@ func _ready() -> void:
 	%ImagenTitulo.texture = logotipo
 	%ImagenTitulo.visible = logotipo != null
 	%Titulo.visible = logotipo == null
-	_boton_nuevo.pressed.connect(GestorEscenas.nuevo_viaje)
+	_boton_nuevo.pressed.connect(_nuevo_viaje)
+	_confirmar_nuevo = ConfirmationDialog.new()
+	_confirmar_nuevo.title = "Nuevo viaje"
+	_confirmar_nuevo.dialog_text = "Empezar de cero reemplazará el autoguardado del viaje actual. Tus ranuras guardadas a mano no se tocan."
+	_confirmar_nuevo.dialog_autowrap = true
+	_confirmar_nuevo.size = Vector2i(620, 200)
+	_confirmar_nuevo.ok_button_text = "Empezar de cero"
+	_confirmar_nuevo.cancel_button_text = "Cancelar"
+	_confirmar_nuevo.confirmed.connect(GestorEscenas.nuevo_viaje)
+	add_child(_confirmar_nuevo)
 	_boton_continuar.pressed.connect(_continuar)
 	_boton_cargar.pressed.connect(_panel_ranuras.abrir_en_modo.bind(PanelRanuras.Modo.CARGAR))
 	%Ajustes.pressed.connect(_abrir_panel.bind(_panel_ajustes))
@@ -53,7 +63,7 @@ func _actualizar_continuar() -> void:
 	if ranura == -1:
 		_ayuda_continuar.text = "No hay partidas guardadas."
 	else:
-		_ayuda_continuar.text = "Ranura %d · %s" % [ranura, infos[ranura - 1]["resumen"]]
+		_ayuda_continuar.text = "%s · %s" % [Guardado.nombre_ranura(ranura), infos[ranura]["resumen"]]
 
 
 ## Carga la partida válida más reciente. Si falla, explica el motivo sin salir del menú.
@@ -67,6 +77,14 @@ func _continuar() -> void:
 	if not resultado["ok"]:
 		_aviso.text = resultado["mensaje"]
 		_actualizar_continuar()
+
+
+## Si hay un autoguardado válido, se pide confirmación antes de reemplazarlo.
+func _nuevo_viaje() -> void:
+	if Guardado.info_ranura(Guardado.RANURA_AUTOMATICA)["valida"]:
+		_confirmar_nuevo.popup_centered()
+	else:
+		GestorEscenas.nuevo_viaje()
 
 
 func _abrir_panel(panel: PanelSuperpuesto) -> void:

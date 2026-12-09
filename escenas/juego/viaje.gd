@@ -15,6 +15,8 @@ var _cola_avisos: Array = []
 var _mostrando_aviso := false
 var _palabras_pendientes: PackedStringArray = []
 var _temporizador_palabras: Timer
+var _tween_aviso: Tween
+var _aviso_actual: Dictionary = {}
 
 @onready var _reproductor = %Reproductor
 @onready var _estacion: Label = %Estacion
@@ -47,6 +49,8 @@ func _ready() -> void:
 	# Los minijuegos arcade se detienen mientras hay un panel abierto encima.
 	for panel in _paneles():
 		panel.visibility_changed.connect(_al_cambiar_paneles)
+	for juego in [_reproductor.get_node("%Minijuego"), _reproductor.get_node("%Arcade")]:
+		juego.visibility_changed.connect(_retirar_aviso_si_hay_minijuego)
 
 	_temporizador_palabras = Timer.new()
 	_temporizador_palabras.one_shot = true
@@ -92,6 +96,7 @@ func _al_terminar_capitulo(id_capitulo: String) -> void:
 	# El resumen se prepara antes de cerrar el capítulo (en práctica, el cierre restaura el estado real).
 	_panel_cierre.preparar(id_capitulo)
 	EstadoPartida.completar_capitulo()
+	Guardado.autoguardar()
 	_actualizar_estacion()
 	_panel_cierre.abrir()
 
@@ -105,9 +110,19 @@ func _actualizar_estacion() -> void:
 	var estacion := Contenido.obtener_estacion(EstadoPartida.capitulo_actual)
 	if estacion.is_empty():
 		_estacion.text = "Expreso Saudade · En la vía"
+		_estacion.tooltip_text = ""
 	else:
 		var practica := " (práctica)" if EstadoPartida.en_practica() else ""
-		_estacion.text = "Expreso Saudade · Parada: %s%s" % [estacion.get("nombre", ""), practica]
+		# Sin el nombre del juego delante: con texto grande no cabía la parada.
+		_estacion.text = "Parada: %s%s" % [estacion.get("nombre", ""), practica]
+		# Si aun así no cabe, se corta con «…» y el texto completo queda en la descripción emergente.
+		_estacion.tooltip_text = _estacion.text
+
+
+## Al cerrar la ventana se autoguarda (al volver al menú lo hace GestorEscenas.ir_al_menu).
+func _notification(que: int) -> void:
+	if que == NOTIFICATION_WM_CLOSE_REQUEST:
+		Guardado.autoguardar()
 
 
 func _paneles() -> Array:
@@ -185,6 +200,17 @@ func _avisar(texto: String, prioridad: Prioridad) -> void:
 		_mostrar_siguiente_aviso()
 
 
+## Un aviso a medio mostrar taparía el título del minijuego que se acaba de abrir:
+## se retira y vuelve el primero a la cola, para verse al cerrar el minijuego.
+func _retirar_aviso_si_hay_minijuego() -> void:
+	if not _reproductor.minijuego_abierto() or not _tween_aviso or not _tween_aviso.is_running():
+		return
+	_tween_aviso.kill()
+	_aviso.modulate.a = 0.0
+	_cola_avisos.push_front(_aviso_actual)
+	_mostrar_siguiente_aviso()
+
+
 func _al_cambiar_paneles() -> void:
 	var abierto := false
 	for panel in _paneles():
@@ -209,18 +235,19 @@ func _mostrar_siguiente_aviso() -> void:
 	if _cola_avisos.is_empty():
 		_mostrando_aviso = false
 		return
-	# Con un panel o la pausa abiertos, los avisos esperan para no tapar los títulos.
-	if _hay_panel_abierto():
+	# Con un panel, la pausa o un minijuego abiertos, los avisos esperan para no tapar los títulos.
+	if _hay_panel_abierto() or _reproductor.minijuego_abierto():
 		_mostrando_aviso = true
 		get_tree().create_timer(0.3, true).timeout.connect(_mostrar_siguiente_aviso)
 		return
 	_mostrando_aviso = true
 	var aviso: Dictionary = _cola_avisos.pop_front()
+	_aviso_actual = aviso
 	_aviso.text = aviso["texto"]
 	# El aviso se procesa siempre (también en pausa), así nunca se queda congelado en pantalla.
-	var tween := _aviso.create_tween()
-	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
-	tween.tween_property(_aviso, "modulate:a", 1.0, 0.2)
-	tween.tween_interval(DURACION_AVISO)
-	tween.tween_property(_aviso, "modulate:a", 0.0, 0.3)
-	tween.tween_callback(_mostrar_siguiente_aviso)
+	_tween_aviso = _aviso.create_tween()
+	_tween_aviso.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
+	_tween_aviso.tween_property(_aviso, "modulate:a", 1.0, 0.2)
+	_tween_aviso.tween_interval(DURACION_AVISO)
+	_tween_aviso.tween_property(_aviso, "modulate:a", 0.0, 0.3)
+	_tween_aviso.tween_callback(_mostrar_siguiente_aviso)

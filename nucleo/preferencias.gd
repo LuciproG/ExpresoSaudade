@@ -14,6 +14,10 @@ const SECCION := "preferencias"
 const RESOLUCIONES := [Vector2i(1280, 720), Vector2i(1280, 800), Vector2i(1920, 1080), Vector2i(1920, 1200)]
 const NOMBRES_RESOLUCIONES := ["1280×720 — 16:9", "1280×800 — 16:10", "1920×1080 — 16:9", "1920×1200 — 16:10"]
 
+## Velocidades del efecto de escritura, en caracteres por segundo (0 = el texto aparece entero).
+const VELOCIDADES_TEXTO := [28.0, 55.0, 110.0, 0.0]
+const NOMBRES_VELOCIDADES := ["Lenta", "Normal", "Rápida", "Instantánea"]
+
 const TAMANO_TEXTO_NORMAL := 20
 const TAMANO_TEXTO_GRANDE := 26
 ## Tamaño base (texto normal) de las variaciones de título del tema.
@@ -22,9 +26,11 @@ const TAMANOS_TITULOS := {"Titulo": 44, "Subtitulo": 26}
 const VALORES_POR_DEFECTO := {
 	"indice_resolucion": 0,
 	"pantalla_completa": false,
-	"volumen": 0.8,
+	"volumen_musica": 0.8,
+	"volumen_sfx": 0.8,
 	"texto_grande": false,
 	"mostrar_traducciones": true,
+	"indice_velocidad": 1,
 }
 
 ## Ruta del archivo. Las pruebas automáticas la cambian para no tocar los datos reales.
@@ -32,9 +38,11 @@ var ruta_archivo := RUTA_ARCHIVO_POR_DEFECTO
 
 var indice_resolucion: int = 0
 var pantalla_completa: bool = false
-var volumen: float = 0.8
+var volumen_musica: float = 0.8
+var volumen_sfx: float = 0.8
 var texto_grande: bool = false
 var mostrar_traducciones: bool = true
+var indice_velocidad: int = 1
 ## Mensaje para el jugador si el archivo de preferencias no se pudo leer.
 var aviso_carga := ""
 
@@ -68,18 +76,24 @@ func cargar() -> void:
 	# Cada valor se valida: un archivo editado a mano no debe romper el juego.
 	indice_resolucion = clampi(int(archivo.get_value(SECCION, "indice_resolucion", 0)), 0, RESOLUCIONES.size() - 1)
 	pantalla_completa = bool(archivo.get_value(SECCION, "pantalla_completa", false))
-	volumen = clampf(float(archivo.get_value(SECCION, "volumen", 0.8)), 0.0, 1.0)
+	# «volumen» es la clave del antiguo control único: sirve de valor inicial para los dos.
+	var antiguo: Variant = archivo.get_value(SECCION, "volumen", 0.8)
+	volumen_musica = clampf(float(archivo.get_value(SECCION, "volumen_musica", antiguo)), 0.0, 1.0)
+	volumen_sfx = clampf(float(archivo.get_value(SECCION, "volumen_sfx", antiguo)), 0.0, 1.0)
 	texto_grande = bool(archivo.get_value(SECCION, "texto_grande", false))
 	mostrar_traducciones = bool(archivo.get_value(SECCION, "mostrar_traducciones", true))
+	indice_velocidad = clampi(int(archivo.get_value(SECCION, "indice_velocidad", 1)), 0, VELOCIDADES_TEXTO.size() - 1)
 
 
 func guardar() -> void:
 	var archivo := ConfigFile.new()
 	archivo.set_value(SECCION, "indice_resolucion", indice_resolucion)
 	archivo.set_value(SECCION, "pantalla_completa", pantalla_completa)
-	archivo.set_value(SECCION, "volumen", volumen)
+	archivo.set_value(SECCION, "volumen_musica", volumen_musica)
+	archivo.set_value(SECCION, "volumen_sfx", volumen_sfx)
 	archivo.set_value(SECCION, "texto_grande", texto_grande)
 	archivo.set_value(SECCION, "mostrar_traducciones", mostrar_traducciones)
+	archivo.set_value(SECCION, "indice_velocidad", indice_velocidad)
 	var error := archivo.save(ruta_archivo)
 	if error != OK:
 		push_warning("Preferencias: no se pudieron guardar (%s)." % error_string(error))
@@ -95,9 +109,11 @@ func restablecer() -> void:
 func _poner_valores_por_defecto() -> void:
 	indice_resolucion = VALORES_POR_DEFECTO["indice_resolucion"]
 	pantalla_completa = VALORES_POR_DEFECTO["pantalla_completa"]
-	volumen = VALORES_POR_DEFECTO["volumen"]
+	volumen_musica = VALORES_POR_DEFECTO["volumen_musica"]
+	volumen_sfx = VALORES_POR_DEFECTO["volumen_sfx"]
 	texto_grande = VALORES_POR_DEFECTO["texto_grande"]
 	mostrar_traducciones = VALORES_POR_DEFECTO["mostrar_traducciones"]
+	indice_velocidad = VALORES_POR_DEFECTO["indice_velocidad"]
 
 
 # --- Cambios desde la pantalla de ajustes ------------------------------------------
@@ -116,8 +132,12 @@ func establecer_pantalla_completa(activar: bool) -> void:
 
 
 ## Con «guardar» falso solo se aplica (mientras se arrastra el control); se guarda al soltarlo.
-func establecer_volumen(valor: float, guardar := true) -> void:
-	volumen = clampf(valor, 0.0, 1.0)
+## «bus» es "Musica" o "SFX".
+func establecer_volumen(bus: String, valor: float, guardar := true) -> void:
+	if bus == "Musica":
+		volumen_musica = clampf(valor, 0.0, 1.0)
+	else:
+		volumen_sfx = clampf(valor, 0.0, 1.0)
 	aplicar_volumen()
 	if guardar:
 		_guardar_y_avisar()
@@ -132,6 +152,16 @@ func establecer_texto_grande(activar: bool) -> void:
 func establecer_traducciones(mostrar: bool) -> void:
 	mostrar_traducciones = mostrar
 	_guardar_y_avisar()
+
+
+func establecer_velocidad_texto(indice: int) -> void:
+	indice_velocidad = clampi(indice, 0, VELOCIDADES_TEXTO.size() - 1)
+	_guardar_y_avisar()
+
+
+## Caracteres por segundo del efecto de escritura (0 = sin efecto).
+func velocidad_texto() -> float:
+	return VELOCIDADES_TEXTO[indice_velocidad]
 
 
 func _guardar_y_avisar() -> void:
@@ -190,9 +220,14 @@ func resolucion_nativa() -> Vector2i:
 
 
 func aplicar_volumen() -> void:
-	var bus := AudioServer.get_bus_index("Master")
-	AudioServer.set_bus_mute(bus, volumen <= 0.001)
-	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(volumen, 0.0001)))
+	_aplicar_bus("Musica", volumen_musica)
+	_aplicar_bus("SFX", volumen_sfx)
+
+
+func _aplicar_bus(nombre: String, valor: float) -> void:
+	var bus := AudioServer.get_bus_index(nombre)
+	AudioServer.set_bus_mute(bus, valor <= 0.001)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(valor, 0.0001)))
 
 
 ## El tema es el «tema del proyecto» (Proyecto > Configuración > GUI > Tema), así llega también

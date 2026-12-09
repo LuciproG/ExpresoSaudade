@@ -80,10 +80,14 @@ Las palabras que escuchas o usas se anotan solas en el cuaderno para que puedas 
 • Esc: pausa o cerrar el panel abierto.
 • Intro o Espacio: avanzar o pulsar el botón seleccionado.
 • H o rueda del ratón hacia arriba: abrir el historial de diálogos.
+• 1 a 9: elegir la respuesta con ese número.
 • Tab y flechas: moverse por los menús con el teclado.
 
-[color=#f2c230]Traducciones de apoyo[/color]
-Puedes mostrarlas u ocultarlas en Ajustes."
+[color=#f2c230]Guardar[/color]
+El juego se guarda solo en cada decisión y al salir; «Continuar» te devuelve a donde lo dejaste. También puedes guardar a mano en tres ranuras desde la pausa.
+
+[color=#f2c230]Traducciones y lectura[/color]
+En Ajustes puedes mostrar u ocultar las traducciones de apoyo y elegir la velocidad del texto."
 
 [node name="Volver" type="Button" parent="Centro/Panel/Columna"]
 unique_name_in_owner = true

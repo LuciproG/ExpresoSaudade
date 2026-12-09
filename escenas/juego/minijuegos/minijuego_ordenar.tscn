@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://escenas/juego/minijuego_ordenar.gd" id="1_minijuego_ordenar"]
-[ext_resource type="Script" path="res://escenas/juego/zona_palabras.gd" id="2_zona_palabras"]
+[ext_resource type="Script" path="res://escenas/juego/minijuegos/minijuego_ordenar.gd" id="1_minijuego_ordenar"]
+[ext_resource type="Script" path="res://escenas/juego/minijuegos/zona_palabras.gd" id="2_zona_palabras"]
 
 [node name="MinijuegoOrdenar" type="Control"]
 layout_mode = 3

@@ -8,6 +8,9 @@ extends Node
 
 const CARPETA_POR_DEFECTO := "user://partidas"
 const NUMERO_RANURAS := 3
+## Ranura del autoguardado: el juego la escribe solo (en decisiones, minijuegos y al salir).
+## No se puede elegir para guardar a mano, pero sí para cargar.
+const RANURA_AUTOMATICA := 0
 const VERSION_FORMATO := 1
 const IDENTIFICADOR_JUEGO := "expreso_saudade"
 
@@ -27,7 +30,7 @@ func ruta_respaldo(ranura: int) -> String:
 
 ## Guarda la partida actual. Devuelve {"ok": bool, "mensaje": String}.
 func guardar(ranura: int) -> Dictionary:
-	if ranura < 1 or ranura > NUMERO_RANURAS:
+	if ranura < RANURA_AUTOMATICA or ranura > NUMERO_RANURAS:
 		return _resultado(false, "La ranura %d no existe." % ranura)
 	if not EstadoPartida.en_partida:
 		return _resultado(false, "No hay ninguna partida en curso para guardar.")
@@ -80,21 +83,35 @@ func guardar(ranura: int) -> Dictionary:
 	return _resultado(true, "Partida guardada en la ranura %d." % ranura)
 
 
+## Guarda en la ranura automática si hay partida. Un fallo solo se avisa en la consola:
+## el autoguardado nunca debe interrumpir el juego.
+func autoguardar() -> void:
+	if not EstadoPartida.en_partida:
+		return
+	var resultado := guardar(RANURA_AUTOMATICA)
+	if not resultado["ok"]:
+		push_warning("Autoguardado: " + resultado["mensaje"])
+
+
+static func nombre_ranura(ranura: int) -> String:
+	return "Autoguardado" if ranura == RANURA_AUTOMATICA else "Ranura %d" % ranura
+
+
 # --- Cargar ----------------------------------------------------------------------------
 
 ## Carga una ranura en EstadoPartida. Devuelve {"ok": bool, "mensaje": String}.
 ## Si el archivo principal está dañado y hay respaldo válido, se carga el respaldo.
 func cargar(ranura: int) -> Dictionary:
 	var lectura := _leer_y_validar(ruta_ranura(ranura))
-	var mensaje := "Partida de la ranura %d cargada." % ranura
+	var mensaje := "Partida cargada (%s)." % nombre_ranura(ranura).to_lower()
 	if not lectura["ok"]:
 		var respaldo := _leer_y_validar(ruta_respaldo(ranura))
 		if not respaldo["ok"]:
 			return _resultado(false, lectura["mensaje"])
 		lectura = respaldo
-		mensaje = "La partida de la ranura %d estaba dañada. Se cargó su copia de respaldo anterior." % ranura
+		mensaje = "La partida (%s) estaba dañada. Se cargó su copia de respaldo anterior." % nombre_ranura(ranura).to_lower()
 	if not EstadoPartida.desde_diccionario(lectura["estado"]):
-		return _resultado(false, "La partida de la ranura %d tiene datos incompatibles con esta versión." % ranura)
+		return _resultado(false, "La partida (%s) tiene datos incompatibles con esta versión." % nombre_ranura(ranura).to_lower())
 	return _resultado(true, mensaje)
 
 
@@ -150,10 +167,11 @@ func info_ranura(ranura: int) -> Dictionary:
 	return info
 
 
-## info_ranura de todas las ranuras, en orden (la ranura N está en el índice N - 1).
+## info_ranura de todas las ranuras, en orden y con el autoguardado primero
+## (la ranura N está en el índice N; la automática es la 0).
 func infos_ranuras() -> Array:
 	var infos: Array = []
-	for ranura in range(1, NUMERO_RANURAS + 1):
+	for ranura in range(RANURA_AUTOMATICA, NUMERO_RANURAS + 1):
 		infos.append(info_ranura(ranura))
 	return infos
 
@@ -165,8 +183,8 @@ func ranura_mas_reciente(infos: Array = []) -> int:
 		infos = infos_ranuras()
 	var mejor := -1
 	var mejor_tiempo := -1.0
-	for ranura in range(1, NUMERO_RANURAS + 1):
-		var info: Dictionary = infos[ranura - 1]
+	for ranura in range(RANURA_AUTOMATICA, NUMERO_RANURAS + 1):
+		var info: Dictionary = infos[ranura]
 		if info["valida"] and info["marca_tiempo"] > mejor_tiempo:
 			mejor = ranura
 			mejor_tiempo = info["marca_tiempo"]
@@ -175,7 +193,7 @@ func ranura_mas_reciente(infos: Array = []) -> int:
 
 ## Borra solo los archivos que crea el juego: partidas, respaldos, temporales y preferencias.
 func borrar_todos_los_datos() -> void:
-	for ranura in range(1, NUMERO_RANURAS + 1):
+	for ranura in range(RANURA_AUTOMATICA, NUMERO_RANURAS + 1):
 		for ruta in [ruta_ranura(ranura), ruta_respaldo(ranura), ruta_ranura(ranura) + ".tmp"]:
 			if FileAccess.file_exists(ruta):
 				DirAccess.remove_absolute(ruta)

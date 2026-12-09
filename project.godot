@@ -14,13 +14,19 @@ config/custom_user_dir_name="ExpresoSaudade"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="res://recursos/buses_audio.tres"
+
 [autoload]
 
 Contenido="*res://nucleo/contenido.gd"
 Preferencias="*res://nucleo/preferencias.gd"
+Musica="*res://nucleo/musica.gd"
 EstadoPartida="*res://nucleo/estado_partida.gd"
 Guardado="*res://nucleo/guardado.gd"
 GestorEscenas="*res://nucleo/gestor_escenas.gd"
+PanelDesarrollo="*res://escenas/comunes/panel_desarrollo.gd"
 
 [display]
 

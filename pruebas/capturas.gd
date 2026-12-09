@@ -36,6 +36,8 @@ func _ready() -> void:
 
 func _capturar_combinacion(combinacion: Dictionary) -> void:
 	_carpeta = "res://capturas/%s" % combinacion["nombre"]
+	# Cada combinación empieza sin partidas (la anterior deja un autoguardado al salir).
+	Guardado.borrar_todos_los_datos()
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(_carpeta))
 	DisplayServer.window_set_size(combinacion["tamano"])
 	Preferencias.texto_grande = combinacion["texto_grande"]

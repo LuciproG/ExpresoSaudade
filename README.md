@@ -24,7 +24,13 @@ Hay una prueba de humo que revisa el contenido, recorre el capítulo, guarda y c
 godot --headless --path . res://pruebas/prueba_humo.tscn
 ```
 
-Termina con `RESULTADO: CORRECTO` (código 0) o con la lista de fallos (código 1). Usa una carpeta temporal propia, así que no toca tus partidas ni tus ajustes. La primera vez, abre el proyecto en el editor (o ejecuta `godot --headless --path . --import`) para que Godot registre las clases.
+Termina con `RESULTADO: CORRECTO` (código 0) o con la lista de fallos (código 1). Cualquier error de script durante la prueba también cuenta como fallo. Usa una carpeta temporal propia, así que no toca tus partidas ni tus ajustes. La primera vez, abre el proyecto en el editor (o ejecuta `godot --headless --path . --import`) para que Godot registre las clases.
+
+También hay un **jugador aleatorio** que juega partidas completas con la pantalla real: elige al azar, abre y cierra paneles con Esc, cambia ajustes, guarda y carga a mitad, repite en modo práctica y, al final, aporrea cada minijuego con clics y teclas al azar. Busca bloqueos, errores del guion y estados imposibles:
+
+```
+godot --headless --path . res://pruebas/prueba_aleatoria.tscn -- partidas=20 semilla=1
+```
 
 ## Qué incluye esta base
 
@@ -41,8 +47,10 @@ Termina con `RESULTADO: CORRECTO` (código 0) o con la lista de fallos (código 
 | Vínculos con medidor y recuerdos desbloqueables | Hecho (base) |
 | Mapa con las cinco paradas; las que no tienen contenido se marcan «Sin contenido todavía» | Hecho |
 | Pantalla de cierre con vínculo, recuerdos y aprendizaje; Repetir (práctica), Repasar, Ver mapa y Volver al menú | Hecho |
-| Guardado y carga en 3 ranuras, con respaldo y detección de archivos dañados | Hecho |
-| Ajustes: resolución, pantalla completa sin bordes, volumen, texto grande, traducciones y «Borrar todos los datos» | Hecho |
+| Guardado y carga en 3 ranuras, con respaldo, detección de archivos dañados y confirmación antes de sobrescribir | Hecho |
+| Autoguardado (en cada decisión, minijuego y final, al volver al menú y al cerrar la ventana); «Continuar» lo usa si es lo más reciente | Hecho |
+| Elegir opciones con las teclas 1 a 9 (cada opción muestra su número) | Hecho |
+| Ajustes: resolución, pantalla completa sin bordes, volumen de música y efectos, texto grande, velocidad del texto, traducciones y «Borrar todos los datos» | Hecho |
 
 ### Contenido provisional
 
@@ -59,15 +67,18 @@ nucleo/                  Lógica sin interfaz (singletons autocargados)
   guardado.gd            Guardado: ranuras en JSON con suma MD5 y copia de respaldo
   preferencias.gd        Preferencias: pantalla, volumen y lectura (user://preferencias.cfg)
   gestor_escenas.gd      GestorEscenas: navegación y acciones entre pantallas
+  musica.gd              Musica: música de fondo en el bus «Musica»
 escenas/
   comunes/panel_superpuesto.gd   Base de los paneles que se abren encima (Esc los cierra)
+  comunes/panel_desarrollo.gd    Panel de desarrollo (F12): saltar en el guion, ganar minijuegos, rendimiento
   comunes/escenario.tscn         Fondo a pantalla completa por capas (fondo + paisaje tras los vitrales)
   menus/                 Menú principal, pausa, ajustes, ranuras, cómo jugar y créditos
   juego/
     viaje.tscn           Pantalla de juego: barra superior, avisos y paneles
     reproductor_dialogo  Reproduce los capítulos (diálogos, elecciones, minijuegos...)
-    minijuego_ordenar    Minijuego de armar frases; usa ficha_palabra.gd y zona_palabras.gd
-    minijuegos/          Minijuegos arcade: marco común (minijuego_arcade) y un modo por tipo
+    minijuegos/          Todos los minijuegos:
+                         minijuego_ordenar (armar frases; usa ficha_palabra.gd y zona_palabras.gd)
+                         minijuego_arcade, marco común de los arcade, con un modo por tipo
                          (modo_atrapar, modo_disparar, modo_clasificar, modo_memoria), todos hijos de modo_arcade.gd
     mapa, cuaderno, vinculos
 contenido/               Todo el texto del juego, editable sin tocar código
@@ -78,9 +89,12 @@ contenido/               Todo el texto del juego, editable sin tocar código
   fondos.json            Fondos a pantalla completa y paisajes de cada parada
   capitulos/             Un archivo JSON por parada con contenido
 recursos/tema.tres       Tema visual (colores, tamaños de letra y qué imagen de art/ usa cada control)
+recursos/buses_audio.tres Buses de audio (Master, Musica, SFX)
+audio/musica/            Pistas de música
+pruebas/                 Prueba de humo y generador de capturas (capturas/, ignorada)
+trabajo/                 Carpeta local ignorada por git y Godot: auditorías, salidas y temporales
 art/                     TODO el arte reemplazable: fondos, botones, paneles, retratos, minijuegos (ver art/LEEME.txt)
 nucleo/arte.gd           Arte: rutas de art/ para lo que se dibuja desde código (mapa, minijuegos, retratos)
-pruebas/                 Prueba de humo automática
 ```
 
 Las escenas se pueden abrir y modificar desde el editor. Los scripts acceden a los nodos importantes con nombres únicos (`%Nombre`), así que puedes reordenar o recolocar nodos sin romper la lógica mientras conserves esos nombres.
@@ -189,7 +203,7 @@ Contiene `preferencias.cfg` y `partidas/ranura_N.json` (más `.bak` con la copia
 - **Ventana base de 1280×720 con estirado `canvas_items` y aspecto `expand`:** en 16:10 aparece más espacio vertical en lugar de deformar la imagen. Los paneles usan anclas y contenedores, y los textos largos se desplazan.
 - **Pantalla completa sin bordes** usa el modo `WINDOW_MODE_FULLSCREEN` de Godot (no exclusivo), que toma la resolución nativa del monitor. La resolución elegida se recuerda y se aplica al volver a ventana. Si no cabe en el monitor, la ventana se reduce manteniendo la proporción.
 - **Texto grande** sube el tamaño base de letra de 20 a 26 puntos en todo el juego.
-- **Tres ranuras manuales.** «Continuar» carga la partida válida más reciente. Guardar sobrescribe sin pedir confirmación, pero conserva la versión anterior como respaldo.
+- **Tres ranuras manuales y un autoguardado.** «Continuar» carga la partida válida más reciente, sea manual o automática. Guardar encima de una partida pide confirmación y además conserva la versión anterior como respaldo. El autoguardado (`partidas/ranura_0.json`) solo se puede cargar; «Nuevo viaje» avisa antes de reemplazarlo.
 - **Al guardar a mitad de capítulo** se recuerda el nodo visible. Los efectos se aplican al elegir o al pasar por nodos de efecto, por eso cargar no los repite.
 - **Repetir un capítulo completado es «modo práctica».** Se juega desde el estado que había antes de la primera vez y, al terminar, se recupera el estado real. Así no se acumulan vínculo, recuerdos ni decisiones incompatibles; el vocabulario visto sí se conserva.
 - **Al cargar**, el diálogo visible no vuelve a contar sus palabras, y el minijuego se retoma con sus fichas, intentos y pistas (no se puede recuperar la bonificación de primer intento).

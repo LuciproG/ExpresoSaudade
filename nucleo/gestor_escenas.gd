@@ -9,7 +9,11 @@ const ESCENA_VIAJE := "res://escenas/juego/viaje.tscn"
 var _mensaje_pendiente := ""
 
 
+## Antes de salir se autoguarda la partida en curso. Tras «Borrar todos los datos» ya no hay
+## partida y no se guarda nada. (Al cargar otra partida no se autoguarda: se pisaría el
+## autoguardado con la partida recién cargada.)
 func ir_al_menu(mensaje := "") -> void:
+	Guardado.autoguardar()
 	_cambiar_a(ESCENA_MENU, mensaje)
 
 

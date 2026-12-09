@@ -13,8 +13,6 @@ signal capitulo_terminado(id_capitulo: String)
 ## Cada línea es un texto o {"texto": ..., "luego": ...} (la línea cambia tras un rato).
 signal escena_cambiada(id_fondo: String, id_paisaje: String, instantaneo: bool, por_negro: bool, rotulo: Array)
 
-## Caracteres por segundo del efecto de escritura.
-const VELOCIDAD_TEXTO := 55.0
 ## Límite de nodos automáticos seguidos (efecto/condición) para detectar bucles en el guion.
 const MAXIMO_SALTOS := 100
 
@@ -176,6 +174,9 @@ func _mostrar_nodo(id_nodo: String, nodo: Dictionary) -> void:
 	_caja.show()
 	_mostrar_personaje(str(nodo.get("personaje", "")), str(nodo.get("expresion", "")))
 	_colocar_retrato(str(nodo.get("retrato", POSICION_RETRATO_NORMAL)))
+	# Autoguardado en cada decisión, minijuego y final (no al retomar justo después de cargar).
+	if str(nodo.get("tipo", "dialogo")) != "dialogo" and not _cargando:
+		Guardado.autoguardar()
 	match str(nodo.get("tipo", "dialogo")):
 		"dialogo":
 			_escribir(str(nodo.get("texto", "")), str(nodo.get("traduccion", "")))
@@ -261,9 +262,14 @@ func _escribir(texto: String, traduccion: String) -> void:
 	_traduccion.text = traduccion
 	if _tween_texto:
 		_tween_texto.kill()
+	# Velocidad elegida en Ajustes (Preferencias.velocidad_texto); 0 = el texto aparece entero.
+	var velocidad := Preferencias.velocidad_texto()
+	if velocidad <= 0.0:
+		_completar_texto()
+		return
 	_texto.visible_ratio = 0.0
 	_actualizar_traducciones()
-	var duracion := maxf(0.1, texto.length() / VELOCIDAD_TEXTO)
+	var duracion := maxf(0.1, texto.length() / velocidad)
 	_tween_texto = create_tween()
 	_tween_texto.tween_property(_texto, "visible_ratio", 1.0, duracion)
 	# La traducción aparece cuando el portugués termina de escribirse.
@@ -285,11 +291,13 @@ func _crear_opciones(opciones: Array) -> void:
 	for hijo in _opciones.get_children():
 		_opciones.remove_child(hijo)
 		hijo.queue_free()
-	for opcion in opciones:
+	for i in opciones.size():
+		var opcion: Dictionary = opciones[i]
 		var bloque := VBoxContainer.new()
 		bloque.add_theme_constant_override("separation", 2)
 		var boton := Button.new()
-		boton.text = str(opcion.get("texto", ""))
+		# El número indica la tecla que la elige (1 a 9).
+		boton.text = ("%d. " % (i + 1) if i < 9 else "") + str(opcion.get("texto", ""))
 		boton.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		boton.pressed.connect(_elegir.bind(opcion))
 		bloque.add_child(boton)
@@ -326,6 +334,17 @@ func minijuego_abierto() -> bool:
 	return _minijuego.visible or _arcade.visible
 
 
+## Atajo del panel de desarrollo (F12): cierra el minijuego abierto como si se hubiera
+## terminado con «resultado» (ver nivel_resultado).
+func forzar_fin_minijuego(resultado: Dictionary) -> void:
+	if not minijuego_abierto():
+		return
+	_minijuego.hide()
+	_arcade.hide()
+	_arcade.pausar(true)
+	_al_terminar_minijuego(resultado)
+
+
 func _al_cambiar_minijuego(estado: Dictionary) -> void:
 	EstadoPartida.estado_minijuego = estado.duplicate(true)
 	EstadoPartida.estado_minijuego["nodo"] = _id_nodo
@@ -352,6 +371,10 @@ static func nivel_resultado(resultado: Dictionary) -> String:
 
 
 func _avanzar() -> void:
+	# Sin capítulo (p. ej. un segundo «Ver resumen» tras cerrar) no hay nada que avanzar:
+	# repetirlo cerraría el capítulo otra vez y el cierre se quedaría sin capítulo que repetir.
+	if _capitulo.is_empty():
+		return
 	if not _texto_completo():
 		_completar_texto()
 		return
@@ -373,6 +396,15 @@ func _al_pulsar_caja(evento: InputEvent) -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
+	# Las teclas 1 a 9 eligen la opción con ese número.
+	if _panel_opciones.visible and evento is InputEventKey and evento.pressed and not evento.echo:
+		var indice: int = evento.keycode - KEY_1
+		if evento.keycode >= KEY_KP_1 and evento.keycode <= KEY_KP_9:
+			indice = evento.keycode - KEY_KP_1
+		if indice >= 0 and indice < mini(9, _opciones.get_child_count()):
+			get_viewport().set_input_as_handled()
+			_opciones.get_child(indice).get_child(0).pressed.emit()
+			return
 	# Intro o Espacio también avanzan si el foco no está en otro botón.
 	if _caja.visible and _siguiente.visible and evento.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()

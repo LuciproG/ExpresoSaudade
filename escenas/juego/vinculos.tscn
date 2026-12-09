@@ -30,7 +30,7 @@ grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="Centro"]
 layout_mode = 2
-custom_minimum_size = Vector2(860, 500)
+custom_minimum_size = Vector2(860, 640)
 
 [node name="Columna" type="VBoxContainer" parent="Centro/Panel"]
 layout_mode = 2

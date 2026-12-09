@@ -99,17 +99,17 @@ layout_mode = 2
 theme_type_variation = &"Subtitulo"
 text = "Sonido"
 
-[node name="FilaVolumen" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+[node name="FilaVolumenMusica" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumenMusica"]
 layout_mode = 2
-text = "Volumen general"
+text = "Música"
 custom_minimum_size = Vector2(300, 0)
 autowrap_mode = 3
 
-[node name="Volumen" type="HSlider" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
+[node name="VolumenMusica" type="HSlider" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumenMusica"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -117,7 +117,31 @@ size_flags_vertical = 4
 step = 1.0
 value = 80.0
 
-[node name="ValorVolumen" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumen"]
+[node name="ValorMusica" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumenMusica"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80 %"
+custom_minimum_size = Vector2(80, 0)
+
+[node name="FilaVolumenSFX" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumenSFX"]
+layout_mode = 2
+text = "Efectos de sonido"
+custom_minimum_size = Vector2(300, 0)
+autowrap_mode = 3
+
+[node name="VolumenSFX" type="HSlider" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumenSFX"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+value = 80.0
+
+[node name="ValorSFX" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVolumenSFX"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "80 %"
@@ -141,6 +165,21 @@ autowrap_mode = 3
 [node name="TextoGrande" type="CheckButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaTextoGrande"]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="FilaVelocidad" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Etiqueta" type="Label" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVelocidad"]
+layout_mode = 2
+text = "Velocidad del texto"
+custom_minimum_size = Vector2(300, 0)
+autowrap_mode = 3
+
+[node name="VelocidadTexto" type="OptionButton" parent="Centro/Panel/Columna/Desplazamiento/Contenido/FilaVelocidad"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="FilaTraducciones" type="HBoxContainer" parent="Centro/Panel/Columna/Desplazamiento/Contenido"]
 layout_mode = 2

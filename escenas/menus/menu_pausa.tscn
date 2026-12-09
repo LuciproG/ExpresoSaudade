@@ -100,4 +100,4 @@ size = Vector2i(560, 150)
 ok_button_text = "Volver al menú"
 cancel_button_text = "Seguir jugando"
 dialog_autowrap = true
-dialog_text = "¿Quieres volver al menú principal? Se perderá el progreso que no hayas guardado."
+dialog_text = "¿Quieres volver al menú principal? Tu progreso queda en el autoguardado: podrás seguir con «Continuar»."
