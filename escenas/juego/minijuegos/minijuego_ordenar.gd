@@ -143,6 +143,7 @@ func _al_pulsar_ficha(ficha: FichaPalabra) -> void:
 	if _resuelto:
 		return
 	var destino = _zona_banco if ficha.get_parent() == _zona_frase else _zona_frase
+	Sonidos.reproducir("ficha_soltar")
 	destino.recibir_ficha(ficha)
 	Foco.enfocar_luego(ficha)
 
@@ -188,6 +189,7 @@ func _comprobar() -> void:
 
 
 func _tras_fallo() -> void:
+	Sonidos.reproducir("error")
 	if _intentos >= INTENTOS_PARA_SOLUCION:
 		_boton_solucion.show()
 
@@ -234,6 +236,7 @@ func _ver_solucion() -> void:
 
 
 func _resolver(reaccion: Dictionary, nota: String) -> void:
+	Sonidos.reproducir("completado")
 	_resuelto = true
 	_avisar_estado()
 	_mostrar_reaccion(reaccion, nota)

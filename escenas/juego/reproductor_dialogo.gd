@@ -3,7 +3,7 @@ extends Control
 ##
 ## Recorre los nodos de un capítulo en JSON: diálogos, elecciones, minijuegos (ordenar y los
 ## de estilo arcade: atrapar, disparar, clasificar, memoria), efectos, condiciones y fin. Cualquier nodo puede cambiar el «fondo» o el «paisaje» (la vista
-## tras los vitrales); el cambio se queda hasta que otro nodo lo cambie. La lógica es genérica:
+## tras los vitrales); el cambio se queda hasta que otro nodo lo cambie. Un «sonido» suena una vez al llegar al nodo. La lógica es genérica:
 ## para cambiar la historia solo hay que editar los archivos de res://contenido/capitulos/.
 
 signal capitulo_terminado(id_capitulo: String)
@@ -56,6 +56,8 @@ var _cargando := false
 
 func _ready() -> void:
 	_siguiente.pressed.connect(_avanzar)
+	# Avanzar ya suena con «avance»; sin el clic genérico de los botones.
+	_siguiente.set_meta(Sonidos.SIN_CLIC, true)
 	_caja.gui_input.connect(_al_pulsar_caja)
 	_minijuego.terminado.connect(_al_terminar_minijuego)
 	_minijuego.estado_cambiado.connect(_al_cambiar_minijuego)
@@ -110,6 +112,9 @@ func _ir_a(id_nodo: String) -> void:
 			return
 		var nodo: Dictionary = nodos[id_nodo]
 		_aplicar_escena(nodo)
+		# «sonido»: efecto de audio/sfx/ al llegar al nodo (no se repite al cargar).
+		if nodo.has("sonido") and not _cargando:
+			Sonidos.reproducir(str(nodo["sonido"]))
 		var tipo := str(nodo.get("tipo", "dialogo"))
 		if tipo == "efecto":
 			EstadoPartida.aplicar_efectos(nodo.get("efectos", {}))
@@ -379,6 +384,7 @@ func _avanzar() -> void:
 		_completar_texto()
 		return
 	var tipo := str(_nodo.get("tipo", "dialogo"))
+	Sonidos.reproducir("avance")
 	if tipo == "dialogo":
 		_ir_a(str(_nodo.get("siguiente", "")))
 	elif tipo == "fin":

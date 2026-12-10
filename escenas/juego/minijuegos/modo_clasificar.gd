@@ -83,6 +83,7 @@ func _altura_suelo(carril: int) -> float:
 
 
 func _aterrizar() -> void:
+	Sonidos.reproducir("encajar")
 	var pieza := _pieza_actual()
 	var categoria: Dictionary = _categorias()[_carril]
 	var validas: Array = pieza.get("categorias", [])

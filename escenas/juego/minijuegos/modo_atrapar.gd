@@ -115,6 +115,7 @@ func _aparecer() -> void:
 
 
 func _atrapar(palabra: Dictionary) -> void:
+	Sonidos.reproducir("atrapar")
 	var objetivos := _objetivos()
 	if palabra["indice"] == _siguiente:
 		_siguiente += 1

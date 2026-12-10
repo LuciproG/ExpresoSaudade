@@ -16,6 +16,7 @@ const PanelRanuras := preload("res://escenas/menus/panel_ranuras.gd")
 func _ready() -> void:
 	_raiz.hide()
 	_reanudar.pressed.connect(cerrar)
+	_reanudar.set_meta(Sonidos.SIN_CLIC, true)
 	%Guardar.pressed.connect(_panel_ranuras.abrir_en_modo.bind(PanelRanuras.Modo.GUARDAR))
 	%Cargar.pressed.connect(_panel_ranuras.abrir_en_modo.bind(PanelRanuras.Modo.CARGAR))
 	%Ajustes.pressed.connect(_panel_ajustes.abrir)
@@ -35,6 +36,7 @@ func _al_cambiar_subpanel() -> void:
 
 func abrir() -> void:
 	get_tree().paused = true
+	Sonidos.reproducir("panel_abrir")
 	_mensaje.text = ""
 	_raiz.show()
 	Foco.enfocar_luego(_reanudar)
@@ -42,6 +44,7 @@ func abrir() -> void:
 
 func cerrar() -> void:
 	_raiz.hide()
+	Sonidos.reproducir("panel_cerrar")
 	get_tree().paused = false
 
 

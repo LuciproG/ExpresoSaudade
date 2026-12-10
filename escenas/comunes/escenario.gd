@@ -124,6 +124,7 @@ func _fundido_por_negro(anterior: Control, rotulo: Array = []) -> void:
 		anterior.queue_free()
 		nueva.show())
 	if textos:
+		_fundido.tween_callback(Sonidos.reproducir.bind("rotulo"))
 		_fundido.tween_property(textos, "modulate:a", 1.0, DURACION_ROTULO_APARECER)
 		_fundido.tween_interval(DURACION_ROTULO_VISIBLE)
 		var cambiantes := _lineas_que_cambian(textos)

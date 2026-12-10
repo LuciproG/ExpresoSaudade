@@ -38,6 +38,7 @@ func _ready() -> void:
 	%BotonPausa.pressed.connect(_menu_pausa.abrir)
 	_reproductor.capitulo_terminado.connect(_al_terminar_capitulo)
 	_reproductor.escena_cambiada.connect(_escenario.mostrar)
+	_reproductor.escena_cambiada.connect(_al_cambiar_escena)
 	_panel_mapa.estacion_elegida.connect(_viajar_a)
 	_panel_cierre.repetir_pedido.connect(_viajar_a)
 	_panel_cierre.repasar_pedido.connect(_panel_cuaderno.abrir)
@@ -119,6 +120,20 @@ func _actualizar_estacion() -> void:
 		_estacion.tooltip_text = _estacion.text
 
 
+## La música calla en los fondos con «silencio» (el negro y la TV del principio) y el
+## ambiente sigue a la escena (el traqueteo, solo en la vía y dentro del vagón).
+func _al_cambiar_escena(id_fondo: String, id_paisaje: String, _instantaneo: bool, _por_negro: bool, _rotulo: Array) -> void:
+	if Contenido.obtener_fondo(id_fondo).get("silencio", false):
+		Musica.silenciar()
+	else:
+		Musica.viaje()
+	Sonidos.ambiente(Contenido.ambiente_de(id_fondo, id_paisaje))
+
+
+func _exit_tree() -> void:
+	Sonidos.ambiente("")
+
+
 ## Al cerrar la ventana se autoguarda (al volver al menú lo hace GestorEscenas.ir_al_menu).
 func _notification(que: int) -> void:
 	if que == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -170,6 +185,7 @@ func _publicar_palabras() -> void:
 		var resto := " y %d más" % (cantidad - 3) if cantidad > 3 else ""
 		texto = "%d palabras nuevas en el cuaderno: %s%s" % [cantidad, ", ".join(muestra), resto]
 	_palabras_pendientes.clear()
+	Sonidos.reproducir("lapiz")
 	# Un aviso de palabras anterior que aún espera queda sustituido por el más reciente.
 	_cola_avisos = _cola_avisos.filter(func(aviso): return aviso["prioridad"] != Prioridad.PALABRAS)
 	_avisar(texto, Prioridad.PALABRAS)
@@ -177,6 +193,7 @@ func _publicar_palabras() -> void:
 
 func _al_desbloquear_recuerdo(id_recuerdo: String) -> void:
 	var recuerdo: Dictionary = Contenido.recuerdos.get(id_recuerdo, {})
+	Sonidos.reproducir("recuerdo")
 	_avisar("Recuerdo desbloqueado: %s" % recuerdo.get("titulo", id_recuerdo), Prioridad.RECUERDO)
 
 
@@ -184,6 +201,7 @@ func _al_cambiar_vinculo(id_personaje: String, _valor: int, diferencia: int) -> 
 	if diferencia == 0:
 		return
 	var sentido := "mejora" if diferencia > 0 else "empeora"
+	Sonidos.reproducir("vinculo_sube" if diferencia > 0 else "vinculo_baja")
 	_avisar("Tu vínculo con %s %s" % [Contenido.nombre_personaje(id_personaje), sentido], Prioridad.VINCULO)
 
 

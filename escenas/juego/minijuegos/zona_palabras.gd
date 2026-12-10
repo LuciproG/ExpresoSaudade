@@ -9,6 +9,7 @@ func _can_drop_data(_posicion: Vector2, datos: Variant) -> bool:
 
 
 func _drop_data(posicion: Vector2, datos: Variant) -> void:
+	Sonidos.reproducir("ficha_soltar")
 	recibir_ficha(datos["ficha"], _indice_en_posicion(posicion))
 
 

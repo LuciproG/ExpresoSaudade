@@ -20,6 +20,7 @@ buses/default_bus_layout="res://recursos/buses_audio.tres"
 
 [autoload]
 
+Sonidos="*res://nucleo/sonidos.gd"
 Contenido="*res://nucleo/contenido.gd"
 Preferencias="*res://nucleo/preferencias.gd"
 Musica="*res://nucleo/musica.gd"

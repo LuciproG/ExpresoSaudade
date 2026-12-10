@@ -16,6 +16,8 @@ var _confirmar_nuevo: ConfirmationDialog
 
 
 func _ready() -> void:
+	Musica.menu()
+	Sonidos.ambiente("")
 	# Logotipo de art/interfaz/titulo/titulo.png; sin él, queda el título escrito.
 	var logotipo := Arte.textura(Arte.TITULO)
 	%ImagenTitulo.texture = logotipo

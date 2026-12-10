@@ -9,6 +9,7 @@
 	"inicio": "television",
 	"nodos": {
 		"television": {
+			"sonido": "tv_encender",
 			"tipo": "dialogo",
 			"personaje": "narrador",
 			"texto": "Abres los ojos. Todo está negro. Delante de ti, un televisor que cuelga del techo se enciende y empieza a reproducir un vídeo con la imagen gastada.",
@@ -26,6 +27,7 @@
 			"siguiente": "interrupcion"
 		},
 		"interrupcion": {
+			"sonido": "tv_apagar",
 			"tipo": "dialogo",
 			"fondo": "tren_oscuro",
 			"personaje": "narrador",
@@ -33,6 +35,7 @@
 			"siguiente": "carlos_1"
 		},
 		"carlos_1": {
+			"sonido": "carraspeo",
 			"tipo": "dialogo",
 			"retrato": "derecha",
 			"personaje": "carlos",
@@ -61,6 +64,7 @@
 			"siguiente": "carlos_4"
 		},
 		"carlos_4": {
+			"sonido": "silbato",
 			"tipo": "dialogo",
 			"fondo": "tren_interior_dia",
 			"paisaje": "en_la_via_dia",
@@ -74,6 +78,7 @@
 			"siguiente": "carlos_anuncio"
 		},
 		"carlos_anuncio": {
+			"sonido": "campanilla",
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "neutral",
@@ -139,6 +144,7 @@
 			"siguiente": "llegada"
 		},
 		"llegada": {
+			"sonido": "tren_frenado",
 			"tipo": "dialogo",
 			"personaje": "narrador",
 			"paisaje": "cais_do_sodre",
@@ -661,6 +667,7 @@
 			"siguiente": "raimundo_despedida"
 		},
 		"raimundo_despedida": {
+			"sonido": "silbato",
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
 			"expresion": "neutral",
@@ -1730,6 +1737,7 @@
 			"siguiente": "alice_carta_lee"
 		},
 		"alice_carta_lee": {
+			"sonido": "papel",
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "nostalgia",
@@ -1783,6 +1791,7 @@
 		},
 		"efecto_foto_alice": {"tipo": "efecto", "efectos": {"recuerdos": ["foto_janela_alfama"], "marcas": ["alice_conto_carta"]}, "siguiente": "alice_dia3_tarde"},
 		"alice_dia3_tarde": {
+			"sonido": "telefono",
 			"tipo": "dialogo",
 			"fondo": "tren_interior_pleno_dia",
 			"transicion": "negro",
@@ -1983,6 +1992,7 @@
 			"siguiente": "minijuego_beto"
 		},
 		"minijuego_beto": {
+			"sonido": "telefono",
 			"tipo": "ordenar",
 			"personaje": "jason",
 			"expresion": "pensativo",
@@ -2167,6 +2177,7 @@
 			"siguiente": "jason_dia4"
 		},
 		"jason_dia4": {
+			"sonido": "tren_frenado",
 			"tipo": "dialogo",
 			"fondo": "tren_interior_pleno_dia",
 			"paisaje": "en_la_via_dia",
@@ -2251,6 +2262,7 @@
 		"condicion_amistad_jason": {"tipo": "condicion", "si": {"vinculo_minimo": {"jason": 7}}, "entonces": "cierre_jason_amistoso", "sino": "condicion_cordial_jason"},
 		"condicion_cordial_jason": {"tipo": "condicion", "si": {"vinculo_minimo": {"jason": 4}}, "entonces": "cierre_jason_cordial", "sino": "cierre_jason_frio"},
 		"cierre_jason_amistoso": {
+			"sonido": "papel",
 			"tipo": "dialogo",
 			"personaje": "jason",
 			"expresion": "sonrisa",
@@ -2306,6 +2318,7 @@
 			"siguiente": "llegada_alfama"
 		},
 		"llegada_alfama": {
+			"sonido": "tren_frenado",
 			"tipo": "dialogo",
 			"fondo": "tren_interior_pleno_dia",
 			"paisaje": "alfama",
@@ -2363,6 +2376,7 @@
 		"condicion_amistad_alice": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 7}}, "entonces": "cierre_alice_amistoso", "sino": "condicion_cordial_alice"},
 		"condicion_cordial_alice": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 4}}, "entonces": "cierre_alice_cordial", "sino": "cierre_alice_frio"},
 		"cierre_alice_amistoso": {
+			"sonido": "papel",
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "sonrisa_gentil",
@@ -2425,6 +2439,7 @@
 			"siguiente": "fin"
 		},
 		"fin": {
+			"sonido": "silbato",
 			"tipo": "fin",
 			"titulo": "Fin de Cais do Sodré (provisional)",
 			"texto": "Aquí termina el guion de demostración. Raimundo, Alice y Jason recordarán cómo los trataste en los próximos viajes. Siguiente parada: Alfama."

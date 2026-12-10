@@ -68,7 +68,8 @@ nucleo/                  Lógica sin interfaz (singletons autocargados)
   guardado.gd            Guardado: ranuras en JSON con suma MD5 y copia de respaldo
   preferencias.gd        Preferencias: pantalla, volumen y lectura (user://preferencias.cfg)
   gestor_escenas.gd      GestorEscenas: navegación y acciones entre pantallas
-  musica.gd              Musica: música de fondo en el bus «Musica»
+  musica.gd              Musica: música del menú y lista de pistas del viaje, en el bus «Musica»
+  sonidos.gd             Sonidos: efectos y ambiente en bucle, en el bus «SFX» (clic de botones automático)
 escenas/
   comunes/panel_superpuesto.gd   Base de los paneles que se abren encima (Esc los cierra)
   comunes/panel_desarrollo.gd    Panel de desarrollo (F12): saltar en el guion, ganar minijuegos, rendimiento
@@ -92,6 +93,7 @@ contenido/               Todo el texto del juego, editable sin tocar código
 recursos/tema.tres       Tema visual (colores, tamaños de letra y qué imagen de art/ usa cada control)
 recursos/buses_audio.tres Buses de audio (Master, Musica, SFX)
 audio/musica/            Pistas de música
+audio/sfx/               Efectos de sonido (qué es cada uno y su licencia: audio/LEEME.txt)
 pruebas/                 Prueba de humo y generador de capturas (capturas/, ignorada)
 trabajo/                 Carpeta local ignorada por git y Godot: auditorías, salidas y temporales
 art/                     TODO el arte reemplazable: fondos, botones, paneles, retratos, minijuegos (ver art/LEEME.txt)
@@ -182,6 +184,8 @@ En un capítulo:
 
 - `"fondo"` y `"paisaje"` en la raíz del capítulo fijan la escena inicial. Si faltan, se usa el tren y el paisaje de la estación (`"paisaje"` en `estaciones.json`).
 - Cualquier nodo puede llevar `"fondo"` o `"paisaje"`: la escena cambia con un fundido al llegar a ese nodo y se queda así hasta que otro nodo la cambie. Se guarda con la partida.
+- `"sonido": "tv_apagar"` en un nodo reproduce `audio/sfx/tv_apagar.ogg` una vez al llegar a él (no al cargar la partida). Si el archivo no existe, la validación lo avisa.
+- En `fondos.json`, `"silencio": true` calla la música mientras se ve ese fondo y `"ambiente"` pone un sonido en bucle (el de un paisaje solo suena tras los vitrales de un fondo con `"vitrales"`).
 
 ```json
 "llegada": { "tipo": "dialogo", "personaje": "narrador", "paisaje": "cais_do_sodre", "texto": "El tren se detiene junto al río..." }

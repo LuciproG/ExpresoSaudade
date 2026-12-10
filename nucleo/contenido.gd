@@ -56,6 +56,11 @@ func cargar_todo() -> void:
 		paisajes = datos_fondos.get("paisajes", {})
 		fondo_por_defecto = str(datos_fondos.get("fondo_por_defecto", fondo_por_defecto))
 		paisaje_por_defecto = str(datos_fondos.get("paisaje_por_defecto", paisaje_por_defecto))
+		for catalogo in [fondos, paisajes]:
+			for id_escena in catalogo:
+				var ambiente := str(catalogo[id_escena].get("ambiente", ""))
+				if ambiente != "" and not Sonidos.existe(ambiente):
+					_registrar_error("fondos.json: «%s» usa el ambiente desconocido «%s»." % [id_escena, ambiente])
 
 
 ## Lee un archivo JSON. Si falta o está mal escrito, registra el error y devuelve un diccionario vacío.
@@ -112,6 +117,14 @@ func obtener_fondo(id_fondo: String) -> Dictionary:
 
 func obtener_paisaje(id_paisaje: String) -> Dictionary:
 	return paisajes.get(id_paisaje, {})
+
+
+## Sonido en bucle de una escena: el del fondo o, si el fondo tiene vitrales, el del paisaje.
+func ambiente_de(id_fondo: String, id_paisaje: String) -> String:
+	var fondo := obtener_fondo(id_fondo)
+	if fondo.has("ambiente"):
+		return str(fondo["ambiente"])
+	return str(obtener_paisaje(id_paisaje).get("ambiente", "")) if fondo.get("vitrales", false) else ""
 
 
 ## Fondo con el que empieza un capítulo: el suyo, o el fondo por defecto (el tren).
@@ -211,7 +224,8 @@ func validar_capitulo(capitulo: Dictionary) -> PackedStringArray:
 	return problemas
 
 
-## Comprueba que «fondo» y «paisaje» (si están) existan en contenido/fondos.json, y que
+## Comprueba que «fondo» y «paisaje» (si están) existan en contenido/fondos.json, que
+## «sonido» (si está) exista en audio/sfx/, y que
 ## «transicion» (si está) sea una conocida: "negro" (fundido a negro y vuelta).
 func _validar_escena(donde: String, datos: Dictionary) -> PackedStringArray:
 	var problemas: PackedStringArray = []
@@ -221,6 +235,8 @@ func _validar_escena(donde: String, datos: Dictionary) -> PackedStringArray:
 	var paisaje := str(datos.get("paisaje", ""))
 	if paisaje != "" and not paisajes.has(paisaje):
 		problemas.append("%s: paisaje desconocido «%s»." % [donde, paisaje])
+	if datos.has("sonido") and not Sonidos.existe(str(datos["sonido"])):
+		problemas.append("%s: sonido desconocido «%s» (falta audio/sfx/%s.ogg)." % [donde, datos["sonido"], datos["sonido"]])
 	var transicion := str(datos.get("transicion", ""))
 	if transicion != "" and transicion != "negro":
 		problemas.append("%s: transición desconocida «%s» (usa \"negro\")." % [donde, transicion])

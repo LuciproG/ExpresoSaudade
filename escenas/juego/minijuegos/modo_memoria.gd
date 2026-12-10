@@ -121,6 +121,7 @@ func levantar(indice: int) -> void:
 	_cursor = indice
 	_resaltadas.clear()
 	_levantadas.append(indice)
+	Sonidos.reproducir("carta")
 	queue_redraw()
 	if _levantadas.size() < 2:
 		_marcar_vista(indice)

@@ -15,9 +15,13 @@ func _ready() -> void:
 	var volver := get_node_or_null("%Volver") as BaseButton
 	if volver:
 		volver.pressed.connect(cerrar)
+		# Cerrar ya suena con «panel_cerrar».
+		volver.set_meta(Sonidos.SIN_CLIC, true)
 
 
 func abrir() -> void:
+	if not visible:
+		Sonidos.reproducir("panel_abrir")
 	show()
 	_al_abrir()
 	var control := _control_con_foco_inicial()
@@ -29,6 +33,7 @@ func cerrar() -> void:
 	if not visible:
 		return
 	hide()
+	Sonidos.reproducir("panel_cerrar")
 	cerrado.emit()
 
 

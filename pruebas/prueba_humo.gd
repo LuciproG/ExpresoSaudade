@@ -50,6 +50,7 @@ func _ready() -> void:
 	await _probar_minijuego()
 	await _probar_minijuegos_arcade()
 	await _probar_panel_desarrollo()
+	await _probar_audio()
 
 	Guardado.borrar_todos_los_datos()
 	DirAccess.remove_absolute(CARPETA_PRUEBA)
@@ -264,8 +265,48 @@ func _probar_preferencias() -> void:
 	Preferencias.cargar()
 	_comprobar(Preferencias.indice_velocidad == 0, "una velocidad de texto fuera de rango se corrige")
 	_comprobar(Preferencias.indice_resolucion == 3 and Preferencias.volumen_musica == 1.0 and Preferencias.volumen_sfx == 1.0, "valores fuera de rango se corrigen (y el volumen antiguo se reparte)")
-	_comprobar(Musica.playing and Musica.stream.loop and Musica.bus == &"Musica", "la música de fondo suena en bucle por su bus")
 	Preferencias.restablecer()
+
+
+func _probar_audio() -> void:
+	print("Música y sonidos")
+	# Cada nombre que el código pide a Sonidos.reproducir tiene su archivo en audio/sfx/.
+	# Sin contar las claves de diccionario (nodo["sonido"]).
+	var regex := RegEx.create_from_string("(?<!\\[)\"([a-z_]+)\"")
+	var faltan: PackedStringArray = []
+	for ruta in _scripts_en("res://escenas") + _scripts_en("res://nucleo"):
+		for linea in FileAccess.get_file_as_string(ruta).split("\n"):
+			if not "reproducir" in linea:
+				continue
+			for coincidencia in regex.search_all(linea):
+				if not Sonidos.existe(coincidencia.get_string(1)):
+					faltan.append("%s: %s" % [ruta.get_file(), coincidencia.get_string(1)])
+	_comprobar(faltan.is_empty(), "cada sonido que pide el código existe en audio/sfx/ %s" % [faltan])
+	_comprobar(Contenido.ambiente_de("tren_interior", "en_la_via") == "tren_ambiente" and Contenido.ambiente_de("tren_interior_dia", "en_la_via_dia") == "tren_ambiente", "el traqueteo suena en el vagón con paisaje de vía")
+	_comprobar(Contenido.ambiente_de("tren_interior", "cais_do_sodre") == "" and Contenido.ambiente_de("tren_oscuro", "luz_blanca") == "", "en una estación o con el vagón a oscuras no hay traqueteo")
+	_comprobar(Contenido.ambiente_de("tv_carlos", "luz_blanca") == "tv_estatica", "la TV de Carlos lleva estática")
+	for ruta in Musica.LISTA_VIAJE + [Musica.PISTA_MENU]:
+		_comprobar(ResourceLoader.exists(ruta), "existe la pista %s" % ruta)
+	Musica.silenciar()
+	await get_tree().create_timer(Musica.FUNDIDO + 0.3).timeout
+	_comprobar(not Musica.playing, "la música se puede callar (el negro del principio)")
+	Musica.menu()
+	_comprobar(Musica.playing and Musica.stream.loop and Musica.bus == &"Musica", "la música del menú suena en bucle por su bus")
+	Musica.viaje()
+	await get_tree().create_timer(Musica.FUNDIDO + 0.3).timeout
+	_comprobar(Musica.playing and not Musica.stream.loop and Musica.stream.resource_path in Musica.LISTA_VIAJE, "en el viaje suena la lista de pistas, una tras otra")
+	Musica.silenciar()
+	await get_tree().create_timer(Musica.FUNDIDO + 0.3).timeout
+
+
+func _scripts_en(carpeta: String) -> PackedStringArray:
+	var rutas: PackedStringArray = []
+	for archivo in DirAccess.get_files_at(carpeta):
+		if archivo.ends_with(".gd"):
+			rutas.append(carpeta.path_join(archivo))
+	for sub in DirAccess.get_directories_at(carpeta):
+		rutas.append_array(_scripts_en(carpeta.path_join(sub)))
+	return rutas
 
 
 func _probar_borrado() -> void:

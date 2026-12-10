@@ -172,6 +172,7 @@ func _al_cambiar_progreso(texto: String) -> void:
 
 
 func _al_acertar(objeto: Dictionary) -> void:
+	Sonidos.reproducir("acierto")
 	var reaccion: Dictionary = objeto.get("reaccion", {})
 	var nota := str(objeto.get("nota", ""))
 	if nota == "" and str(objeto.get("traduccion", "")) != "":
@@ -180,6 +181,7 @@ func _al_acertar(objeto: Dictionary) -> void:
 
 
 func _al_fallar(objeto: Dictionary) -> void:
+	Sonidos.reproducir("error")
 	_errores += 1
 	var reaccion: Dictionary = objeto.get("reaccion", {})
 	if reaccion.is_empty():
@@ -220,6 +222,7 @@ func _ayudar() -> void:
 
 
 func _al_completar() -> void:
+	Sonidos.reproducir("completado")
 	_resuelto = true
 	_jugando = false
 	estado_cambiado.emit(obtener_estado())

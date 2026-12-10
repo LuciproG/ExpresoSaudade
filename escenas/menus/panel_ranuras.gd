@@ -107,6 +107,8 @@ func _pedir_guardar(ranura: int, info: Dictionary) -> void:
 
 func _guardar(ranura: int) -> void:
 	var resultado := Guardado.guardar(ranura)
+	if resultado["ok"]:
+		Sonidos.reproducir("guardar")
 	_mensaje.text = resultado["mensaje"]
 	_reconstruir()
 

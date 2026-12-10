@@ -1,0 +1,31 @@
+AUDIO DE EXPRESO SAUDADE
+========================
+
+musica/  Pistas de música (bus «Musica»). Las elige nucleo/musica.gd:
+         el menú suena con Fever-Dream.ogg en bucle; el viaje, con la lista
+         Narcoleptic → other_world → Co-existence, que vuelve a empezar al acabar.
+         Todas son de DJXenon (djxenon.newgrounds.com), CC BY-NC-SA 3.0.
+
+sfx/     Efectos (bus «SFX»). Se piden por nombre: Sonidos.reproducir("clic")
+         busca sfx/clic.ogg. Desde el guion, un nodo puede llevar
+         "sonido": "<nombre>" y Contenido avisa si el archivo no existe.
+         En contenido/fondos.json, "ambiente": "<nombre>" pone un sonido en bucle.
+
+Para cambiar un sonido basta con sustituir su .ogg conservando el nombre.
+
+Qué es cada efecto y de dónde sale
+----------------------------------
+clic, avance, panel_abrir, panel_cerrar, aviso, guardar, lapiz, rotulo,
+acierto, error, atrapar, impacto, encajar, ficha_coger, ficha_soltar,
+vinculo_sube, vinculo_baja ... Kenney, «Interface Sounds» (CC0)
+carta ........................ Kenney, «RPG Audio» (CC0)
+disparo ...................... Kenney, «Digital Audio» (CC0)
+tren_ambiente ................ «Taiwan railways EP727 train cars sounds», Jidanni, Wikimedia Commons (CC0)
+tren_frenado ................. «Southeastern 465043 between New Cross and Lee, Jan 2022», TheFrog001, Wikimedia Commons (CC0)
+silbato ...................... «Parovoz sound», Alex Alex Lep, Wikimedia Commons (dominio público)
+telefono ..................... «Model 500 Telephone British ring», CianMcCann, Wikimedia Commons (CC BY-SA 3.0)
+carraspeo .................... «Old Man Cough», AntumDeluge, opengameart.org (CC0)
+papel ........................ «Opening and closing a map sounds», Spring Spring, opengameart.org (CC0)
+campanilla, completado, recuerdo, tv_encender, tv_apagar, tv_estatica ... sintetizados para el juego (CC0)
+
+Lo que no es CC0 está también en la pantalla de Créditos.

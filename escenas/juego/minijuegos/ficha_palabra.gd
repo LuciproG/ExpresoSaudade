@@ -17,6 +17,8 @@ func _init(texto_palabra := "") -> void:
 	theme_type_variation = &"FichaPalabra"
 	focus_mode = Control.FOCUS_ALL
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	# Mover la ficha ya suena con «ficha_soltar».
+	set_meta(Sonidos.SIN_CLIC, true)
 
 
 func _ready() -> void:
@@ -44,6 +46,7 @@ func _get_drag_data(_posicion: Vector2) -> Variant:
 	vista.theme_type_variation = &"FichaPalabra"
 	vista.modulate = Color(1, 1, 1, 0.85)
 	set_drag_preview(vista)
+	Sonidos.reproducir("ficha_coger")
 	_arrastrando = true
 	return {"tipo": "ficha_palabra", "ficha": self}
 
@@ -56,4 +59,5 @@ func _can_drop_data(_posicion: Vector2, datos: Variant) -> bool:
 
 func _drop_data(_posicion: Vector2, datos: Variant) -> void:
 	var zona = get_parent()
+	Sonidos.reproducir("ficha_soltar")
 	zona.recibir_ficha(datos["ficha"], get_index())

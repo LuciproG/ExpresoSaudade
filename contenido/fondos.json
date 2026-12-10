@@ -1,5 +1,5 @@
 {
-	"_nota": "Catálogo de fondos a pantalla completa. Cada fondo busca su imagen en «imagen»; si el PNG todavía no existe, se dibuja un marcador provisional con «color», «ventanas» y «franjas». Las coordenadas van de 0 a 1 (x, y, ancho, alto) sobre la pantalla. Ver art/LEEME.txt.",
+	"_nota": "Catálogo de fondos a pantalla completa. «silencio»: true calla la música mientras se ve ese fondo. «ambiente»: sonido en bucle de audio/sfx/ (en un paisaje, solo suena tras los vitrales de un fondo con «vitrales»). Cada fondo busca su imagen en «imagen»; si el PNG todavía no existe, se dibuja un marcador provisional con «color», «ventanas» y «franjas». Las coordenadas van de 0 a 1 (x, y, ancho, alto) sobre la pantalla. Ver art/LEEME.txt.",
 	"fondo_por_defecto": "tren_interior",
 	"paisaje_por_defecto": "en_la_via",
 	"fondos": {
@@ -54,11 +54,14 @@
 		"negro": {
 			"nombre": "Negro total",
 			"imagen": "res://art/fondos/negro.png",
+			"silencio": true,
 			"color": "#000000"
 		},
 		"tv_carlos": {
 			"nombre": "Televisor con el vídeo de Carlos",
 			"imagen": "res://art/fondos/tv_carlos.png",
+			"silencio": true,
+			"ambiente": "tv_estatica",
 			"color": "#000000"
 		},
 		"tren_oscuro": {
@@ -87,6 +90,7 @@
 		"en_la_via": {
 			"nombre": "En la vía",
 			"imagen": "res://art/fondos/paisajes/en_la_via.png",
+			"ambiente": "tren_ambiente",
 			"cielo": "#1c2a44",
 			"horizonte": "#4a5d7a",
 			"suelo": "#1d2a22",
@@ -96,6 +100,7 @@
 		"en_la_via_dia": {
 			"nombre": "En la vía (de día)",
 			"imagen": "res://art/fondos/paisajes/en_la_via_dia.png",
+			"ambiente": "tren_ambiente",
 			"cielo": "#6eaae1",
 			"horizonte": "#d6eaf5",
 			"suelo": "#4e7a54",

@@ -113,6 +113,7 @@ func _mover_disparo(delta: float) -> void:
 
 
 func _alcanzar(palabra: Dictionary, rect: Rect2) -> void:
+	Sonidos.reproducir("impacto")
 	_palabras.erase(palabra)
 	var info: Dictionary = palabra["datos"].duplicate()
 	info["texto"] = palabra["texto"]
@@ -155,6 +156,7 @@ func _rect_palabra(palabra: Dictionary) -> Rect2:
 func accion() -> void:
 	if activo and not terminado and _disparo == null:
 		_disparo = Vector2(_lanzador_x, size.y - 40.0)
+		Sonidos.reproducir("disparo")
 
 
 func mover_a(x: float) -> void:
