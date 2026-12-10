@@ -340,6 +340,9 @@ func _probar_escenas() -> void:
 	_comprobar(visitados.has("carlos_anuncio_excelente") and visitados.has("raimundo_anuncio_excelente") and visitados.has("carlos_cierre_anuncio_excelente"), "un anuncio excelente lo comentan Carlos, Raimundo y el cierre")
 	_comprobar(visitados.has("recuerdo_saludo_formal") and visitados.has("recuerdo_pasaje"), "Raimundo recuerda el saludo y el pasaje al despedirse")
 	_comprobar(EstadoPartida.vocabulario.has("polvo") and EstadoPartida.vocabulario.has("valeu"), "los minijuegos añaden vocabulario al cuaderno")
+	_comprobar(visitados.has("reaccion_jason_informal") and visitados.has("reaccion_presentar_amigos") and visitados.has("recuerdo_jason_informal"), "Jason responde al saludo de tú a tú y lo recuerda al bajar")
+	_comprobar(visitados.has("cierre_jason_amistoso") and EstadoPartida.tiene_recuerdo("carta_jason"), "el camino amable con Jason desbloquea su carta")
+	_comprobar(EstadoPartida.vocabulario.has("sou_eu") and EstadoPartida.vocabulario.has("falou") and EstadoPartida.vocabulario.has("esse_essa"), "la historia de Jason añade el trato entre amigos al cuaderno")
 
 	# Camino frío: última opción siempre y minijuegos con ayuda.
 	EstadoPartida.nueva_partida()
@@ -354,14 +357,17 @@ func _probar_escenas() -> void:
 	_comprobar(visitados.has("alice_dia2_seca") and visitados.has("alice_carta_cerrada") and visitados.has("cierre_alice_frio"), "con mala relación Alice sigue seca, no enseña la carta y se despide fría")
 	_comprobar(visitados.has("alice_llamada") and not EstadoPartida.tiene_recuerdo("postal_alfama"), "aun así la llamada revela lo de su madre, pero sin postal")
 	_comprobar(visitados.has("recuerdo_alice_senhora") == false and visitados.has("recuerdo_alice_bemvindo"), "Alice recuerda el «bem-vindo» en masculino")
+	_comprobar(visitados.has("reaccion_presentar_nada") and visitados.has("carlos_beto_desanimo") and visitados.has("recuerdo_jason_seco") and visitados.has("cierre_jason_frio"), "con mala relación Jason se despide frío")
+	_comprobar(not EstadoPartida.tiene_recuerdo("carta_jason"), "el camino frío no da la carta de Jason")
 
 	# Camino intermedio: segunda opción siempre y minijuegos sin bonificación.
 	EstadoPartida.nueva_partida()
 	terminado[0] = false
 	reproductor.iniciar("cais_do_sodre")
 	visitados = _recorrer(reproductor, terminado, 1, false)
-	_comprobar(terminado[0] and visitados.has("reaccion_alice_senhora") and visitados.has("carlos_obrigada") and visitados.has("carlos_presentacion_femenino"), "el camino intermedio corrige el género (senhora, obrigada, condutora)")
+	_comprobar(terminado[0] and visitados.has("reaccion_alice_senhora") and visitados.has("carlos_obrigada") and visitados.has("carlos_presentacion_femenino"), "el camino intermedio corrige el género (senhora, obrigada, maquinista)")
 	_comprobar(visitados.has("cierre_alice_cordial") and visitados.has("recuerdo_alice_senhora"), "el camino intermedio termina cordial con Alice")
+	_comprobar(visitados.has("reaccion_jason_senhor") and visitados.has("alice_ri_jason") and visitados.has("recuerdo_jason_senhor") and visitados.has("cierre_jason_cordial"), "el camino intermedio con Jason: «senhor está no céu» y despedida cordial")
 	# Anuncio terminado con ayuda de Carlos: reacciones propias, sin castigo, y se recuerda al final.
 	EstadoPartida.nueva_partida()
 	terminado[0] = false
@@ -864,12 +870,12 @@ func _probar_minijuego() -> void:
 	_comprobar(minijuego._zona_banco.get_child_count() == 5, "el banco tiene las cinco palabras")
 
 	# Error: orden incorrecto. Debe reaccionar sin terminar el ejercicio.
-	_colocar(minijuego, ["condutor", "Eu", "o", "sou", "novo"])
+	_colocar(minijuego, ["maquinista", "Eu", "o", "sou", "novo"])
 	minijuego._comprobar()
 	_comprobar(not minijuego._resuelto and minijuego._reaccion.text != "", "un error produce una reacción y no termina el ejercicio")
 
 	# Variante válida con matiz: se acepta.
-	_colocar(minijuego, ["Eu", "sou", "o", "condutor", "novo"])
+	_colocar(minijuego, ["Eu", "sou", "o", "maquinista", "novo"])
 	minijuego._comprobar()
 	_comprobar(minijuego._resuelto, "una variante correcta se acepta con un matiz")
 	minijuego._continuar()
@@ -877,20 +883,20 @@ func _probar_minijuego() -> void:
 
 	# Acierto directo al primer intento.
 	minijuego.iniciar(datos)
-	_colocar(minijuego, ["Eu", "sou", "o", "novo", "condutor"])
+	_colocar(minijuego, ["Eu", "sou", "o", "novo", "maquinista"])
 	minijuego._comprobar()
 	minijuego._continuar()
 	_comprobar(resultado[0].get("primer_intento") == true, "acertar a la primera se reconoce")
 
 	# Guardar a mitad del ejercicio conserva fichas e intentos: no se recupera la bonificación.
 	minijuego.iniciar(datos)
-	_colocar(minijuego, ["condutor", "Eu", "o", "sou", "novo"])
+	_colocar(minijuego, ["maquinista", "Eu", "o", "sou", "novo"])
 	minijuego._comprobar()
 	_colocar(minijuego, ["Eu", "sou"])
 	var estado: Dictionary = JSON.parse_string(JSON.stringify(minijuego.obtener_estado()))
 	minijuego.iniciar(datos, estado)
 	_comprobar(str(minijuego._zona_frase.palabras()) == str(["Eu", "sou"]), "al retomar, las fichas siguen donde estaban")
-	_colocar(minijuego, ["Eu", "sou", "o", "novo", "condutor"])
+	_colocar(minijuego, ["Eu", "sou", "o", "novo", "maquinista"])
 	minijuego._comprobar()
 	minijuego._continuar()
 	_comprobar(resultado[0].get("primer_intento") == false and resultado[0].get("intentos") == 2, "al retomar se conservan los intentos y no hay bonificación")

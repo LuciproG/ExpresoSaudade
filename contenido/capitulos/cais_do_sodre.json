@@ -1,9 +1,9 @@
 {
-	"_nota": "CONTENIDO PROVISIONAL. Guion breve para demostrar las mecánicas: introducción, anuncio de la estación (atrapar), elecciones con registro, pasaje mojado, nevera de Raimundo (disparar), presentación (ordenar), repaso de registro (clasificar), recuerdos de tus decisiones y cierre con consecuencias. Después, la historia de Alice (noche del día 1 a día 4, rumbo a Alfama): género al presentarse (clasificar, disparar), la carta de su madre (atrapar), el pretérito como adelanto de Alfama (memoria) y reacciones distintas según el vínculo. Debe reemplazarse por el guion definitivo.",
+	"_nota": "CONTENIDO PROVISIONAL. Guion breve para demostrar las mecánicas: introducción, anuncio de la estación (atrapar), elecciones con registro, pasaje mojado, nevera de Raimundo (disparar), presentación (ordenar), repaso de registro (clasificar), recuerdos de tus decisiones y cierre con consecuencias. Después, la historia de Alice (noche del día 1 a día 4, rumbo a Alfama): género al presentarse (clasificar, disparar), la carta de su madre (atrapar), el pretérito como adelanto de Alfama (memoria) y reacciones distintas según el vínculo. Y la de Jason (tarde del día 2 a tarde del día 4): presentarse entre amigos frente al trato formal de Raimundo, presentar a Alice y Jason (esse/essa, elección), formal frente a amigo (memoria) y «sou eu» al teléfono (ordenar). Debe reemplazarse por el guion definitivo.",
 	"id": "cais_do_sodre",
 	"titulo": "Cais do Sodré",
 	"provisional": true,
-	"pasajeros": ["seu_raimundo", "alice"],
+	"pasajeros": ["seu_raimundo", "alice", "jason"],
 	"fondo": "negro",
 	"paisaje": "luz_blanca",
 	"inicio": "television",
@@ -37,9 +37,9 @@
 			"retrato": "derecha",
 			"personaje": "carlos",
 			"expresion": "severo",
-			"texto": "Ya era hora, niño. Seguro te duele la cabeza, pero no hay tiempo para presentaciones: eres el nuevo [b]condutor[/b] de esta línea histórica de Lisboa. Más te vale estar a la altura.",
-			"traduccion": "«condutor» = conductor.",
-			"vocabulario": ["condutor"],
+			"texto": "Ya era hora, niño. Seguro te duele la cabeza, pero no hay tiempo para presentaciones: eres el nuevo [b]maquinista[/b] de esta línea histórica de Lisboa. Más te vale estar a la altura.",
+			"traduccion": "«maquinista» = maquinista.",
+			"vocabulario": ["maquinista"],
 			"siguiente": "carlos_2"
 		},
 		"carlos_2": {
@@ -77,7 +77,7 @@
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "neutral",
-			"texto": "Antes de cada parada, el conductor la anuncia por megafonía. Agarra las palabras del anuncio al vuelo, en orden. Si se te escapa una, volverá a pasar: aquí nadie tiene prisa.",
+			"texto": "Antes de cada parada, el maquinista la anuncia por megafonía. Agarra las palabras del anuncio al vuelo, en orden. Si se te escapa una, volverá a pasar: aquí nadie tiene prisa.",
 			"siguiente": "minijuego_anuncio"
 		},
 		"minijuego_anuncio": {
@@ -173,8 +173,8 @@
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
 			"expresion": "pensativo",
-			"texto": "Bom dia... Ufa, que madrugada comprida.",
-			"traduccion": "Buenos días... Uf, qué madrugada tan larga.",
+			"texto": "Bom dia... Ufa, que manhã longa.",
+			"traduccion": "Buenos días... Uf, qué mañana tan larga.",
 			"vocabulario": ["bom_dia"],
 			"siguiente": "eleccion_saludo"
 		},
@@ -263,7 +263,7 @@
 			"tipo": "eleccion",
 			"personaje": "carlos",
 			"expresion": "neutral",
-			"texto": "(Carlos, en voz baja) El reglamento dice que un pasaje ilegible no vale... pero el conductor eres tú. ¿Qué le dices?",
+			"texto": "(Carlos, en voz baja) El reglamento dice que un pasaje ilegible no vale... pero el maquinista eres tú. ¿Qué le dices?",
 			"opciones": [
 				{
 					"texto": "Não tem problema, pode passar.",
@@ -515,7 +515,7 @@
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "neutral",
-			"texto": "Te ha preguntado quién eres. Preséntate: dile que eres el nuevo conductor.",
+			"texto": "Te ha preguntado quién eres. Preséntate: dile que eres el nuevo maquinista.",
 			"siguiente": "minijuego_presentacion"
 		},
 		"minijuego_presentacion": {
@@ -524,24 +524,24 @@
 			"expresion": "neutral",
 			"texto": "Seu Raimundo espera tu respuesta.",
 			"titulo": "Preséntate",
-			"consigna": "Ordena las palabras para decir en portugués que eres el nuevo conductor.",
-			"traduccion": "Yo soy el nuevo conductor.",
-			"palabras": ["Eu", "sou", "o", "novo", "condutor"],
-			"respuestas_validas": [["Eu", "sou", "o", "novo", "condutor"]],
+			"consigna": "Ordena las palabras para decir en portugués que eres el nuevo maquinista.",
+			"traduccion": "Yo soy el nuevo maquinista.",
+			"palabras": ["Eu", "sou", "o", "novo", "maquinista"],
+			"respuestas_validas": [["Eu", "sou", "o", "novo", "maquinista"]],
 			"variantes": [
 				{
-					"frase": ["Eu", "sou", "o", "condutor", "novo"],
+					"frase": ["Eu", "sou", "o", "maquinista", "novo"],
 					"valida": true,
 					"reaccion": {
 						"personaje": "seu_raimundo",
 						"expresion": "sonrisa",
-						"texto": "Ah, o condutor novo! Muito prazer, eu sou o Raimundo.",
-						"traduccion": "¡Ah, el conductor nuevo! Mucho gusto, yo soy Raimundo."
+						"texto": "Ah, o maquinista novo! Muito prazer, eu sou o Raimundo.",
+						"traduccion": "¡Ah, el maquinista nuevo! Mucho gusto, yo soy Raimundo."
 					},
-					"nota": "También es correcto. «O novo condutor» es lo más habitual al presentarse; «o condutor novo» pone el acento en que eres nuevo."
+					"nota": "También es correcto. «O novo maquinista» es lo más habitual al presentarse; «o maquinista novo» pone el acento en que eres nuevo."
 				},
 				{
-					"frase": ["Sou", "eu", "o", "novo", "condutor"],
+					"frase": ["Sou", "eu", "o", "novo", "maquinista"],
 					"valida": false,
 					"reaccion": {
 						"personaje": "seu_raimundo",
@@ -552,7 +552,7 @@
 					"pista": "«Sou eu» significa «soy yo», como al responder «¿quién es?». Para presentarte, empieza por «Eu sou…»."
 				},
 				{
-					"frase": ["O", "novo", "condutor", "sou", "eu"],
+					"frase": ["O", "novo", "maquinista", "sou", "eu"],
 					"valida": false,
 					"reaccion": {
 						"personaje": "seu_raimundo",
@@ -560,7 +560,7 @@
 						"texto": "Hehe... falou que nem poeta, rapaz.",
 						"traduccion": "Jeje... hablaste como un poeta, muchacho."
 					},
-					"pista": "Se entiende, pero suena a poesía o a respuesta a «¿quién es el nuevo conductor?». Prueba con el orden habitual: sujeto, verbo y lo demás."
+					"pista": "Se entiende, pero suena a poesía o a respuesta a «¿quién es el nuevo maquinista?». Prueba con el orden habitual: sujeto, verbo y lo demás."
 				}
 			],
 			"reacciones_error": [
@@ -572,18 +572,18 @@
 					"traduccion": "Tranquilo, muchacho, habla despacio que te entiendo."
 				}
 			],
-			"pistas": ["Empieza por quién habla: «Eu».", "Después va el verbo «ser» conjugado: «sou».", "El artículo va delante: «o novo condutor»."],
+			"pistas": ["Empieza por quién habla: «Eu».", "Después va el verbo «ser» conjugado: «sou».", "El artículo va delante: «o novo maquinista»."],
 			"reaccion_exito": {
 				"personaje": "seu_raimundo",
 				"expresion": "sonrisa",
-				"texto": "Ah, o novo condutor! Muito prazer, eu sou o Raimundo.",
-				"traduccion": "¡Ah, el nuevo conductor! Mucho gusto, yo soy Raimundo."
+				"texto": "Ah, o novo maquinista! Muito prazer, eu sou o Raimundo.",
+				"traduccion": "¡Ah, el nuevo maquinista! Mucho gusto, yo soy Raimundo."
 			},
 			"reaccion_con_ayuda": {
 				"personaje": "seu_raimundo",
 				"expresion": "sonrisa",
-				"texto": "Ah, entendi! O novo condutor. Muito prazer, eu sou o Raimundo.",
-				"traduccion": "¡Ah, entendí! El nuevo conductor. Mucho gusto, yo soy Raimundo."
+				"texto": "Ah, entendi! O novo maquinista. Muito prazer, eu sou o Raimundo.",
+				"traduccion": "¡Ah, entendí! El nuevo maquinista. Mucho gusto, yo soy Raimundo."
 			},
 			"vocabulario": ["eu_sou", "novo"],
 			"efectos": {"vocabulario": ["muito_prazer"]},
@@ -664,8 +664,8 @@
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
 			"expresion": "neutral",
-			"texto": "Bom, a próxima é a minha. Obrigado pela viagem, condutor.",
-			"traduccion": "Bueno, la próxima es la mía. Gracias por el viaje, conductor.",
+			"texto": "Bom, a próxima é a minha. Obrigado pela viagem, maquinista.",
+			"traduccion": "Bueno, la próxima es la mía. Gracias por el viaje, maquinista.",
 			"vocabulario": ["obrigado"],
 			"siguiente": "condicion_recuerdo_saludo"
 		},
@@ -711,8 +711,8 @@
 			"tipo": "dialogo",
 			"personaje": "seu_raimundo",
 			"expresion": "sonrisa",
-			"texto": "Toma, rapaz. É um anzol velho que me deu sorte por trinta anos. Agora é seu. Até amanhã, condutor!",
-			"traduccion": "Toma, muchacho. Es un anzuelo viejo que me dio suerte durante treinta años. Ahora es tuyo. ¡Hasta mañana, conductor!",
+			"texto": "Toma, rapaz. É um anzol velho que me deu sorte por trinta anos. Agora é seu. Até amanhã, maquinista!",
+			"traduccion": "Toma, muchacho. Es un anzuelo viejo que me dio suerte durante treinta años. Ahora es tuyo. ¡Hasta mañana, maquinista!",
 			"vocabulario": ["ate_amanha"],
 			"siguiente": "efecto_anzol"
 		},
@@ -774,7 +774,7 @@
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "neutral",
-			"texto": "Y no lo olvido: mañana, antes de arrancar, ensayamos ese anuncio. Un conductor tiene que poder decir el nombre de su parada.",
+			"texto": "Y no lo olvido: mañana, antes de arrancar, ensayamos ese anuncio. Un maquinista tiene que poder decir el nombre de su parada.",
 			"siguiente": "alice_noche"
 		},
 		"alice_noche": {
@@ -919,8 +919,8 @@
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "neutral",
-			"texto": "Hum. Boa noite, condutor.",
-			"traduccion": "Mm. Buenas noches, conductor.",
+			"texto": "Hum. Boa noite, maquinista.",
+			"traduccion": "Mm. Buenas noches, maquinista.",
 			"siguiente": "carlos_genero"
 		},
 		"reaccion_alice_obrigada": {
@@ -990,16 +990,16 @@
 			"texto": "Te toca presentarte.",
 			"opciones": [
 				{
-					"texto": "Muito prazer! Eu sou o novo condutor.",
-					"traduccion": "¡Mucho gusto! Soy el nuevo conductor.",
+					"texto": "Muito prazer! Eu sou o novo maquinista.",
+					"traduccion": "¡Mucho gusto! Soy el nuevo maquinista.",
 					"registro": "educado",
 					"vocabulario": ["muito_prazer", "novo"],
 					"efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_presentacion_bien"]},
 					"siguiente": "reaccion_presentacion_bien"
 				},
 				{
-					"texto": "Prazer! Eu sou a nova condutora.",
-					"traduccion": "¡Encantado! Soy la nueva conductora. (en femenino)",
+					"texto": "Prazer! Eu sou a nova maquinista.",
+					"traduccion": "¡Encantado! Soy la nueva maquinista. (en femenino)",
 					"registro": "genero",
 					"vocabulario": ["muito_prazer", "novo"],
 					"efectos": {"vinculos": {"alice": 0}, "marcas": ["alice_presentacion_femenino"]},
@@ -1019,23 +1019,23 @@
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "sonrisa",
-			"texto": "Prazer. O novo condutor, é? Então cuida bem desse trem, que eu preciso chegar.",
-			"traduccion": "Mucho gusto. El nuevo conductor, ¿eh? Pues cuida bien este tren, que necesito llegar.",
+			"texto": "Prazer. O novo maquinista, é? Então cuida bem desse trem, que eu preciso chegar.",
+			"traduccion": "Mucho gusto. El nuevo maquinista, ¿eh? Pues cuida bien este tren, que necesito llegar.",
 			"siguiente": "carlos_dia2"
 		},
 		"reaccion_presentacion_femenino": {
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "risa",
-			"texto": "A nova condutor[b]a[/b]? Hahaha! Desculpa... É «o novo condutor». A nova condutora seria eu, se eu dirigisse trens.",
-			"traduccion": "¿La nueva conductora? ¡Jajaja! Perdona... Es «o novo condutor». La nueva conductora sería yo, si condujera trenes.",
+			"texto": "A [b]nova[/b] maquinista? Hahaha! Desculpa... É «o novo maquinista». A nova maquinista seria eu, se eu dirigisse trens.",
+			"traduccion": "¿La nueva maquinista? ¡Jajaja! Perdona... Es «o novo maquinista». La nueva maquinista sería yo, si condujera trenes.",
 			"siguiente": "carlos_presentacion_femenino"
 		},
 		"carlos_presentacion_femenino": {
 			"tipo": "dialogo",
 			"personaje": "carlos",
 			"expresion": "sonrisa",
-			"texto": "El artículo y el adjetivo van con quien habla de sí mismo: «o novo condutor» para ti, «a nova condutora» para una mujer. Error de manual... pero se ha reído por primera vez.",
+			"texto": "El artículo y el adjetivo van con quien habla de sí mismo: «o novo maquinista» para ti, «a nova maquinista» para una mujer. Error de manual... pero se ha reído por primera vez.",
 			"siguiente": "carlos_dia2"
 		},
 		"reaccion_encantado": {
@@ -1068,7 +1068,7 @@
 			"texto": "Carlos vuelve a sacar la vieja máquina recreativa del armario de la cabina.",
 			"titulo": "¿Quién lo dice?",
 			"consigna": "Guía cada frase hasta quien la diría hablando de sí mismo. Algunas sirven para los dos.",
-			"categorias": [{"id": "alice", "titulo": "Alice (ella)"}, {"id": "condutor", "titulo": "Tú (él)"}],
+			"categorias": [{"id": "alice", "titulo": "Alice (ella)"}, {"id": "maquinista", "titulo": "Tú (él)"}],
 			"piezas": [
 				{
 					"texto": "Obrigada!",
@@ -1079,7 +1079,7 @@
 				{
 					"texto": "Obrigado!",
 					"traduccion": "¡Gracias! (lo dice él)",
-					"categorias": ["condutor"],
+					"categorias": ["maquinista"],
 					"pista": "«Obrigado», con o, lo dice un hombre: concuerda con quien habla."
 				},
 				{
@@ -1091,7 +1091,7 @@
 				{
 					"texto": "Estou cansado.",
 					"traduccion": "Estoy cansado.",
-					"categorias": ["condutor"],
+					"categorias": ["maquinista"],
 					"pista": "«Cansado» termina en -o: habla un hombre."
 				},
 				{
@@ -1101,10 +1101,10 @@
 					"pista": "Delante de un nombre de mujer va «a»: «a Alice»."
 				},
 				{
-					"texto": "Eu sou o novo condutor.",
-					"traduccion": "Soy el nuevo conductor.",
-					"categorias": ["condutor"],
-					"pista": "«O novo condutor»: artículo y adjetivo en masculino."
+					"texto": "Eu sou o novo maquinista.",
+					"traduccion": "Soy el nuevo maquinista.",
+					"categorias": ["maquinista"],
+					"pista": "«O novo maquinista»: artículo y adjetivo en masculino."
 				},
 				{
 					"texto": "Estou preocupada.",
@@ -1115,7 +1115,7 @@
 				{
 					"texto": "Muito prazer!",
 					"traduccion": "¡Mucho gusto!",
-					"categorias": ["alice", "condutor"],
+					"categorias": ["alice", "maquinista"],
 					"nota": "«Prazer» y «muito prazer» no cambian: sirven para cualquiera."
 				}
 			],
@@ -1126,8 +1126,8 @@
 			"reaccion_exito": {
 				"personaje": "alice",
 				"expresion": "sonrisa",
-				"texto": "Nada mal, condutor. Pelo menos você aprende rápido.",
-				"traduccion": "Nada mal, conductor. Al menos aprendes rápido."
+				"texto": "Nada mal, maquinista. Pelo menos você aprende rápido.",
+				"traduccion": "Nada mal, maquinista. Al menos aprendes rápido."
 			},
 			"reaccion_con_ayuda": {
 				"personaje": "carlos",
@@ -1252,8 +1252,8 @@
 					"reaccion": {
 						"personaje": "alice",
 						"expresion": "disgusto",
-						"texto": "Cansado? Eu? Com A, condutor!",
-						"traduccion": "¿Cansado? ¿Yo? ¡Con A, conductor!"
+						"texto": "Cansado? Eu? Com A, maquinista!",
+						"traduccion": "¿Cansado? ¿Yo? ¡Con A, maquinista!"
 					}
 				},
 				{"texto": "esgotado", "pista": "«Esgotado» es masculino; ella está «esgotada»."},
@@ -1275,7 +1275,7 @@
 				}
 			],
 			"reacciones_error": [
-				{"personaje": "alice", "expresion": "disgusto", "texto": "Com A, condutor. Com A!", "traduccion": "¡Con A, conductor! ¡Con A!"},
+				{"personaje": "alice", "expresion": "disgusto", "texto": "Com A, maquinista. Com A!", "traduccion": "¡Con A, maquinista! ¡Con A!"},
 				{"personaje": "alice", "expresion": "cansancio", "texto": "Hum... não. Tenta outra.", "traduccion": "Mm... no. Prueba otra."}
 			],
 			"pistas": ["Busca las palabras que terminan en -a."],
@@ -1294,6 +1294,324 @@
 			"nota_final": "Muchos adjetivos cambian la -o por -a en femenino: cansado → cansada, ocupado → ocupada, sozinho → sozinha.",
 			"efectos": {"vocabulario": ["esgotado", "ocupado", "sozinho"]},
 			"efectos_primer_intento": {"vinculos": {"alice": 1}},
+			"siguiente": "jason_sube"
+		},
+		"jason_sube": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "El tren se detiene un minuto en un apeadero sin nombre. Sube un hombre de pelo corto y blanco, con una carpeta llena de papeles bajo el brazo. Saluda al vagón con un gesto de cabeza, sin ninguna prisa.",
+			"siguiente": "conocer_jason"
+		},
+		"conocer_jason": {"tipo": "efecto", "efectos": {"conocer": ["jason"], "marcas": ["conocio_jason"]}, "siguiente": "jason_1"},
+		"jason_1": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "E aí, tudo bem? Esse trem passa perto de Alfama, né?",
+			"traduccion": "¿Qué tal, todo bien? Este tren pasa cerca de Alfama, ¿no?",
+			"vocabulario": ["tudo_bem"],
+			"siguiente": "eleccion_jason_saludo"
+		},
+		"eleccion_jason_saludo": {
+			"tipo": "eleccion",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "(Carlos, en voz baja) Pelo blanco, como Raimundo... pero escucha cómo te ha saludado él. ¿Qué le respondes?",
+			"opciones": [
+				{
+					"texto": "E aí, tudo bem! Passa sim. Fica à vontade.",
+					"traduccion": "¡Qué tal, todo bien! Sí, pasa. Ponte cómodo. (de tú a tú)",
+					"registro": "informal",
+					"vocabulario": ["tudo_bem", "a_vontade"],
+					"efectos": {"vinculos": {"jason": 2}, "marcas": ["jason_saludo_informal"]},
+					"siguiente": "reaccion_jason_informal"
+				},
+				{
+					"texto": "Boa tarde, senhor. Seja bem-vindo.",
+					"traduccion": "Buenas tardes, señor. Bienvenido. (formal)",
+					"registro": "formal",
+					"vocabulario": ["o_senhor", "bem_vindo"],
+					"efectos": {"vinculos": {"jason": 1}, "marcas": ["jason_saludo_senhor"]},
+					"siguiente": "reaccion_jason_senhor"
+				},
+				{
+					"texto": "Passagem.",
+					"traduccion": "Pasaje. (seco)",
+					"registro": "seco",
+					"vocabulario": ["passagem"],
+					"efectos": {"vinculos": {"jason": -1}, "marcas": ["jason_saludo_seco"]},
+					"siguiente": "reaccion_jason_seca"
+				}
+			]
+		},
+		"reaccion_jason_informal": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "[b]Tranquilo[/b]. Valeu.",
+			"traduccion": "Tranquilo. Gracias.",
+			"vocabulario": ["tranquilo", "valeu"],
+			"siguiente": "carlos_jason_informal"
+		},
+		"carlos_jason_informal": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "¿Ves? A Raimundo un «e aí» le chirrió; a este le sale solo. No es la edad, niño: es cómo te habla él. Si alguien te saluda de tú a tú, puedes contestarle igual.",
+			"siguiente": "jason_trabalho"
+		},
+		"reaccion_jason_senhor": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sorpresa",
+			"texto": "Senhor? Senhor está no céu, rapaz. Pode me chamar de [b]você[/b]. ...Mas valeu pelo bem-vindo.",
+			"traduccion": "¿Señor? Señor solo hay uno y está en el cielo, muchacho. Puedes tratarme de «você». ...Pero gracias por la bienvenida.",
+			"vocabulario": ["voce", "valeu"],
+			"siguiente": "carlos_jason_senhor"
+		},
+		"carlos_jason_senhor": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "«Senhor está no céu»: así contesta medio Brasil cuando no quiere que lo traten de usted. Con Raimundo, «o senhor» era respeto. Con Jason, que ya te habló de tú, suena a distancia. Si alguien te pide «você», hazle caso.",
+			"siguiente": "jason_trabalho"
+		},
+		"reaccion_jason_seca": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Opa. Tá aqui.",
+			"traduccion": "Epa. Aquí tienes.",
+			"siguiente": "carlos_jason_seco"
+		},
+		"carlos_jason_seco": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "No se ha molestado; me da que este no se molesta por nada. Pero a una máquina no se le cuenta la vida, y le has hablado como una.",
+			"siguiente": "jason_trabalho"
+		},
+		"jason_trabalho": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Tô procurando [b]emprego[/b]. Vou descendo nas estações pra perguntar se tem alguma [b]vaga[/b]. Por acaso... o trem tá contratando?",
+			"traduccion": "Estoy buscando trabajo. Voy bajando en las estaciones a preguntar si hay alguna vacante. Por casualidad... ¿el tren está contratando?",
+			"vocabulario": ["emprego", "vaga"],
+			"siguiente": "carlos_contratando"
+		},
+		"carlos_contratando": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "(Carlos, en voz baja) ¿Contratando? Al último que contrataron fue a ti, y todavía estamos evaluando. Dile que no... pero con cariño.",
+			"siguiente": "jason_nao"
+		},
+		"jason_nao": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Não, né? Tranquilo. Eu pergunto em todo lugar. Uma hora dá certo.",
+			"traduccion": "No, ¿verdad? Tranquilo. Pregunto en todas partes. Alguna vez saldrá bien.",
+			"siguiente": "jason_alice_silencio"
+		},
+		"jason_alice_silencio": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "Jason se sienta justo enfrente de Alice. Ella levanta la vista del portátil; él la saluda con la cabeza. Nadie dice nada durante un minuto larguísimo.",
+			"siguiente": "eleccion_presentar"
+		},
+		"eleccion_presentar": {
+			"tipo": "eleccion",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "(Carlos, en voz baja) Dos pasajeros que no se conocen y tú en medio. Preséntalos, que el viaje es largo.",
+			"opciones": [
+				{
+					"texto": "Alice, esse é o Jason. Jason, essa é a Alice.",
+					"traduccion": "Alice, este es Jason. Jason, esta es Alice. (entre amigos)",
+					"registro": "informal",
+					"vocabulario": ["esse_essa"],
+					"efectos": {"vinculos": {"jason": 1, "alice": 1}, "marcas": ["jason_presento_amigos"]},
+					"siguiente": "reaccion_presentar_amigos"
+				},
+				{
+					"texto": "Senhora Alice, este é o senhor Jason.",
+					"traduccion": "Señora Alice, este es el señor Jason. (muy formal)",
+					"registro": "formal",
+					"vocabulario": ["o_senhor"],
+					"efectos": {"vinculos": {"jason": 0, "alice": 0}, "marcas": ["jason_presento_formal"]},
+					"siguiente": "reaccion_presentar_formal"
+				},
+				{
+					"texto": "Vocês que se conheçam aí.",
+					"traduccion": "Conoceos vosotros solos. (te desentiendes)",
+					"registro": "indiferente",
+					"efectos": {"vinculos": {"jason": -1, "alice": -1}, "marcas": ["jason_presento_nada"]},
+					"siguiente": "reaccion_presentar_nada"
+				}
+			]
+		},
+		"reaccion_presentar_amigos": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "[b]Oi[/b], Jason. Prazer!",
+			"traduccion": "Hola, Jason. ¡Encantada!",
+			"vocabulario": ["oi", "muito_prazer"],
+			"siguiente": "jason_feira"
+		},
+		"reaccion_presentar_formal": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "enfado",
+			"texto": "[b]Senhora[/b]? Eu tenho vinte e sete anos!",
+			"traduccion": "¿Señora? ¡Tengo veintisiete años!",
+			"siguiente": "jason_senhor_dois"
+		},
+		"jason_senhor_dois": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "E eu virei «senhor». Somos dois velhos, então.",
+			"traduccion": "Y yo me he vuelto «señor». Pues somos dos viejos.",
+			"siguiente": "alice_ri_jason"
+		},
+		"alice_ri_jason": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "risa",
+			"texto": "Hahaha! Oi, Jason. Prazer.",
+			"traduccion": "¡Jajaja! Hola, Jason. Encantada.",
+			"vocabulario": ["oi"],
+			"siguiente": "carlos_presentar_formal"
+		},
+		"carlos_presentar_formal": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "Al final se han reído... de ti. Entre gente que viaja junta, «senhor» y «senhora» sobran. Se presenta así: «Alice, [b]esse[/b] é o Jason». «Esse» para él, «essa» para ella.",
+			"vocabulario": ["esse_essa"],
+			"siguiente": "jason_feira"
+		},
+		"reaccion_presentar_nada": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Oi. Jason.",
+			"traduccion": "Hola. Jason.",
+			"vocabulario": ["oi"],
+			"siguiente": "alice_seca_jason"
+		},
+		"alice_seca_jason": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "neutral",
+			"texto": "Alice.",
+			"siguiente": "carlos_presentar_nada"
+		},
+		"carlos_presentar_nada": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "Se han presentado solos, que es más de lo que hiciste tú. Un buen anfitrión dice «esse é o Jason, essa é a Alice» y se aparta.",
+			"vocabulario": ["esse_essa"],
+			"siguiente": "jason_feira"
+		},
+		"jason_feira": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Jason Feira, pra ser exato.",
+			"traduccion": "Jason Feira, para ser exactos.",
+			"siguiente": "alice_feira"
+		},
+		"alice_feira": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sorpresa",
+			"texto": "Feira? Tipo segunda-[b]feira[/b]?",
+			"traduccion": "¿Feira? ¿Como en «segunda-feira» (lunes)?",
+			"vocabulario": ["feira"],
+			"siguiente": "jason_feira_2"
+		},
+		"jason_feira_2": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "Tipo feira livre. O meu avô vendia laranja na feira.",
+			"traduccion": "Como en el mercadillo. Mi abuelo vendía naranjas en la feria.",
+			"siguiente": "alice_trabalho_jason"
+		},
+		"alice_trabalho_jason": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa",
+			"texto": "Ouvi que você tá procurando emprego. Quer o meu? Tô doando. Chefe incluso.",
+			"traduccion": "He oído que buscas trabajo. ¿Quieres el mío? Lo regalo. Jefe incluido.",
+			"vocabulario": ["chefe"],
+			"siguiente": "jason_trabalho_alice"
+		},
+		"jason_trabalho_alice": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "pensativo",
+			"texto": "Hum... Vou pensar.",
+			"traduccion": "Mm... Lo pensaré.",
+			"siguiente": "carlos_amigos"
+		},
+		"carlos_amigos": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "¿Te fijas en cómo se presentan entre iguales? «Oi», el nombre, «prazer» y listo. Nada de «o senhor». Con Raimundo era otra cosa: mayor, desconocido, a las cinco de la mañana. Jason tiene el pelo igual de blanco, pero el tono lo puso él.",
+			"siguiente": "jason_cartas"
+		},
+		"jason_cartas": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Eu fiz essas cartas pras entrevistas: o que se fala com um chefe e o que se fala com um [b]amigo[/b]. O problema é que com amigo eu sei falar... com chefe, eu travo.",
+			"traduccion": "Me hice estas cartas para las entrevistas: lo que se le dice a un jefe y lo que se le dice a un amigo. El problema es que con un amigo sé hablar... con un jefe me bloqueo.",
+			"vocabulario": ["amigo"],
+			"siguiente": "minijuego_jason_cartas"
+		},
+		"minijuego_jason_cartas": {
+			"tipo": "memoria",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Jason reparte sobre el asiento una baraja hecha a mano. Alice cierra el portátil para mirar.",
+			"titulo": "Con el jefe, con el amigo",
+			"consigna": "Memoriza las cartas antes de que se den la vuelta y junta cada frase de respeto con lo que le dirías a un amigo.",
+			"traduccion": "Lo mismo, dicho de dos maneras.",
+			"parejas": [
+				{"a": "Como vai o senhor?", "b": "E aí, tudo bem?", "nota": "¿Cómo está usted? → ¿Qué tal, todo bien?"},
+				{"a": "Como o senhor se chama?", "b": "Como você se chama?", "nota": "«O senhor» pasa a ser «você»: ¿cómo se llama usted? → ¿cómo te llamas?"},
+				{"a": "Muito prazer.", "b": "Prazer!", "nota": "Entre amigos basta con «prazer»."},
+				{"a": "Muito obrigado.", "b": "Valeu!", "nota": "«Valeu» es el «gracias» de confianza."},
+				{"a": "Desculpe.", "b": "Foi mal.", "nota": "«Foi mal» = perdona, culpa mía (informal)."},
+				{"a": "Até logo.", "b": "Falou!", "nota": "«Falou!» es una despedida entre amigos: ¡nos vemos!"}
+			],
+			"reacciones_error": [
+				{"personaje": "jason", "expresion": "neutral", "texto": "Hum. Essa não.", "traduccion": "Mm. Esa no."},
+				{"personaje": "alice", "expresion": "sonrisa", "texto": "Quase! Tava do lado.", "traduccion": "¡Casi! Estaba al lado."}
+			],
+			"pistas": ["Cada carta de respeto tiene su pareja de confianza: «o senhor» pasa a «você», «muito obrigado» a «valeu»."],
+			"reaccion_exito": {
+				"personaje": "jason",
+				"expresion": "sonrisa",
+				"texto": "Boa! Você é melhor nisso que eu.",
+				"traduccion": "¡Bien! Se te da mejor que a mí."
+			},
+			"reaccion_con_ayuda": {
+				"personaje": "jason",
+				"expresion": "neutral",
+				"texto": "Tranquilo. Eu também erro essas, toda vez.",
+				"traduccion": "Tranquilo. Yo también fallo esas, siempre."
+			},
+			"nota_final": "Entre amigos: «você» en vez de «o senhor», «prazer» en vez de «muito prazer», «valeu», «foi mal» y «falou».",
+			"efectos": {"vocabulario": ["foi_mal", "falou"]},
+			"efectos_primer_intento": {"vinculos": {"jason": 1}},
 			"siguiente": "alice_dia2_noche"
 		},
 		"alice_dia2_noche": {
@@ -1303,7 +1621,7 @@
 			"transicion": "negro",
 			"rotulo": ["Día 2", "{estacion}", {"texto": "Noche", "luego": "À noite"}],
 			"personaje": "narrador",
-			"texto": "Es noche cerrada. Alice sigue despierta, con el portátil apagado y la carta abierta sobre las rodillas.",
+			"texto": "Es noche cerrada. Jason ronca bajito en el asiento de enfrente. Alice sigue despierta, con el portátil apagado y la carta abierta sobre las rodillas.",
 			"siguiente": "condicion_dia2_noche"
 		},
 		"condicion_dia2_noche": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 5}}, "entonces": "alice_te", "sino": "alice_dia2_seca"},
@@ -1311,8 +1629,8 @@
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "sonrisa_gentil",
-			"texto": "Ei, condutor... quer um pouco de chá? Eu trouxe uma garrafa térmica. A minha [b]mãe[/b] sempre dizia: chá resolve quase tudo.",
-			"traduccion": "Oye, conductor... ¿quieres un poco de té? Traje un termo. Mi madre siempre decía: el té lo arregla casi todo.",
+			"texto": "Ei, maquinista... quer um pouco de chá? Eu trouxe uma garrafa térmica. A minha [b]mãe[/b] sempre dizia: chá resolve quase tudo.",
+			"traduccion": "Oye, maquinista... ¿quieres un poco de té? Traje un termo. Mi madre siempre decía: el té lo arregla casi todo.",
 			"vocabulario": ["mae"],
 			"siguiente": "alice_te_2"
 		},
@@ -1548,9 +1866,9 @@
 			"personaje": "carlos",
 			"expresion": "severo",
 			"texto": "Tenías razón con lo del ruido. Y aun así, era el peor momento para decirlo.",
-			"siguiente": "alice_dia3_noche"
+			"siguiente": "jason_dia3"
 		},
-		"condicion_disculpa": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 6}}, "entonces": "alice_disculpa", "sino": "alice_dia3_noche"},
+		"condicion_disculpa": {"tipo": "condicion", "si": {"vinculo_minimo": {"alice": 6}}, "entonces": "alice_disculpa", "sino": "jason_dia3"},
 		"alice_disculpa": {
 			"tipo": "dialogo",
 			"personaje": "alice",
@@ -1560,7 +1878,182 @@
 			"vocabulario": ["desculpe"],
 			"siguiente": "efecto_disculpa"
 		},
-		"efecto_disculpa": {"tipo": "efecto", "efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_se_disculpo"]}, "siguiente": "alice_dia3_noche"},
+		"efecto_disculpa": {"tipo": "efecto", "efectos": {"vinculos": {"alice": 1}, "marcas": ["alice_se_disculpo"]}, "siguiente": "jason_dia3"},
+		"jason_dia3": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Ei, Alice. Chefe assim eu já tive. Um dia eu [b]saí[/b]. Foi a melhor coisa que eu fiz.",
+			"traduccion": "Oye, Alice. Un jefe así ya lo tuve yo. Un día me fui. Fue lo mejor que hice.",
+			"siguiente": "alice_dia3_jason"
+		},
+		"alice_dia3_jason": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sorpresa",
+			"texto": "Sério? E agora?",
+			"traduccion": "¿En serio? ¿Y ahora?",
+			"siguiente": "jason_dia3_2"
+		},
+		"jason_dia3_2": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Agora eu tô aqui, num trem, procurando outra coisa. Tranquilo.",
+			"traduccion": "Ahora estoy aquí, en un tren, buscando otra cosa. Tranquilo.",
+			"vocabulario": ["tranquilo"],
+			"siguiente": "jason_beto"
+		},
+		"jason_beto": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "pensativo",
+			"texto": "Falando nisso... Tenho um [b]amigo[/b] de infância, o Beto. Ele trabalha num armazém perto de Alfama. Faz vinte anos que a gente não se fala.",
+			"traduccion": "Hablando de eso... Tengo un amigo de la infancia, Beto. Trabaja en un almacén cerca de Alfama. Hace veinte años que no hablamos.",
+			"vocabulario": ["amigo"],
+			"siguiente": "eleccion_beto"
+		},
+		"eleccion_beto": {
+			"tipo": "eleccion",
+			"personaje": "jason",
+			"expresion": "pensativo",
+			"texto": "Jason mira el número sin decidirse: «Será que ele ainda lembra de mim?» (¿Se acordará todavía de mí?). ¿Qué le dices?",
+			"opciones": [
+				{
+					"texto": "Amigo de verdade não esquece. Liga!",
+					"traduccion": "Un amigo de verdad no olvida. ¡Llama! (cálido)",
+					"registro": "calido",
+					"vocabulario": ["amigo"],
+					"efectos": {"vinculos": {"jason": 2}, "marcas": ["jason_animo"]},
+					"siguiente": "reaccion_beto_animo"
+				},
+				{
+					"texto": "Liga logo, ué. O que pode dar errado?",
+					"traduccion": "Llama ya, hombre. ¿Qué puede salir mal? (animado)",
+					"registro": "animado",
+					"efectos": {"vinculos": {"jason": 1}, "marcas": ["jason_empujon"]},
+					"siguiente": "reaccion_beto_empujon"
+				},
+				{
+					"texto": "Sei lá. Vinte anos é muito tempo.",
+					"traduccion": "Ni idea. Veinte años es mucho tiempo. (desanimado)",
+					"registro": "desanimado",
+					"efectos": {"vinculos": {"jason": -1}, "marcas": ["jason_desanimo"]},
+					"siguiente": "reaccion_beto_desanimo"
+				}
+			]
+		},
+		"reaccion_beto_animo": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "É... Tem razão.",
+			"traduccion": "Ya... Tienes razón.",
+			"siguiente": "jason_ligacao"
+		},
+		"reaccion_beto_empujon": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Tudo, né? Mas tá bom.",
+			"traduccion": "Todo, ¿no? Pero vale.",
+			"siguiente": "jason_ligacao"
+		},
+		"reaccion_beto_desanimo": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Pois é. ...Vou ligar mesmo assim.",
+			"traduccion": "Ya. ...Voy a llamar de todos modos.",
+			"siguiente": "carlos_beto_desanimo"
+		},
+		"carlos_beto_desanimo": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "Iba a llamar igual. Tú solo le has puesto una piedra más en la mochila.",
+			"siguiente": "jason_ligacao"
+		},
+		"jason_ligacao": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "pensativo",
+			"texto": "Mas como é que eu começo? Faz tanto tempo... Me ajuda?",
+			"traduccion": "¿Pero cómo empiezo? Hace tanto tiempo... ¿Me ayudas?",
+			"siguiente": "minijuego_beto"
+		},
+		"minijuego_beto": {
+			"tipo": "ordenar",
+			"personaje": "jason",
+			"expresion": "pensativo",
+			"texto": "Suena el tono de llamada. Al otro lado, una voz ronca: «Alô? Quem fala?» (¿Diga? ¿Quién es?)",
+			"titulo": "Sou eu, o Jason",
+			"consigna": "Ordena las palabras para que Jason salude a su viejo amigo y le diga quién es.",
+			"traduccion": "¡Qué tal, Beto! Soy yo, Jason.",
+			"palabras": ["E", "aí,", "Beto!", "Sou", "eu,", "o", "Jason."],
+			"respuestas_validas": [["E", "aí,", "Beto!", "Sou", "eu,", "o", "Jason."]],
+			"variantes": [
+				{
+					"frase": ["Sou", "eu,", "o", "Jason.", "E", "aí,", "Beto!"],
+					"valida": true,
+					"reaccion": {
+						"personaje": "jason",
+						"expresion": "sonrisa",
+						"texto": "Sou eu, o Jason. E aí, Beto! ...Ele riu. Lembrou!",
+						"traduccion": "Soy yo, Jason. ¡Qué tal, Beto! ...Se ha reído. ¡Se acordaba!"
+					},
+					"nota": "También vale: primero dices quién eres y luego saludas. «Sou eu» es justo lo que se responde a «quem fala?»."
+				},
+				{
+					"frase": ["E", "aí,", "Jason.", "Sou", "eu,", "o", "Beto!"],
+					"valida": false,
+					"reaccion": {
+						"personaje": "jason",
+						"expresion": "sorpresa",
+						"texto": "Aí eu viro o Beto? Hehe. Ele vai ficar confuso.",
+						"traduccion": "¿Entonces yo soy Beto? Je. Se va a liar."
+					},
+					"pista": "Jason saluda a Beto («E aí, Beto!») y luego dice quién es él: «Sou eu, o Jason»."
+				}
+			],
+			"reacciones_error": [
+				{"personaje": "jason", "expresion": "pensativo", "texto": "Hum... acho que não é assim.", "traduccion": "Mm... creo que no es así."},
+				{"personaje": "jason", "expresion": "neutral", "texto": "Calma. Ele ainda tá esperando.", "traduccion": "Tranquilo. Todavía está esperando."}
+			],
+			"pistas": ["Primero el saludo de confianza: «E aí, Beto!».", "Al teléfono, para decir quién eres: «Sou eu», y el nombre con artículo: «o Jason»."],
+			"reaccion_exito": {
+				"personaje": "jason",
+				"expresion": "sonrisa",
+				"texto": "E aí, Beto! Sou eu, o Jason! ...Ele lembrou. Ele lembrou de mim.",
+				"traduccion": "¡Qué tal, Beto! ¡Soy yo, Jason! ...Se acordaba. Se acordaba de mí."
+			},
+			"reaccion_con_ayuda": {
+				"personaje": "jason",
+				"expresion": "sonrisa",
+				"texto": "«Sou eu, o Jason.» ...Ele lembrou!",
+				"traduccion": "«Soy yo, Jason.» ...¡Se acordaba!"
+			},
+			"vocabulario": ["sou_eu"],
+			"efectos": {"vocabulario": ["amigo"]},
+			"efectos_primer_intento": {"vinculos": {"jason": 1}},
+			"siguiente": "jason_beto_vaga"
+		},
+		"jason_beto_vaga": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "O Beto falou que tem [b]vaga[/b] no armazém. É só eu passar lá amanhã. Assim, fácil.",
+			"traduccion": "Beto dice que hay una vacante en el almacén. Solo tengo que pasarme mañana. Así, sin más.",
+			"vocabulario": ["vaga"],
+			"siguiente": "carlos_sou_eu"
+		},
+		"carlos_sou_eu": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sonrisa",
+			"texto": "Fíjate: «sou eu» es lo que se dice a quien ya te conoce, como al teléfono. Para presentarte a un desconocido, como a Raimundo, se dice «eu sou». Veinte años sin hablar, y ha bastado un «e aí».",
+			"siguiente": "alice_dia3_noche"
+		},
 		"alice_dia3_noche": {
 			"tipo": "dialogo",
 			"fondo": "tren_interior",
@@ -1599,8 +2092,8 @@
 			"rotulo": ["Día 4", "{estacion}", {"texto": "Mañana", "luego": "De manhã"}],
 			"personaje": "alice",
 			"expresion": "sonrisa_gentil",
-			"texto": "Bom dia, condutor! Hoje a gente chega, né? Eu quase não dormi... mas de nervoso bom.",
-			"traduccion": "¡Buenos días, conductor! Hoy llegamos, ¿no? Casi no he dormido... pero de nervios buenos.",
+			"texto": "Bom dia, maquinista! Hoje a gente chega, né? Eu quase não dormi... mas de nervoso bom.",
+			"traduccion": "¡Buenos días, maquinista! Hoy llegamos, ¿no? Casi no he dormido... pero de nervios buenos.",
 			"vocabulario": ["bom_dia"],
 			"siguiente": "alice_juego_memoria"
 		},
@@ -1671,6 +2164,145 @@
 			"nota_final": "En Alfama hablarás de familia y recuerdos. El pretérito perfeito (morei, saí, voltei, fui) cuenta lo que ya pasó.",
 			"efectos": {"vocabulario": ["morar", "voltar", "lembranca"]},
 			"efectos_primer_intento": {"vinculos": {"alice": 1}},
+			"siguiente": "jason_dia4"
+		},
+		"jason_dia4": {
+			"tipo": "dialogo",
+			"fondo": "tren_interior_pleno_dia",
+			"paisaje": "en_la_via_dia",
+			"transicion": "negro",
+			"rotulo": ["Día 4", "{estacion}", {"texto": "Tarde", "luego": "À tarde"}],
+			"personaje": "narrador",
+			"texto": "El tren frena en un apeadero pequeño, a pocos minutos de Alfama. Jason ya está de pie, con la carpeta bajo el brazo y la camisa recién planchada.",
+			"siguiente": "jason_dia4_1"
+		},
+		"jason_dia4_1": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "É aqui. O armazém do Beto fica do lado da estação. Se der certo, eu começo na segunda-[b]feira[/b].",
+			"traduccion": "Es aquí. El almacén de Beto está al lado de la estación. Si sale bien, empiezo el lunes.",
+			"vocabulario": ["feira"],
+			"siguiente": "alice_dia4_jason"
+		},
+		"alice_dia4_jason": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "risa",
+			"texto": "Segunda-feira, seu Feira! Tava escrito.",
+			"traduccion": "¡El lunes, señor Feira! Estaba escrito.",
+			"siguiente": "jason_alice_adeus"
+		},
+		"jason_alice_adeus": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Boa sorte com a sua mãe, Alice. Ela vai gostar de te ver.",
+			"traduccion": "Suerte con tu madre, Alice. Le va a gustar verte.",
+			"vocabulario": ["mae"],
+			"siguiente": "alice_jason_adeus"
+		},
+		"alice_jason_adeus": {
+			"tipo": "dialogo",
+			"personaje": "alice",
+			"expresion": "sonrisa_gentil",
+			"texto": "Valeu, Jason. Boa sorte no armazém. E se o chefe for chato... você já sabe o que fazer.",
+			"traduccion": "Gracias, Jason. Suerte en el almacén. Y si el jefe es un pesado... ya sabes qué hacer.",
+			"vocabulario": ["valeu"],
+			"siguiente": "condicion_recuerdo_jason_saludo"
+		},
+		"condicion_recuerdo_jason_saludo": {
+			"tipo": "condicion",
+			"si": {"marcas": ["jason_saludo_informal"]},
+			"entonces": "recuerdo_jason_informal",
+			"sino": "condicion_recuerdo_jason_senhor"
+		},
+		"condicion_recuerdo_jason_senhor": {
+			"tipo": "condicion",
+			"si": {"marcas": ["jason_saludo_senhor"]},
+			"entonces": "recuerdo_jason_senhor",
+			"sino": "recuerdo_jason_seco"
+		},
+		"recuerdo_jason_informal": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "E você, maquinista: valeu pelo «e aí» do primeiro dia. Me senti em casa.",
+			"traduccion": "Y tú, maquinista: gracias por aquel «e aí» del primer día. Me sentí en casa.",
+			"siguiente": "condicion_amistad_jason"
+		},
+		"recuerdo_jason_senhor": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "E você, maquinista: nada de «senhor», combinado? Senhor está no céu.",
+			"traduccion": "Y tú, maquinista: nada de «señor», ¿trato hecho? Señor solo hay uno, en el cielo.",
+			"siguiente": "condicion_amistad_jason"
+		},
+		"recuerdo_jason_seco": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "E você, maquinista... aqui, a passagem. Caso queira de novo.",
+			"traduccion": "Y tú, maquinista... toma, el pasaje. Por si lo quieres otra vez.",
+			"vocabulario": ["passagem"],
+			"siguiente": "condicion_amistad_jason"
+		},
+		"condicion_amistad_jason": {"tipo": "condicion", "si": {"vinculo_minimo": {"jason": 7}}, "entonces": "cierre_jason_amistoso", "sino": "condicion_cordial_jason"},
+		"condicion_cordial_jason": {"tipo": "condicion", "si": {"vinculo_minimo": {"jason": 4}}, "entonces": "cierre_jason_cordial", "sino": "cierre_jason_frio"},
+		"cierre_jason_amistoso": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "sonrisa",
+			"texto": "Toma. É uma das minhas cartas: de um lado diz «E aí?», do outro tem o meu número. Se um dia você precisar de um [b]amigo[/b]... liga. Falou, maquinista!",
+			"traduccion": "Toma. Es una de mis cartas: por un lado dice «E aí?», por el otro está mi número. Si algún día necesitas un amigo... llama. ¡Nos vemos, maquinista!",
+			"vocabulario": ["amigo", "falou"],
+			"siguiente": "efecto_carta_jason"
+		},
+		"efecto_carta_jason": {"tipo": "efecto", "efectos": {"recuerdos": ["carta_jason"], "marcas": ["jason_amigo"]}, "siguiente": "carlos_cierre_jason_amistoso"},
+		"carlos_cierre_jason_amistoso": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "sorpresa",
+			"texto": "¿Te ha llamado «amigo»? Ese hombre dice diez palabras al día, y tres te las ha regalado a ti. La guardé con tus recuerdos.",
+			"siguiente": "llegada_alfama"
+		},
+		"cierre_jason_cordial": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Valeu pela viagem, maquinista. Falou!",
+			"traduccion": "Gracias por el viaje, maquinista. ¡Nos vemos!",
+			"vocabulario": ["falou"],
+			"siguiente": "carlos_cierre_jason_cordial"
+		},
+		"carlos_cierre_jason_cordial": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "neutral",
+			"texto": "Un «falou» de Jason vale por un discurso de otro. No está mal.",
+			"siguiente": "llegada_alfama"
+		},
+		"cierre_jason_frio": {
+			"tipo": "dialogo",
+			"personaje": "jason",
+			"expresion": "neutral",
+			"texto": "Tchau.",
+			"traduccion": "Chau.",
+			"vocabulario": ["tchau"],
+			"siguiente": "jason_frio_2"
+		},
+		"jason_frio_2": {
+			"tipo": "dialogo",
+			"personaje": "narrador",
+			"texto": "Baja con el mismo gesto de cabeza con el que subió. Ni más, ni menos.",
+			"siguiente": "carlos_cierre_jason_frio"
+		},
+		"carlos_cierre_jason_frio": {
+			"tipo": "dialogo",
+			"personaje": "carlos",
+			"expresion": "severo",
+			"texto": "El hombre más tranquilo del vagón, y ni con él has hecho buenas migas. Entre amigos basta con poco, niño: un «e aí», un «valeu».",
 			"siguiente": "llegada_alfama"
 		},
 		"llegada_alfama": {
@@ -1678,7 +2310,6 @@
 			"fondo": "tren_interior_pleno_dia",
 			"paisaje": "alfama",
 			"transicion": "negro",
-			"rotulo": ["Día 4", "Rumbo a Alfama", {"texto": "Tarde", "luego": "À tarde"}],
 			"personaje": "narrador",
 			"texto": "Por los vitrales asoman los tejados de Alfama: casas de colores apretadas en la colina, ropa tendida y, en lo alto, el castillo. Alice se queda muy quieta, mirando.",
 			"siguiente": "alice_llegada"
@@ -1735,8 +2366,8 @@
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "sonrisa_gentil",
-			"texto": "Obrigada por tudo, condutor. De verdade. Toma: é um cartão-postal de Alfama que eu comprei pra minha mãe... mas acho que você precisa mais dele. Volta pra me visitar, tá?",
-			"traduccion": "Gracias por todo, conductor. De verdad. Toma: es una postal de Alfama que compré para mi madre... pero creo que tú la necesitas más. Vuelve a visitarme, ¿vale?",
+			"texto": "Obrigada por tudo, maquinista. De verdade. Toma: é um cartão-postal de Alfama que eu comprei pra minha mãe... mas acho que você precisa mais dele. Volta pra me visitar, tá?",
+			"traduccion": "Gracias por todo, maquinista. De verdad. Toma: es una postal de Alfama que compré para mi madre... pero creo que tú la necesitas más. Vuelve a visitarme, ¿vale?",
 			"siguiente": "efecto_postal"
 		},
 		"efecto_postal": {"tipo": "efecto", "efectos": {"recuerdos": ["postal_alfama"], "marcas": ["alice_amiga"]}, "siguiente": "carlos_cierre_alice_amistoso"},
@@ -1751,8 +2382,8 @@
 			"tipo": "dialogo",
 			"personaje": "alice",
 			"expresion": "neutral",
-			"texto": "Bom... obrigada pela viagem. Tchau, condutor.",
-			"traduccion": "Bueno... gracias por el viaje. Chau, conductor.",
+			"texto": "Bom... obrigada pela viagem. Tchau, maquinista.",
+			"traduccion": "Bueno... gracias por el viaje. Chau, maquinista.",
 			"vocabulario": ["tchau"],
 			"siguiente": "carlos_cierre_alice_cordial"
 		},
@@ -1796,7 +2427,7 @@
 		"fin": {
 			"tipo": "fin",
 			"titulo": "Fin de Cais do Sodré (provisional)",
-			"texto": "Aquí termina el guion de demostración. Raimundo y Alice recordarán cómo los trataste en los próximos viajes. Siguiente parada: Alfama."
+			"texto": "Aquí termina el guion de demostración. Raimundo, Alice y Jason recordarán cómo los trataste en los próximos viajes. Siguiente parada: Alfama."
 		}
 	}
 }

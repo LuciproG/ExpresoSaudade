@@ -1,5 +1,5 @@
 extends PanelSuperpuesto
-## Cuaderno del conductor: glosario que se llena solo con el vocabulario escuchado o usado.
+## Cuaderno del maquinista: glosario que se llena solo con el vocabulario escuchado o usado.
 
 @onready var _contador: Label = %Contador
 @onready var _buscar: LineEdit = %Buscar

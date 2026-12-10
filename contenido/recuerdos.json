@@ -28,6 +28,13 @@
 			"personaje": "alice",
 			"tipo": "objeto_decorativo",
 			"pista_bloqueado": "Solo la regala a quien se gana su confianza."
+		},
+		"carta_jason": {
+			"titulo": "Carta de Jason",
+			"descripcion": "Una de las cartas hechas a mano de Jason: por un lado dice «E aí?»; por el otro, su número de teléfono. Te la dio al bajarse, por si algún día necesitas un amigo.",
+			"personaje": "jason",
+			"tipo": "objeto_decorativo",
+			"pista_bloqueado": "Solo se la da a quien trata como a un amigo."
 		}
 	}
 }

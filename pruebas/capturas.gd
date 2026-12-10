@@ -122,7 +122,7 @@ func _capturar_combinacion(combinacion: Dictionary) -> void:
 	reproductor._ir_a("minijuego_presentacion")
 	await _capturar("10_minijuego")
 	var minijuego = reproductor.get_node("%Minijuego")
-	for palabra in ["condutor", "Eu", "o"]:
+	for palabra in ["maquinista", "Eu", "o"]:
 		for ficha in minijuego._zona_banco.get_children():
 			if ficha.palabra == palabra:
 				minijuego._zona_frase.recibir_ficha(ficha)

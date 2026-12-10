@@ -1,6 +1,6 @@
 # Expreso Saudade
 
-Novela visual educativa para aprender **portugués de Brasil** a bordo de un tren histórico de Lisboa. Eres el nuevo conductor del Expreso Saudade: cada parada es un capítulo, y tus palabras y decisiones cambian tus vínculos con los pasajeros.
+Novela visual educativa para aprender **portugués de Brasil** a bordo de un tren histórico de Lisboa. Eres el nuevo maquinista del Expreso Saudade: cada parada es un capítulo, y tus palabras y decisiones cambian tus vínculos con los pasajeros.
 
 Este repositorio contiene la **primera base funcional** del juego, no el juego completo.
 
@@ -40,10 +40,11 @@ godot --headless --path . res://pruebas/prueba_aleatoria.tscn -- partidas=20 sem
 | Menú de pausa (Esc): Reanudar, Guardar, Cargar, Ajustes y Volver al menú | Hecho |
 | Secuencia de Cais do Sodré: introducción de Carlos, anuncio de la estación, conversación con Seu Raimundo, tres decisiones con registro distinto (saludo, pasaje mojado, pesca), cuatro minijuegos, despedida que recuerda tus decisiones y tres cierres posibles | Hecho (guion **provisional**) |
 | Historia de Alice (noche del día 1 a día 4, rumbo a Alfama): género al presentarse y al describirse, la carta de su madre, adelanto del pretérito, reacciones según el vínculo y tres despedidas | Hecho (guion **provisional**, retratos provisionales) |
+| Historia de Jason (tarde del día 2 a tarde del día 4, se baja antes de Alfama): presentarse entre amigos frente al trato formal con Raimundo, presentar a Alice y Jason, formal frente a amigo (memoria), «sou eu» al teléfono (ordenar) y tres despedidas | Hecho (guion **provisional**, sin retratos: usa el color de reserva) |
 | Minijuego de ordenar palabras, con arrastre o clic | Hecho |
 | Minijuegos arcade: atrapar palabras en orden, lanzar el anzuelo (estilo naves), encajar frases en columnas (estilo bloques) y memoria (parejas de cartas) | Hecho |
 | Historial de diálogos (botón, tecla H o rueda hacia arriba): quién habló, narración, tus respuestas y traducciones; se guarda con la partida | Hecho |
-| Cuaderno del conductor con búsqueda | Hecho (sin audio) |
+| Cuaderno del maquinista con búsqueda | Hecho (sin audio) |
 | Vínculos con medidor y recuerdos desbloqueables | Hecho (base) |
 | Mapa con las cinco paradas; las que no tienen contenido se marcan «Sin contenido todavía» | Hecho |
 | Pantalla de cierre con vínculo, recuerdos y aprendizaje; Repetir (práctica), Repasar, Ver mapa y Volver al menú | Hecho |
@@ -144,7 +145,7 @@ Cada nodo tiene un `tipo`:
 
 **Minijuego `ordenar`:**
 - `respuestas_validas` es una lista de órdenes aceptados. Cada uno debe usar todas las palabras.
-- `variantes` describe órdenes concretos. Con `"valida": true` se aceptan y se muestra una `nota` con el matiz (por ejemplo, «o condutor novo» también es correcto). Con `"valida": false` el pasajero reacciona y se muestra una `pista`.
+- `variantes` describe órdenes concretos. Con `"valida": true` se aceptan y se muestra una `nota` con el matiz (por ejemplo, «o maquinista novo» también es correcto). Con `"valida": false` el pasajero reacciona y se muestra una `pista`.
 - Los errores nunca castigan: hay reacción del personaje, pista y, tras 3 intentos, la opción «Ver solución». Acertar a la primera aplica `efectos_primer_intento`.
 - Las reacciones son objetos `{"personaje", "expresion", "texto", "traduccion"}`.
 
@@ -230,7 +231,7 @@ Contiene `preferencias.cfg` y `partidas/ranura_N.json` (más `.bak` con la copia
 2. **Navegación:** abre y cierra Ajustes, Cómo jugar y Créditos con el botón y con Esc. Recorre el menú con Tab y flechas.
 3. **Capítulo:** Nuevo viaje → introducción de Carlos → saludo a Seu Raimundo. Prueba cada saludo en partidas distintas y comprueba que la reacción y el aviso de vínculo cambian.
 4. **Minijuegos arcade:** en el anuncio, atrapa una palabra equivocada (pista sin castigo) y comprueba que tras 3 errores todo va más lento y aparece «Que Carlos me ayude». En la nevera, prueba a lanzar el anzuelo a «poeira» (reacción de Raimundo). En el repaso, deja caer «E aí, beleza?» en la columna del señor (vuelve a subir) y completa una línea. Abre el cuaderno a mitad de un minijuego: debe quedarse quieto.
-5. **Minijuego de ordenar:** arrastra fichas, haz clic en ellas y suéltalas sobre otras para reordenar. Prueba un orden incorrecto (reacción y pista), «Sou eu o novo condutor» (pista específica), «Eu sou o condutor novo» (aceptada con matiz) y «Ver solución» tras 3 intentos.
+5. **Minijuego de ordenar:** arrastra fichas, haz clic en ellas y suéltalas sobre otras para reordenar. Prueba un orden incorrecto (reacción y pista), «Sou eu o novo maquinista» (pista específica), «Eu sou o maquinista novo» (aceptada con matiz) y «Ver solución» tras 3 intentos.
 6. **Cierre:** termina con los tres finales (amable: formal + perdonar el pasaje + ánimo; cordial: informal sin bonificaciones; frío: seco + «Isso não é problema meu» + «Hum.»). Al despedirse, Raimundo recuerda tu saludo y si le perdonaste el pasaje. El resumen muestra vínculo, recuerdos y palabras.
 7. **Cuaderno, vínculos y mapa:** las palabras escuchadas aparecen y se pueden buscar; el medidor y los recuerdos se actualizan; el mapa marca Cais do Sodré como completada y las otras cuatro como «Sin contenido todavía».
 8. **Historial:** a mitad del capítulo, gira la rueda del ratón hacia arriba (o pulsa H o el botón «Historial»). Debe abrirse al final, con el nombre de quien habla (también «Carlos (vídeo en la TV)»), la narración sin nombre, «Tu respuesta» en las decisiones y las traducciones si están activadas. Gira la rueda hacia abajo al final para cerrarlo. Guarda, vuelve al menú y continúa: el historial sigue ahí, sin líneas repetidas.

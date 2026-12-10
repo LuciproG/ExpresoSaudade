@@ -181,7 +181,7 @@ static func validar(nodo: Dictionary) -> PackedStringArray:
 
 func _draw() -> void:
 	var alto := _alto_ficha()
-	# Bandeja del conductor.
+	# Bandeja del maquinista.
 	var tope := size.y - ALTO_BANDEJA - 8.0
 	var bandeja := Rect2(_bandeja_x - ANCHO_BANDEJA / 2.0, tope, ANCHO_BANDEJA, ALTO_BANDEJA)
 	# art/minijuegos/bandeja.png incluye las paredes laterales (6 px a cada lado, 10 px más altas).

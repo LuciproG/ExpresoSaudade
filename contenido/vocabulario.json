@@ -1,9 +1,9 @@
 {
-	"_nota": "Vocabulario del cuaderno del conductor (portugués de Brasil). «pt» y «es» son obligatorios; «nota» es opcional. El audio de pronunciación queda pendiente.",
+	"_nota": "Vocabulario del cuaderno del maquinista (portugués de Brasil). «pt» y «es» son obligatorios; «nota» es opcional. El audio de pronunciación queda pendiente.",
 	"vocabulario": {
 		"bem_vindo": {"pt": "bem-vindo / bem-vinda", "es": "bienvenido / bienvenida", "nota": "Concuerda con la persona a quien se recibe."},
 		"passageiro": {"pt": "passageiro / passageira", "es": "pasajero / pasajera"},
-		"condutor": {"pt": "condutor", "es": "conductor"},
+		"maquinista": {"pt": "maquinista", "es": "maquinista"},
 		"novo": {"pt": "novo / nova", "es": "nuevo / nueva"},
 		"eu_sou": {"pt": "eu sou", "es": "yo soy", "nota": "Del verbo «ser». Sirve para presentarse: «Eu sou o Carlos»."},
 		"madrugada": {"pt": "madrugada", "es": "madrugada"},
@@ -72,6 +72,17 @@
 		"morar": {"pt": "morar (eu moro / eu morei)", "es": "vivir (vivo / viví)", "nota": "Vivir en un lugar. «Eu morei em Alfama» = viví en Alfama."},
 		"voltar": {"pt": "voltar (eu volto / eu voltei)", "es": "volver (vuelvo / volví)"},
 		"lembranca": {"pt": "lembrança", "es": "recuerdo", "nota": "También se dice «recordação»."},
-		"familia": {"pt": "família", "es": "familia"}
+		"familia": {"pt": "família", "es": "familia"},
+		"a_vontade": {"pt": "fica à vontade", "es": "ponte cómodo, como en tu casa"},
+		"tranquilo": {"pt": "tranquilo", "es": "tranquilo, sin problema", "nota": "Respuesta muy común en Brasil: «Tudo bem?» — «Tranquilo»."},
+		"emprego": {"pt": "emprego", "es": "empleo, trabajo", "nota": "«Procurar emprego» = buscar trabajo."},
+		"vaga": {"pt": "vaga", "es": "vacante, plaza libre", "nota": "También es una plaza de aparcamiento."},
+		"oi": {"pt": "oi", "es": "hola", "nota": "El saludo más común en Brasil. Sirve con casi cualquiera."},
+		"esse_essa": {"pt": "esse é / essa é", "es": "este es / esta es", "nota": "Para presentar a alguien: «esse é o Jason», «essa é a Alice». En el habla de Brasil se usa más que «este/esta»."},
+		"feira": {"pt": "feira", "es": "mercadillo, feria", "nota": "Los días de la semana también la llevan: «segunda-feira» (lunes), «terça-feira» (martes)..."},
+		"amigo": {"pt": "amigo / amiga", "es": "amigo / amiga"},
+		"foi_mal": {"pt": "foi mal", "es": "perdona, culpa mía", "nota": "Disculpa informal, entre amigos. Más formal: «desculpe»."},
+		"falou": {"pt": "falou!", "es": "¡nos vemos!, ¡hasta luego!", "nota": "Despedida informal entre amigos. También vale para decir «¡de acuerdo!»."},
+		"sou_eu": {"pt": "sou eu", "es": "soy yo", "nota": "Para decir quién eres a alguien que ya te conoce, como al teléfono. Para presentarte: «eu sou...»."}
 	}
 }

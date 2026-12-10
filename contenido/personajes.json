@@ -43,6 +43,12 @@
 			"color": "#d4a72c",
 			"descripcion": "Oficinista rubia de 27 años, agotada por un jefe que no la deja respirar. Viaja a Alfama por una carta de su madre enferma.",
 			"es_pasajero": true
+		},
+		"jason": {
+			"nombre": "Jason Feira",
+			"color": "#8c96a3",
+			"descripcion": "Estadounidense de 30 años, pelirrojo y con pecas, amable, tranquilo y de pocas palabras. Busca trabajo y pregunta en cada parada si hay alguna vacante.",
+			"es_pasajero": true
 		}
 	}
 }
