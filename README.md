@@ -55,7 +55,7 @@ godot --headless --path . res://pruebas/prueba_aleatoria.tscn -- partidas=20 sem
 
 ### Contenido provisional
 
-El guion de `contenido/capitulos/cais_do_sodre.json` es **contenido provisional** escrito solo para demostrar las mecánicas. Lo mismo vale para Seu Raimundo, sus recuerdos y el texto de los créditos. Está marcado con `"provisional": true` y el mapa lo indica como «guion provisional».
+El guion de `contenido/capitulos/cais_do_sodre.json` es **contenido provisional** escrito solo para demostrar las mecánicas. Lo mismo vale para Seu Raimundo y sus recuerdos. Está marcado con `"provisional": true` y el mapa lo indica como «guion provisional».
 
 ## Estructura del proyecto
 
